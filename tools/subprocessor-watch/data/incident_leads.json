@@ -1,5 +1,64 @@
 [
   {
+    "id": "8d88bdc73f48",
+    "subprocessor_id": "amazon-web-services",
+    "name": "AWS",
+    "vendors": [
+      "Airtable",
+      "Anthropic (Claude)",
+      "Asana",
+      "Atlassian",
+      "Cloudflare",
+      "Figma",
+      "GitHub",
+      "Granola",
+      "HubSpot",
+      "Monday.com",
+      "Notion",
+      "Stripe",
+      "Zoom"
+    ],
+    "title": "easyDNS data breach exposes customer personal info, AWS keys",
+    "link": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+    "feed": "BleepingComputer",
+    "published": "2026-11-30",
+    "words": [
+      "breach"
+    ],
+    "first_seen": "2026-11-30",
+    "on_watchlist": false
+  },
+  {
+    "id": "5e604110116d",
+    "subprocessor_id": "amazon-web-services",
+    "name": "AWS",
+    "vendors": [
+      "Airtable",
+      "Anthropic (Claude)",
+      "Asana",
+      "Atlassian",
+      "Cloudflare",
+      "Figma",
+      "GitHub",
+      "Granola",
+      "HubSpot",
+      "Monday.com",
+      "Notion",
+      "Stripe",
+      "Zoom"
+    ],
+    "title": "easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported",
+    "link": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+    "feed": "The Hacker News",
+    "published": "2026-11-30",
+    "words": [
+      "breach",
+      "exposed"
+    ],
+    "first_seen": "2026-11-30",
+    "on_watchlist": false
+  },
+  {
     "id": "54e915c677cf",
     "subprocessor_id": "microsoft",
     "name": "Microsoft",
