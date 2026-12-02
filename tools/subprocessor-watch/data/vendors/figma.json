@@ -2,9 +2,9 @@
   "vendor_id": "figma",
   "name": "Figma",
   "source": "https://www.figma.com/sub-processors/",
-  "status": "ok",
-  "status_detail": null,
-  "failing_since": null,
+  "status": "parse_error",
+  "status_detail": "no table matching 'AI Service Providers' (nth=None)",
+  "failing_since": "2026-12-02",
   "last_changed": "2026-11-13",
   "subprocessors": [
     {

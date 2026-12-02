@@ -5,7 +5,7 @@
   "status": "ok",
   "status_detail": null,
   "failing_since": null,
-  "last_changed": "2026-11-13",
+  "last_changed": "2026-12-02",
   "subprocessors": [
     {
       "vendor_id": "airtable",
@@ -21,7 +21,7 @@
       "subprocessor_id": "anthropic",
       "name_as_listed": "Anthropic, PBC",
       "purpose": "AI model provider",
-      "location": "USA",
+      "location": "Global",
       "source": "https://www.airtable.com/company/subprocessors",
       "date": "2026-11-13"
     },
@@ -39,7 +39,7 @@
       "subprocessor_id": "castle-global",
       "name_as_listed": "Castle Global Inc.**",
       "purpose": "AI content moderation Note: this applies only to Enterprise and Business plan customers",
-      "location": "Global",
+      "location": "USA",
       "source": "https://www.airtable.com/company/subprocessors",
       "date": "2026-11-13"
     },
