@@ -1,5 +1,29 @@
 [
   {
+    "id": "ba814f9c7b82",
+    "subprocessor_id": "microsoft",
+    "name": "Microsoft",
+    "vendors": [
+      "Anthropic (Claude)",
+      "Atlassian",
+      "Figma",
+      "GitHub",
+      "Monday.com",
+      "Stripe",
+      "Zoom"
+    ],
+    "title": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes",
+    "link": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+    "feed": "The Hacker News",
+    "published": "2026-12-02",
+    "words": [
+      "compromised",
+      "intrusion"
+    ],
+    "first_seen": "2026-12-03",
+    "on_watchlist": false
+  },
+  {
     "id": "8d88bdc73f48",
     "subprocessor_id": "amazon-web-services",
     "name": "AWS",
