@@ -1,5 +1,22 @@
 [
   {
+    "id": "d1150cd6ddf6",
+    "subprocessor_id": "perplexity",
+    "name": "Perplexity",
+    "vendors": [
+      "Zoom"
+    ],
+    "title": "Autonomous AI Hacker Targets Perplexity, Reportedly Breaches Two Other Companies",
+    "link": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
+    "feed": "The Hacker News",
+    "published": "2026-12-03",
+    "words": [
+      "breach"
+    ],
+    "first_seen": "2026-12-04",
+    "on_watchlist": false
+  },
+  {
     "id": "ba814f9c7b82",
     "subprocessor_id": "microsoft",
     "name": "Microsoft",
