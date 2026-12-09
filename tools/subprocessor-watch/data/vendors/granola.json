@@ -5,7 +5,7 @@
   "status": "ok",
   "status_detail": null,
   "failing_since": null,
-  "last_changed": "2026-11-13",
+  "last_changed": "2026-12-09",
   "subprocessors": [
     {
       "vendor_id": "granola",
@@ -56,15 +56,6 @@
       "vendor_id": "granola",
       "subprocessor_id": "deepgram",
       "name_as_listed": "Deepgram",
-      "purpose": "AI Processing & Transcription",
-      "location": "United States",
-      "source": "https://trust.granola.ai/subprocessors",
-      "date": "2026-11-13"
-    },
-    {
-      "vendor_id": "granola",
-      "subprocessor_id": "fireworks-ai",
-      "name_as_listed": "Fireworks.ai",
       "purpose": "AI Processing & Transcription",
       "location": "United States",
       "source": "https://trust.granola.ai/subprocessors",
