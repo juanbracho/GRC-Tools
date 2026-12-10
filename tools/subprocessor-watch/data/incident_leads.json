@@ -1,5 +1,37 @@
 [
   {
+    "id": "52c6d4899a08",
+    "subprocessor_id": "fortinet",
+    "name": "Fortinet",
+    "vendors": [
+      "Monday.com"
+    ],
+    "title": "Fortinet warns of critical FortiManager flaw exploited in attacks",
+    "link": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/",
+    "feed": "BleepingComputer",
+    "published": "2026-12-10",
+    "words": [
+      "hackers"
+    ],
+    "first_seen": "2026-12-10",
+    "on_watchlist": false
+  },
+  {
+    "id": "357c0a6641f1",
+    "subprocessor_id": "opencode",
+    "name": "OpenCode",
+    "vendors": [],
+    "title": "Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs",
+    "link": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+    "feed": "The Hacker News",
+    "published": "2026-12-10",
+    "words": [
+      "hackers"
+    ],
+    "first_seen": "2026-12-10",
+    "on_watchlist": true
+  },
+  {
     "id": "3cb49f212dc3",
     "subprocessor_id": "opencode",
     "name": "OpenCode",
