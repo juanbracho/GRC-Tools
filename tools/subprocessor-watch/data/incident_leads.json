@@ -1,5 +1,25 @@
 [
   {
+    "id": "795bc5ad91f7",
+    "subprocessor_id": "fortinet",
+    "name": "Fortinet",
+    "vendors": [
+      "Monday.com"
+    ],
+    "title": "Exposed ransomware server reveals 238 compromised FortiGate firewalls",
+    "link": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
+    "feed": "BleepingComputer",
+    "published": "2026-12-10",
+    "words": [
+      "breach",
+      "compromised",
+      "compromise",
+      "ransomware"
+    ],
+    "first_seen": "2026-12-11",
+    "on_watchlist": false
+  },
+  {
     "id": "52c6d4899a08",
     "subprocessor_id": "fortinet",
     "name": "Fortinet",
