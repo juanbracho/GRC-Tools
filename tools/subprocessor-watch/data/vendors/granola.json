@@ -5,7 +5,7 @@
   "status": "ok",
   "status_detail": null,
   "failing_since": null,
-  "last_changed": "2026-12-09",
+  "last_changed": "2026-12-15",
   "subprocessors": [
     {
       "vendor_id": "granola",
@@ -114,6 +114,15 @@
       "location": "United States",
       "source": "https://trust.granola.ai/subprocessors",
       "date": "2026-11-13"
+    },
+    {
+      "vendor_id": "granola",
+      "subprocessor_id": "temporal-technologies",
+      "name_as_listed": "Temporal Technologies Inc.",
+      "purpose": "Infrastructure & Hosting",
+      "location": "United States",
+      "source": "https://trust.granola.ai/subprocessors",
+      "date": "2026-12-15"
     },
     {
       "vendor_id": "granola",

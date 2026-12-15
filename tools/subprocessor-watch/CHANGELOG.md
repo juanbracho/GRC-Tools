@@ -14,7 +14,7 @@ Generated automatically. Each entry links to the public page it came from.
 | [Fathom](https://trust.fathom.video/subprocessors) | 30 | 2026-11-13 | ✅ read ok |
 | [Figma](https://www.figma.com/sub-processors/) | 44 | 2026-11-13 | ⚠️ parse_error: no table matching 'AI Service Providers' \(nth=None\) |
 | [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors) | 23 | 2026-11-13 | ✅ read ok |
-| [Granola](https://trust.granola.ai/subprocessors) | 16 | 2026-12-09 | ✅ read ok |
+| [Granola](https://trust.granola.ai/subprocessors) | 17 | 2026-12-15 | ✅ read ok |
 | [HubSpot](https://legal.hubspot.com/sub-processors-page) | 17 | 2026-11-13 | ✅ read ok |
 | [Monday.com](https://monday.com/l/privacy/sub-processors-subsidiaries-support/) | 26 | 2026-11-13 | ✅ read ok |
 | [Notion](https://notion.notion.site/Notion-s-List-of-Subprocessors-268fa5bcfa0f46b6bc29436b21676734) | 30 | 2026-11-14 | ✅ read ok |
@@ -29,6 +29,11 @@ Watched vendors that list (or confirmed impact from) a company on the incident w
   - ❗ disclosure gap: Notion confirmed impact but does not list Fireworks AI
 
 ## Changes
+
+### 2026-12-15
+
+**[Granola](https://trust.granola.ai/subprocessors)**
+- ➕ **added** Temporal Technologies Inc.: Infrastructure & Hosting (United States)
 
 ### 2026-12-09
 
