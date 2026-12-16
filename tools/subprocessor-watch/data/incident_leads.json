@@ -1,5 +1,59 @@
 [
   {
+    "id": "55ed4d7370ea",
+    "subprocessor_id": "amazon-web-services",
+    "name": "AWS",
+    "vendors": [
+      "Airtable",
+      "Anthropic (Claude)",
+      "Asana",
+      "Atlassian",
+      "Cloudflare",
+      "Figma",
+      "GitHub",
+      "Granola",
+      "HubSpot",
+      "Monday.com",
+      "Notion",
+      "Stripe",
+      "Zoom"
+    ],
+    "title": "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
+    "link": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+    "feed": "The Hacker News",
+    "published": "2026-12-16",
+    "words": [
+      "breach",
+      "hackers"
+    ],
+    "first_seen": "2026-12-16",
+    "on_watchlist": false
+  },
+  {
+    "id": "20995549ee77",
+    "subprocessor_id": "microsoft",
+    "name": "Microsoft",
+    "vendors": [
+      "Anthropic (Claude)",
+      "Atlassian",
+      "Figma",
+      "GitHub",
+      "Monday.com",
+      "Stripe",
+      "Zoom"
+    ],
+    "title": "Japanese cybersecurity giant Trend Micro breached through Microsoft vulnerability",
+    "link": "https://therecord.media/trend-micro-nemesiis-breach",
+    "feed": "The Record",
+    "published": "2026-12-16",
+    "words": [
+      "breached",
+      "hackers"
+    ],
+    "first_seen": "2026-12-16",
+    "on_watchlist": false
+  },
+  {
     "id": "3be218401f72",
     "subprocessor_id": "microsoft",
     "name": "Microsoft",
