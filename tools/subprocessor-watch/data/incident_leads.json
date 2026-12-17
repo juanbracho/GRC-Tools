@@ -1,5 +1,39 @@
 [
   {
+    "id": "e8e37ab2acfa",
+    "subprocessor_id": "fortinet",
+    "name": "Fortinet",
+    "vendors": [
+      "Monday.com"
+    ],
+    "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+    "link": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+    "feed": "The Hacker News",
+    "published": "2026-12-17",
+    "words": [
+      "hackers"
+    ],
+    "first_seen": "2026-12-17",
+    "on_watchlist": false
+  },
+  {
+    "id": "397482f0ac63",
+    "subprocessor_id": "fortinet",
+    "name": "Fortinet",
+    "vendors": [
+      "Monday.com"
+    ],
+    "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+    "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+    "feed": "BleepingComputer",
+    "published": "2026-12-16",
+    "words": [
+      "hackers"
+    ],
+    "first_seen": "2026-12-17",
+    "on_watchlist": false
+  },
+  {
     "id": "55ed4d7370ea",
     "subprocessor_id": "amazon-web-services",
     "name": "AWS",
