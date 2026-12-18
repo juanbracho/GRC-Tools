@@ -6,7 +6,7 @@ Generated automatically. Each entry links to the public page it came from.
 
 | Vendor | Subprocessors | Last change | Page read |
 |---|---|---|---|
-| [Airtable](https://www.airtable.com/company/subprocessors) | 23 | 2026-12-02 | ✅ read ok |
+| [Airtable](https://www.airtable.com/company/subprocessors) | 22 | 2026-12-18 | ✅ read ok |
 | [Anthropic \(Claude\)](https://trust.anthropic.com/subprocessors) | 22 | 2026-11-13 | ✅ read ok |
 | [Asana](https://asana.com/terms/subprocessors) | 16 | 2026-11-13 | ✅ read ok |
 | [Atlassian](https://www.atlassian.com/legal/sub-processors) | 26 | 2026-11-14 | ⚠️ parse_error: no table matching 'Third-Party Sub-processors' \(nth=None\) |
@@ -29,6 +29,11 @@ Watched vendors that list (or confirmed impact from) a company on the incident w
   - ❗ disclosure gap: Notion confirmed impact but does not list Fireworks AI
 
 ## Changes
+
+### 2026-12-18
+
+**[Airtable](https://www.airtable.com/company/subprocessors)**
+- ➖ **removed** SendSafely Inc.
 
 ### 2026-12-15
 

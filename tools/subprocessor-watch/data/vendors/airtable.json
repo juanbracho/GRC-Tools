@@ -5,7 +5,7 @@
   "status": "ok",
   "status_detail": null,
   "failing_since": null,
-  "last_changed": "2026-12-02",
+  "last_changed": "2026-12-18",
   "subprocessors": [
     {
       "vendor_id": "airtable",
@@ -147,15 +147,6 @@
       "subprocessor_id": "salesforce",
       "name_as_listed": "Salesforce.com, Inc.",
       "purpose": "Customer support services",
-      "location": "USA",
-      "source": "https://www.airtable.com/company/subprocessors",
-      "date": "2026-11-13"
-    },
-    {
-      "vendor_id": "airtable",
-      "subprocessor_id": "sendsafely",
-      "name_as_listed": "SendSafely Inc.",
-      "purpose": "Data security services",
       "location": "USA",
       "source": "https://www.airtable.com/company/subprocessors",
       "date": "2026-11-13"
