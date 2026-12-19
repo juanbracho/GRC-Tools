@@ -1,5 +1,35 @@
 [
   {
+    "id": "d39ec22db93e",
+    "subprocessor_id": "google",
+    "name": "Google",
+    "vendors": [
+      "Airtable",
+      "Anthropic (Claude)",
+      "Asana",
+      "Atlassian",
+      "Cloudflare",
+      "Fathom",
+      "Figma",
+      "GitHub",
+      "Granola",
+      "HubSpot",
+      "Monday.com",
+      "Notion",
+      "Stripe",
+      "Zoom"
+    ],
+    "title": "In Other News: Deloitte Breach Affects 390k, Google’s Gemini Titanium, Record Crypto Theft",
+    "link": "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/",
+    "feed": "SecurityWeek",
+    "published": "2026-12-18",
+    "words": [
+      "breach"
+    ],
+    "first_seen": "2026-12-19",
+    "on_watchlist": false
+  },
+  {
     "id": "e8e37ab2acfa",
     "subprocessor_id": "fortinet",
     "name": "Fortinet",
@@ -299,39 +329,6 @@
       "compromised"
     ],
     "first_seen": "2026-11-19",
-    "on_watchlist": false
-  },
-  {
-    "id": "766d30b69e06",
-    "subprocessor_id": "google",
-    "name": "Google",
-    "vendors": [
-      "Airtable",
-      "Anthropic (Claude)",
-      "Asana",
-      "Atlassian",
-      "Cloudflare",
-      "Fathom",
-      "Figma",
-      "GitHub",
-      "Granola",
-      "HubSpot",
-      "Monday.com",
-      "Notion",
-      "Stripe",
-      "Zoom"
-    ],
-    "title": "Russian COLD RELIC Hackers Use Stolen Google Workspace Data to Breach Second U.S. Organization",
-    "link": "https://thehackernews.com/2026/11/russian-cold-relic-hackers-use-stolen.html",
-    "feed": "The Hacker News",
-    "published": "2026-11-18",
-    "words": [
-      "breach",
-      "hackers",
-      "compromise",
-      "stolen"
-    ],
-    "first_seen": "2026-11-18",
     "on_watchlist": false
   }
 ]
