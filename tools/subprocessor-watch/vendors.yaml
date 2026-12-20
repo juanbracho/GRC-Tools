@@ -17,11 +17,13 @@ vendors:
   - vendor_id: atlassian
     name: Atlassian
     subprocessor_url: https://www.atlassian.com/legal/sub-processors
-    reviewed_skip: [1, 2]   # spot-check reviewed: Government Cloud list (separate product; judgment call) and Atlassian group entities
-    tables:
-      - heading: Third-Party Sub-processors
-        columns: {name: 0, purpose: 2, location: 4}
-        min_cells: 6
+    reviewed_skip: [5, 6]   # spot-check reviewed: Government Cloud list (separate product; judgment call) and Atlassian group entities
+    tables:   # since 2026-11: one table per category instead of one big table
+      - {heading: Hosting and Infrastructure Service Providers, columns: {name: 0, purpose: 2, location: 4}, min_cells: 6}
+      - {heading: Communications Technology Service Providers, columns: {name: 0, purpose: 2, location: 4}, min_cells: 6}
+      - {heading: Content Delivery Network Providers, columns: {name: 0, purpose: 2, location: 4}, min_cells: 6}
+      - {heading: Support Service Providers, columns: {name: 0, purpose: 2, location: 4}, min_cells: 6}
+      - {heading: AI and Analytics Service Providers, columns: {name: 0, purpose: 2, location: 4}, min_cells: 6}
 
   - vendor_id: asana
     name: Asana
@@ -48,11 +50,10 @@ vendors:
   - vendor_id: figma
     name: Figma
     subprocessor_url: https://www.figma.com/sub-processors/
-    reviewed_skip: [4]   # spot-check reviewed: Figma's own entities
+    reviewed_skip: [3]   # spot-check reviewed: Figma's own entities
     tables:
       - {heading: "Hosting, Infrastructure, and Content Delivery", columns: {name: 0, purpose: 2, location: 3}}
-      - {heading: AI Service Providers, columns: {name: 0, purpose: 2, location: 3}}
-      - {heading: Figma Weave AI Sub-Processors, columns: {name: 0, purpose: 2, location: 3}}
+      - {heading: AI Model Providers, columns: {name: 0, purpose: 2, location: 3}}   # since 2026-12: replaces "AI Service Providers" + "Figma Weave AI"
       - {heading: Customer Communication, columns: {name: 0, purpose: 2, location: 3}}
 
   - vendor_id: zoom
