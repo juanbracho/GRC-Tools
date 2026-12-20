@@ -48,6 +48,9 @@ def write_outputs(data_dir: Path) -> None:
 
 
 STALE_DAYS = 3
+# Exit code when a vendor needs a person (not a crash). The GitHub Action turns it
+# into a GitHub issue (see alerts.py) instead of a red run.
+VENDOR_NEEDS_A_PERSON = 3
 
 
 def select_vendors(vendors: list[dict], vendor_id: str | None) -> list[dict]:
@@ -113,7 +116,7 @@ def main(argv=None) -> int:
         print(line + (f"  ({r['detail']})" if r["detail"] else ""))
     if skipped and not args.render_only:
         print(f"skipped (refreshed by hand): {', '.join(skipped)}")
-    return 1 if needs_attention(results, args.date) else 0
+    return VENDOR_NEEDS_A_PERSON if needs_attention(results, args.date) else 0
 
 
 if __name__ == "__main__":

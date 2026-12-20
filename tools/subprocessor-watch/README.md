@@ -52,6 +52,8 @@ python3.12 -m venv .venv
 
 **A safety valve against silent breakage.** If a page suddenly yields nothing, or the list shrinks by more than half, the tool assumes its reader broke (a redesign), not that half the suppliers left. It keeps the previous list, records no removals, and marks the vendor `parse_error`.
 
+**One alert per problem, not a red mark every day.** When a vendor needs a person (its layout changed, or it has been unreachable for 3 days), the bot opens one GitHub issue saying which vendor, since when, and how to fix it. The issue closes itself once the vendor reads correctly again. The daily run stays green meanwhile, so a red run always means the tool itself broke. Why: earlier, a red run every day for the same broken vendor stopped getting noticed. Atlassian sat unread for four weeks. The issue job is separate and is the only one allowed to touch issues. It ignores issues opened by anyone else.
+
 **Changes the vendor didn't make are not reported.** Re-ordered rows, punctuation or case edits, and our own name-matching improvements (aliases) never show up as vendor changes.
 
 **Generated files are regenerated, never merged by hand.** If someone pushes while the daily run is working, the bot's page and data can conflict with the newer `main`. `publish.sh` doesn't try to merge them. It moves to the latest `main`, runs the watcher again there, and pushes, retrying up to 3 times.
@@ -66,7 +68,7 @@ python3.12 -m venv .venv
 
 ## How the output was checked
 
-- **72 automated tests** run on saved copies of the vendors' tables and on throwaway folders, never on live sites. They cover extraction per vendor, name matching, change detection (added, removed, changed, re-ordered, punctuation-only), the safety valve, incident matching, news matching (including XML-bomb protection), page escaping and the security policy.
+- **84 automated tests** run on saved copies of the vendors' tables and on throwaway folders, never on live sites. They cover extraction per vendor, the issue alerts (against a fake GitHub), name matching, change detection (added, removed, changed, re-ordered, punctuation-only), the safety valve, incident matching, news matching (including XML-bomb protection), page escaping and the security policy.
 - **A live spot-check** (`spotcheck.py`) compares what we extract with each vendor's whole live page. It reports tables we didn't read, names we extracted that aren't on the page, and watchlist companies mentioned outside the tables. Tables skipped on purpose (a vendor's own companies, change logs) are recorded with the reason.
 - **The page was checked in a real browser:** search, "my stack", saved choices, phone width, no-JavaScript mode, no security-policy errors.
 - **Mistakes caught along the way**, kept here because they show why the checks matter:
@@ -87,10 +89,10 @@ This tool shows the idea small, free and transparent: every number can be traced
 ## Limitations
 
 - **14 vendors, chosen by hand.** Some popular apps aren't covered: their lists sit behind a login (Linear), block automated visits (OpenAI, Perplexity, ClickUp), have moved (Slack, Dropbox, Zendesk), or aren't in table form (Canva, Intercom, Cursor).
-- **Some sites block automated visits from cloud servers.** The tool respects that and never tries to get around it. OpenAI was watched at first, then put a bot challenge in front of its page (first for cloud servers, then for every automated visit), so it was removed as a watched vendor. It still appears as a fourth party on other vendors' lists. A vendor that blocks only cloud servers can be marked `manual: true`: the daily run skips it, it's refreshed by hand (`python -m subprocessor_watch --vendor <id>`), and the page shows "checked by hand <date>". For a vendor that is briefly unreachable, the tool keeps the last list it read successfully and shows "couldn't read since …". The daily job only fails when someone needs to act: tests fail, a page layout changes, or a vendor stays unreadable for 3 days or more.
+- **Some sites block automated visits from cloud servers.** The tool respects that and never tries to get around it. OpenAI was watched at first, then put a bot challenge in front of its page (first for cloud servers, then for every automated visit), so it was removed as a watched vendor. It still appears as a fourth party on other vendors' lists. A vendor that blocks only cloud servers can be marked `manual: true`: the daily run skips it, it's refreshed by hand (`python -m subprocessor_watch --vendor <id>`), and the page shows "checked by hand <date>". For a vendor that is briefly unreachable, the tool keeps the last list it read successfully and shows "couldn't read since …". When someone needs to act (a page layout changes, or a vendor stays unreadable for 3 days or more), the bot opens a GitHub issue. The daily job itself only fails when tests fail or the tool crashes.
 - **Published lists only.** A vendor can use a company without listing it, as the Notion and Fireworks AI case shows. An empty result means "not listed", not "not used".
 - **Extra rows of merged cells are skipped.** When a company spans two rows, the second row's details (often a second product or purpose) aren't captured yet.
-- **Page redesigns can break a vendor's reader.** The safety valve and spot-check catch this, but a person has to fix the config.
+- **Page redesigns can break a vendor's reader.** The safety valve and spot-check catch this, but a person has to fix the config (the bot opens an issue for it). Atlassian and Figma both redesigned in 2026-11 and 2026-12.
 - **Incident leads are noisy and incomplete.** Five news feeds, keyword matching, and common-word names skipped. Leads can be irrelevant, and real incidents can be missed.
 - **The incident watchlist is curated by hand** and only as current as its last update.
 - **Monitoring started on 2026-11-13.** Changes before that date aren't recorded.
