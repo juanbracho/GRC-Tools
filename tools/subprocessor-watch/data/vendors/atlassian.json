@@ -2,17 +2,17 @@
   "vendor_id": "atlassian",
   "name": "Atlassian",
   "source": "https://www.atlassian.com/legal/sub-processors",
-  "status": "parse_error",
-  "status_detail": "no table matching 'Third-Party Sub-processors' (nth=None)",
-  "failing_since": "2026-11-20",
-  "last_changed": "2026-11-14",
+  "status": "ok",
+  "status_detail": null,
+  "failing_since": null,
+  "last_changed": "2026-12-21",
   "subprocessors": [
     {
       "vendor_id": "atlassian",
       "subprocessor_id": "amazon-web-services",
       "name_as_listed": "Amazon Web Services, Inc.",
-      "purpose": "Cloud hosting provider Content delivery network provider Provision of Atlassian support; Generative AI services provider for Generative AI features",
-      "location": "EEA (Sweden, Ireland and Germany), Switzerland, UK, Canada, Australia, Singapore, South Korea, USA, India, Japan, Brazil If you’ve enabled Atlassian’s Data Residency feature, certain (in-scope) data is hosted in your chosen region. For details on supported regions and how Data Residency works, see Data Residency: Manage Where Your Data is Hosted and Understand data residency .; USA, EEA (Germany, Sweden, Italy, Spain, Ireland, France), South Africa, Japan, South Korea, India, Singapore, Australia, Indonesia, Canada, Switzerland, UK, Bahrain, Mexico, Brazil",
+      "purpose": "Cloud hosting provider Content delivery network provider Provision of Atlassian support; Cloud hosting provider; Generative AI services provider for Generative AI features; Provision of Atlassian support Maintenance of service, safety, and security; Generative AI services provider for Generative AI developer features",
+      "location": "EEA (Sweden, Ireland and Germany), Switzerland, UK, Canada, Australia, Singapore, South Korea, USA, India, Japan, Brazil If you’ve enabled Atlassian’s Data Residency feature, certain (in-scope) data is hosted in your chosen region. For details on supported regions and how Data Residency works, see Data Residency: Manage Where Your Data is Hosted and Understand data residency .; USA; USA, EEA (Germany, Sweden, Italy, Spain, Ireland, France), South Africa, Japan, South Korea, India, Singapore, Australia, Indonesia, Canada, Switzerland, UK, Bahrain, Mexico, Brazil",
       "source": "https://www.atlassian.com/legal/sub-processors",
       "date": "2026-11-13"
     },
@@ -29,7 +29,7 @@
       "vendor_id": "atlassian",
       "subprocessor_id": "cloudflare",
       "name_as_listed": "Cloudflare, Ltd.",
-      "purpose": "Content delivery network provider",
+      "purpose": "Content delivery network provider; Hosting, edge proxy, and authentication services for the Atlassian MCP server",
       "location": "Customer traffic is processed globally at the data center closest to the end user.",
       "source": "https://www.atlassian.com/legal/sub-processors",
       "date": "2026-11-13"
@@ -47,7 +47,7 @@
       "vendor_id": "atlassian",
       "subprocessor_id": "databricks",
       "name_as_listed": "Databricks, Inc.",
-      "purpose": "Infrastructure provider to enable customer data querying, and analytics product features; Infrastructure provider for machine learning development, processing and training",
+      "purpose": "Infrastructure provider to enable customer data querying, and analytics product features; Infrastructure provider to enable End User Personal Data querying and analytics features for Forge Apps.; Infrastructure provider for machine learning development, processing and training",
       "location": "USA",
       "source": "https://www.atlassian.com/legal/sub-processors",
       "date": "2026-11-13"
@@ -65,7 +65,7 @@
       "vendor_id": "atlassian",
       "subprocessor_id": "google",
       "name_as_listed": "Google LLC",
-      "purpose": "File storage; Generative AI services provider for Generative AI features",
+      "purpose": "File storage; Generative AI services provider for Generative AI features; Provision of Atlassian support Maintenance of service, safety, and security",
       "location": "USA; USA, EEA (Belgium, Netherlands, Finland), Singapore, Taiwan",
       "source": "https://www.atlassian.com/legal/sub-processors",
       "date": "2026-11-13"
@@ -75,7 +75,7 @@
       "subprocessor_id": "infosys",
       "name_as_listed": "Infosys Limited",
       "purpose": "Customer service, support, and cloud migration service provider",
-      "location": "US, Canada, Mexico, Brazil, and India",
+      "location": "US, Canada, Mexico, and India",
       "source": "https://www.atlassian.com/legal/sub-processors",
       "date": "2026-11-14"
     },
@@ -109,9 +109,9 @@
     {
       "vendor_id": "atlassian",
       "subprocessor_id": "messagebird-usa",
-      "name_as_listed": "MessageBird USA, Inc.(d/b/a Bird)",
+      "name_as_listed": "MessageBird USA, Inc. (d/b/a Bird)",
       "purpose": "Communications technology provider for product notifications",
-      "location": "UsSA, EEA",
+      "location": "USA, EEA",
       "source": "https://www.atlassian.com/legal/sub-processors",
       "date": "2026-11-13"
     },
@@ -209,7 +209,7 @@
       "vendor_id": "atlassian",
       "subprocessor_id": "twilio",
       "name_as_listed": "Twilio Inc.",
-      "purpose": "Communications technology provider for product notifications and omnichannel support features for Customer Service Management (CSM); Data analytics service",
+      "purpose": "Communications technology provider for product notifications and omnichannel support features for Customer Service Management (CSM); Communications technology provider for product notifications; Data analytics service",
       "location": "USA",
       "source": "https://www.atlassian.com/legal/sub-processors",
       "date": "2026-11-13"

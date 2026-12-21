@@ -1,5 +1,21 @@
 [
   {
+    "id": "41a3eae876e7",
+    "subprocessor_id": "railway",
+    "name": "Railway",
+    "vendors": [],
+    "title": "European railway operator Eurostar discloses data breach",
+    "link": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
+    "feed": "BleepingComputer",
+    "published": "2026-12-21",
+    "words": [
+      "breach",
+      "hackers"
+    ],
+    "first_seen": "2026-12-21",
+    "on_watchlist": true
+  },
+  {
     "id": "d39ec22db93e",
     "subprocessor_id": "google",
     "name": "Google",
