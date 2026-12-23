@@ -1,5 +1,55 @@
 [
   {
+    "id": "dbbffe014ce0",
+    "subprocessor_id": "microsoft",
+    "name": "Microsoft",
+    "vendors": [
+      "Anthropic (Claude)",
+      "Atlassian",
+      "Figma",
+      "GitHub",
+      "Monday.com",
+      "Stripe",
+      "Zoom"
+    ],
+    "title": "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
+    "link": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
+    "feed": "The Hacker News",
+    "published": "2026-12-23",
+    "words": [
+      "breach",
+      "hackers",
+      "stolen"
+    ],
+    "first_seen": "2026-12-23",
+    "on_watchlist": false
+  },
+  {
+    "id": "3afb44cd528f",
+    "subprocessor_id": "microsoft",
+    "name": "Microsoft",
+    "vendors": [
+      "Anthropic (Claude)",
+      "Atlassian",
+      "Figma",
+      "GitHub",
+      "Monday.com",
+      "Stripe",
+      "Zoom"
+    ],
+    "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+    "link": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+    "feed": "BleepingComputer",
+    "published": "2026-12-22",
+    "words": [
+      "breach",
+      "breached",
+      "hackers"
+    ],
+    "first_seen": "2026-12-23",
+    "on_watchlist": false
+  },
+  {
     "id": "41a3eae876e7",
     "subprocessor_id": "railway",
     "name": "Railway",
