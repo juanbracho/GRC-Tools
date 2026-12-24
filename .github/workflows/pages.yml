@@ -37,10 +37,10 @@ jobs:
       - name: Assemble site (landing page built from tools/catalog.json)
         run: |
           python3 - <<'PY'
-          import html, json, pathlib, re, shutil
+          import base64, hashlib, html, json, pathlib, re, shutil
           tools = json.loads(pathlib.Path("tools/catalog.json").read_text())["tools"]
           site = pathlib.Path("_site")
-          lines = []
+          items = []
           for t in tools:
               slug = t["slug"]
               if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
@@ -50,17 +50,26 @@ jobs:
                   raise SystemExit(f"missing page: {src}")
               (site / slug).mkdir(parents=True, exist_ok=True)
               shutil.copy(src, site / slug / "index.html")
-              lines.append(f'&gt; <a href="{slug}/">{slug}</a>{" " * max(2, 22 - len(slug))}{html.escape(t["blurb"])}')
+              items.append(f'<li><span>&gt; <a href="{slug}/">{slug}</a></span><span>{html.escape(t["blurb"])}</span></li>')
+          # Wraps on small screens (a <pre> block spilled off phones); slug + blurb side by side on wide ones.
+          css = ("html{color-scheme:light dark}"
+                 "body{font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"
+                 "max-width:120ch;margin:0;padding:1rem;overflow-wrap:anywhere}"
+                 "p{margin:0 0 .2rem}ul{list-style:none;padding:0;margin:1.2rem 0}"
+                 "li{margin:0 0 .9rem}li span{display:block}li span+span{padding-left:2ch}"
+                 "@media (min-width:640px){li{display:grid;grid-template-columns:24ch 1fr;gap:1ch;margin:0 0 .3rem}"
+                 "li span+span{padding-left:0}}")
+          sha = base64.b64encode(hashlib.sha256(css.encode()).digest()).decode()
           page = (
               '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'
-              '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; base-uri \'none\'; form-action \'none\'">\n'
+              f'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'sha256-{sha}\'; base-uri \'none\'; form-action \'none\'">\n'
               '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-              '<title>GRC Tools</title></head>\n<body>\n<pre>\n'
-              'GRC Tools: small Governance, Risk &amp; Compliance tools, built in public.\n'
-              'In constant development, for professional education.\n\n'
-              + "\n".join(lines) + '\n\n'
-              'source: <a href="https://github.com/juanbracho/GRC-Tools">github.com/juanbracho/GRC-Tools</a>\n'
-              '</pre>\n</body></html>\n')
+              f'<title>GRC Tools</title>\n<style>{css}</style></head>\n<body>\n'
+              '<p>GRC Tools: small Governance, Risk &amp; Compliance tools, built in public.</p>\n'
+              '<p>In constant development, for professional education.</p>\n'
+              '<ul>\n' + "\n".join(items) + '\n</ul>\n'
+              '<p>source: <a href="https://github.com/juanbracho/GRC-Tools">github.com/juanbracho/GRC-Tools</a></p>\n'
+              '</body></html>\n')
           (site / "index.html").write_text(page)
           print(f"assembled {len(tools)} tool page(s)")
           PY
