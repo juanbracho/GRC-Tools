@@ -10,6 +10,7 @@ Small, independent tools for **Governance, Risk & Compliance (GRC)** and **third
 | Tool | What it answers | Status |
 |---|---|---|
 | [Subprocessor Watch](tools/subprocessor-watch/) · **[open the page](https://grc.juanbracho.com/subprocessor-watch/)** | Who do my vendors send data to, what changed, and which of those companies had a security incident? | v0.1, runs daily |
+| [AI RMF Question Kit](tools/ai-rmf-question-kit/) · **[open the page](https://grc.juanbracho.com/ai-rmf-question-kit/)** | What does NIST's AI Risk Management Framework ask of a company that uses AI, who answers, what counts as evidence, and what does the 2.0 draft change? | v0.1, starter set (22 of 72) |
 
 More tools will be added one at a time. Each one lives in its own folder with its own README, tests and data, so it can stand alone.
 

@@ -1,0 +1,6 @@
+{
+ "tools": [
+  {"slug": "subprocessor-watch", "blurb": "who your vendors send data to, what changed, incident exposure"},
+  {"slug": "ai-rmf-question-kit", "blurb": "NIST's AI RMF as plain questions, owners and evidence, plus what the 2.0 draft changes"}
+ ]
+}

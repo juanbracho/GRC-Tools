@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI RMF Question Kit: one CSV row",
+  "description": "Shared fields across GRC Tools: control_id, source, date.",
+  "type": "object",
+  "required": ["control_id", "framework", "function", "question", "status", "source", "date"],
+  "properties": {
+    "control_id": {"type": "string", "pattern": "^(GOVERN|MAP|MEASURE|MANAGE) [0-9]+\\.[0-9]+$", "description": "NIST AI RMF subcategory, e.g. GOVERN 1.6"},
+    "framework": {"const": "NIST AI RMF 1.0"},
+    "function": {"enum": ["Govern", "Map", "Measure", "Manage"]},
+    "question": {"type": "string"},
+    "why_we_ask": {"type": "string"},
+    "typical_owner": {"type": "string", "description": "a role, never a person"},
+    "good_evidence": {"type": "string"},
+    "red_flag": {"type": "string"},
+    "owner": {"type": "string", "description": "filled in by the user"},
+    "status": {"enum": ["Not started", "In progress", "Answered", "Not applicable"]},
+    "notes": {"type": "string"},
+    "nist_text_1_0": {"type": "string"},
+    "si_rmf_2_0_draft_text": {"type": "string"},
+    "source": {"type": "string", "format": "uri"},
+    "date": {"type": "string", "format": "date", "description": "export date"}
+  }
+}

@@ -1,0 +1,165 @@
+# The plain-language layer: one entry per selected NIST AI RMF subcategory.
+# Written for a company that BUYS and USES AI (a "deployer"), not one training its own models.
+# Fields:
+#   id        the NIST subcategory ID (must exist in data/framework.json)
+#   question  what a GRC person actually asks the business or tech team
+#   why       the risk behind the question, in one or two sentences
+#   owner     who usually answers it (a role, never a person)
+#   evidence  what a good answer looks like when you ask to see it
+#   red_flag  the answer that should worry you
+# Our own wording. NIST's text is shown next to it on the page, never replaced by it.
+
+questions:
+  - id: GOVERN 1.1
+    question: Which laws and contract terms apply to how we use AI, and who keeps that list current?
+    why: Rules on AI, privacy and automated decisions differ by state, country and industry. You can't comply with a rule nobody has written down.
+    owner: Legal / Privacy
+    evidence: A short register of the laws and customer commitments that apply to AI use (for example state AI and privacy laws, the EU AI Act if you sell in the EU), each with an owner and a review date.
+    red_flag: '"Legal will tell us if something changes."'
+
+  - id: GOVERN 1.6
+    question: Do we have a list of every AI tool and AI feature people here use, including the ones built into software we already pay for?
+    why: You can't assess, monitor or switch off what you don't know exists. Most AI arrives as a new feature inside an existing app, not as a new purchase.
+    owner: IT / Security, with Procurement
+    evidence: An AI inventory (tool, vendor, business owner, what data it touches, approval date) and a way it gets updated, such as a procurement question or an expense or SSO review.
+    red_flag: The list only contains tools someone remembered to request.
+
+  - id: GOVERN 1.7
+    question: When we stop using an AI tool, how do we make sure our data and access go with it?
+    why: Retired tools keep prompts, files and integrations unless someone removes them. Old connectors are an easy way in.
+    owner: IT / Security
+    evidence: 'An offboarding checklist for AI tools: revoke API keys and connectors, export or delete data, confirm deletion with the vendor, update the inventory.'
+    red_flag: Tools are "retired" by cancelling the invoice.
+
+  - id: GOVERN 2.1
+    question: For each AI system, who approves it, who runs it day to day, and who do people call when it goes wrong?
+    why: Without named roles, AI risk sits between IT, Legal and the business, and everyone assumes someone else has it.
+    owner: Leadership / AI governance lead
+    evidence: A RACI or roles section in the AI policy, plus an owner field filled in for every inventory entry.
+    red_flag: '"The vendor handles that."'
+
+  - id: GOVERN 3.2
+    question: Where does a person have to review or approve what the AI produces before it's used, and is that written down?
+    why: '"A human in the loop" only protects you if it is defined: which decisions, who reviews, and what they check.'
+    owner: Business process owner
+    evidence: For each use case, the review step (who, when, what they check) written into the procedure, and a record that it happens.
+    red_flag: Review is "expected" but nobody can show where it happens.
+
+  - id: GOVERN 4.3
+    question: How would we find out that an AI tool made a serious mistake or was misused, and how is that reported?
+    why: AI incidents (a wrong answer sent to a customer, leaked data in a prompt) are often not recognized as incidents, so they never reach the people who can act.
+    owner: Security / Incident response
+    evidence: AI-specific examples in the incident policy, a reporting channel staff know about, and at least one logged case or tabletop exercise.
+    red_flag: The incident plan doesn't mention AI at all.
+
+  - id: GOVERN 5.1
+    question: How can customers or people affected by our AI tell us something is wrong, and who reads it?
+    why: The people on the receiving end often spot harm first. Feedback that goes nowhere is the same as no feedback.
+    owner: Customer support / Product
+    evidence: A visible contact or appeal route, a tag for AI-related complaints, and a periodic review of what came in.
+    red_flag: Complaints about AI output are handled one by one and never counted.
+
+  - id: GOVERN 6.1
+    question: What do we require from AI vendors before we sign, and is it in the contract?
+    why: Your AI risk is mostly vendor risk. Training on your data, prompt retention and who their subprocessors are only stay under control if the contract says so.
+    owner: Procurement / Vendor risk, with Legal
+    evidence: AI questions in vendor due diligence and contract terms covering data use for training, retention, subprocessors (including model providers), security and incident notice.
+    red_flag: Standard security questionnaire only; nobody asked whether customer data trains the model.
+
+  - id: GOVERN 6.2
+    question: If a critical AI vendor goes down, changes its model, or has a breach, what do we do?
+    why: A model update or outage can break a business process overnight. A breach at the vendor's own model provider can expose your data without you being told.
+    owner: Business process owner, with IT
+    evidence: For each critical AI dependency, a fallback (manual process, alternate vendor) and the vendor's incident notice terms.
+    red_flag: No one knows which processes stop if the vendor stops.
+
+  - id: MAP 1.1
+    question: For each AI use, what exactly is it for, who uses it, and what is it NOT allowed to be used for?
+    why: Risk depends on context. The same chatbot is low-risk drafting emails and high-risk answering medical or hiring questions.
+    owner: Business owner of the use case
+    evidence: A one-page use-case description, with purpose, users, data involved and out-of-scope uses, approved before launch.
+    red_flag: The purpose is "productivity."
+
+  - id: MAP 3.5
+    question: What can the person overseeing the AI actually do (stop it, correct it, overrule it), and do they have the time and training to do it?
+    why: Oversight only works if the reviewer has the authority, the information and the time. Rubber-stamping is not oversight.
+    owner: Business process owner
+    evidence: Defined override and escalation steps, training records for reviewers, and a sample of reviews where the AI was corrected.
+    red_flag: Reviewers approve hundreds of AI outputs a day without ever rejecting one.
+
+  - id: MAP 4.1
+    question: Do we know where the AI's data and models come from, and whether we have the right to use what goes in and comes out?
+    why: Third-party models, datasets and plugins bring their own license and IP terms, and their own legal risk.
+    owner: Legal, with IT
+    evidence: For each AI system, the components (model provider, data sources, plugins) and their license or usage terms, reviewed by Legal.
+    red_flag: Nobody has read the model provider's usage policy.
+
+  - id: MAP 5.1
+    question: If this AI gets it wrong, what is the worst realistic outcome, and how likely is it?
+    why: Rating impact and likelihood up front decides how much control a use case needs. It is the same risk assessment as anywhere else, applied to AI.
+    owner: Risk / GRC, with the business owner
+    evidence: A risk assessment per use case (impact, likelihood, rating) informed by real incidents in similar uses, recorded in the risk register.
+    red_flag: Every AI use case is rated "low."
+
+  - id: MEASURE 2.4
+    question: Once it's live, how do we check that the AI keeps working as expected?
+    why: AI output changes when the vendor updates the model or when your inputs change. Something that worked at launch can quietly degrade.
+    owner: Product / IT
+    evidence: Defined checks (sampled output reviews, error rates, user reports) with a schedule and someone who reads the results.
+    red_flag: Quality was tested once, before launch.
+
+  - id: MEASURE 2.7
+    question: Has the AI been tested against misuse, like prompt injection, data leaks through prompts, or connectors reaching more than they should?
+    why: AI adds new ways in. A document or web page can carry hidden instructions, and an agent with broad connector access can be tricked into using it.
+    owner: Security
+    evidence: A security review or test for each AI system, covering prompt injection, data exposure and connector/agent permissions (least privilege), with the findings tracked.
+    red_flag: The AI tool has the same access as an admin "to be helpful."
+
+  - id: MEASURE 2.10
+    question: What personal data goes into the AI, where does it go, how long is it kept, and could the AI reveal it to someone else?
+    why: Prompts and uploads often contain personal data, and they may be stored, used for training or exposed in another user's answer.
+    owner: Privacy
+    evidence: A privacy impact assessment (or DPIA) per use case, data-flow notes, vendor retention and training settings confirmed, and staff guidance on what not to paste.
+    red_flag: '"We don''t put personal data in it," with no control that would catch it.'
+
+  - id: MEASURE 2.11
+    question: Could this AI treat some groups of people unfairly, and has anyone checked?
+    why: AI used in hiring, lending, pricing or support can disadvantage groups without anyone intending it, and some laws require you to check.
+    owner: Business owner, with Legal / HR
+    evidence: For use cases affecting people, a bias review or vendor test results, the groups considered, and what was done about the findings.
+    red_flag: Used to screen people, with no bias testing by anyone.
+
+  - id: MEASURE 3.3
+    question: Can users flag a bad AI answer, and do those reports change anything?
+    why: User reports are the cheapest monitoring you have, but only if they are collected and acted on.
+    owner: Product / Support
+    evidence: A report button or channel, a count of reports over time, and examples of fixes that came from them.
+    red_flag: Reports go to the vendor's feedback button and nobody here sees them.
+
+  - id: MANAGE 1.3
+    question: For each high AI risk, have we decided to reduce it, transfer it, avoid it or accept it, and who signed off?
+    why: Identifying a risk is not managing it. An explicit decision with an owner is what auditors and leadership look for.
+    owner: Risk / GRC, with the risk owner
+    evidence: Risk register entries for AI risks with a treatment decision, an owner, a due date and, for accepted risks, an approval.
+    red_flag: Risks are listed but have no decision or owner.
+
+  - id: MANAGE 2.4
+    question: If an AI system starts causing harm, who can switch it off, and how fast?
+    why: The kill switch matters most when things go wrong at speed. It needs a named person, a method and a fallback.
+    owner: IT / Business process owner
+    evidence: A documented way to disable each AI system or feature (an admin toggle, revoked keys), the people allowed to do it, and a tested fallback process.
+    red_flag: Only the vendor can turn it off.
+
+  - id: MANAGE 3.1
+    question: How do we keep track of changes at our AI vendors, such as new subprocessors, model changes or policy updates?
+    why: Vendors change their model providers and terms quietly. A review once a year misses most of it.
+    owner: Vendor risk
+    evidence: Subscriptions to vendor change notices, a review cadence for critical AI vendors, and records of changes reviewed.
+    red_flag: The last review was at onboarding.
+
+  - id: MANAGE 4.3
+    question: When an AI incident happens, who do we tell (customers, regulators, the vendor), and how fast?
+    why: Notice duties come from contracts and laws. Late or missing notice can turn a contained incident into a breach of contract or of the law.
+    owner: Incident response, with Legal
+    evidence: AI incidents included in the incident plan's notification steps, contract notice periods listed, and a log of past AI incidents with what was communicated.
+    red_flag: Nobody knows the notice periods in the AI vendor contracts.

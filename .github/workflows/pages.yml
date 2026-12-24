@@ -3,11 +3,14 @@ name: Publish site (GitHub Pages)
 # Publishes each tool's generated page:
 #   https://grc.juanbracho.com/                      -> list of tools (custom domain; github.io redirects here)
 #   https://grc.juanbracho.com/subprocessor-watch/   -> Subprocessor Watch
+#   https://grc.juanbracho.com/ai-rmf-question-kit/  -> AI RMF Question Kit
+# The landing page lists the tools in tools/catalog.json (add a tool there to publish it).
 on:
   push:
     branches: [main]
     paths:
       - "tools/*/site/**"
+      - "tools/catalog.json"
       - ".github/workflows/pages.yml"
   workflow_run:                 # after every daily check (bot commits don't trigger "push")
     workflows: ["Subprocessor Watch (daily)"]
@@ -31,27 +34,36 @@ jobs:
           ref: main               # always publish the latest data
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
 
-      - name: Assemble site
+      - name: Assemble site (landing page built from tools/catalog.json)
         run: |
-          mkdir -p _site/subprocessor-watch
-          cp tools/subprocessor-watch/site/index.html _site/subprocessor-watch/index.html
-          cat > _site/index.html <<'HTML'
-          <!doctype html>
-          <html lang="en"><head><meta charset="utf-8">
-          <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-          <meta name="viewport" content="width=device-width,initial-scale=1">
-          <title>GRC Tools</title></head>
-          <body>
-          <pre>
-          GRC Tools: small Governance, Risk &amp; Compliance tools, built in public.
-          In constant development, for professional education.
-
-          &gt; <a href="subprocessor-watch/">subprocessor-watch</a>   who your vendors send data to, what changed, incident exposure
-
-          source: <a href="https://github.com/juanbracho/GRC-Tools">github.com/juanbracho/GRC-Tools</a>
-          </pre>
-          </body></html>
-          HTML
+          python3 - <<'PY'
+          import html, json, pathlib, re, shutil
+          tools = json.loads(pathlib.Path("tools/catalog.json").read_text())["tools"]
+          site = pathlib.Path("_site")
+          lines = []
+          for t in tools:
+              slug = t["slug"]
+              if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+                  raise SystemExit(f"bad slug: {slug!r}")
+              src = pathlib.Path("tools", slug, "site", "index.html")
+              if not src.exists():
+                  raise SystemExit(f"missing page: {src}")
+              (site / slug).mkdir(parents=True, exist_ok=True)
+              shutil.copy(src, site / slug / "index.html")
+              lines.append(f'&gt; <a href="{slug}/">{slug}</a>{" " * max(2, 22 - len(slug))}{html.escape(t["blurb"])}')
+          page = (
+              '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'
+              '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; base-uri \'none\'; form-action \'none\'">\n'
+              '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+              '<title>GRC Tools</title></head>\n<body>\n<pre>\n'
+              'GRC Tools: small Governance, Risk &amp; Compliance tools, built in public.\n'
+              'In constant development, for professional education.\n\n'
+              + "\n".join(lines) + '\n\n'
+              'source: <a href="https://github.com/juanbracho/GRC-Tools">github.com/juanbracho/GRC-Tools</a>\n'
+              '</pre>\n</body></html>\n')
+          (site / "index.html").write_text(page)
+          print(f"assembled {len(tools)} tool page(s)")
+          PY
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
         with:

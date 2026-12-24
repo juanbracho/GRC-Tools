@@ -1,0 +1,6804 @@
+{
+ "built": "2026-12-22",
+ "sources": [
+  {
+   "id": "v1",
+   "title": "AI RMF 1.0 Playbook (NIST AI 100-1 subcategories)",
+   "url": "https://airc.nist.gov/docs/playbook.json",
+   "status": "final (AI RMF 1.0, January 2023)",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "id": "v2",
+   "title": "SI RMF 2.0 Initial Public Draft (NIST SP 2400-101.ipd)",
+   "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+   "status": "draft, released 2026-12-09, comments until 2027-02-08",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "id": "genai",
+   "title": "Generative AI Profile (NIST AI 600-1)",
+   "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+   "status": "final (July 2024)",
+   "retrieved": "2026-12-22"
+  }
+ ],
+ "trust_characteristics": {
+  "v1": [
+   "Valid and Reliable",
+   "Safe",
+   "Secure and Resilient",
+   "Accountable and Transparent",
+   "Explainable and Interpretable",
+   "Privacy-Enhanced",
+   "Fair – with Harmful Bias Managed"
+  ],
+  "v2": [
+   "Valid and Reliable",
+   "Safe",
+   "Secure and Resilient",
+   "Accountable and Transparent",
+   "Explainable and Interpretable",
+   "Privacy-Enhanced",
+   "Fair",
+   "Accurate with Systematic Error Managed"
+  ]
+ },
+ "genai_risks": [
+  "CBRN Information or Capabilities",
+  "Confabulation",
+  "Dangerous, Violent, or Hateful Content",
+  "Data Privacy",
+  "Environmental Impacts",
+  "Harmful Bias and Homogenization",
+  "Human-AI Configuration",
+  "Information Integrity",
+  "Information Security",
+  "Intellectual Property",
+  "Obscene, Degrading, and/or Abusive Content",
+  "Value Chain and Component Integration"
+ ],
+ "categories_v2": {
+  "GOVERN 1": {
+   "name": "Establishing SI policies and processes",
+   "text": "Organizational policies and procedures related to the mapping, measuring, and managing of SI risks are established or updated, transparent, and implemented."
+  },
+  "GOVERN 2": {
+   "name": "Defining roles and responsibilities",
+   "text": "Accountability structures ensure personnel are empowered, responsible, and trained to map, measure, and manage SI risks."
+  },
+  "GOVERN 3": {
+   "name": "Building an SI risk management workforce",
+   "text": "Cross-functional expertise, accessibility requirements, and broad SI actor input are integrated in the mapping, measuring, and managing of SI risks."
+  },
+  "GOVERN 4": {
+   "name": "Promoting a risk-aware culture",
+   "text": "Policies, procedures, and methods are established, updated, and sustained as part of organizational SI risk management practices."
+  },
+  "GOVERN 5": {
+   "name": "Establishing stakeholder engagement processes",
+   "text": "Processes are in place for engagement with relevant SI actors throughout the SI lifecycle."
+  },
+  "GOVERN 6": {
+   "name": "Establishing third-party risk management for the SI system",
+   "text": "Policies and procedures are in place to address SI risks related to third-party products (algorithms and data) and other supply chain vulnerabilities."
+  },
+  "MAP 1": {
+   "name": "Understanding the operating context",
+   "text": "The SI system's deployment context is understood or re-evaluated, defined, and documented."
+  },
+  "MAP 2": {
+   "name": "Understanding the SI system",
+   "text": "Categorization of the SI system's tasks, technical methodologies, and oversight requirements is performed and documented."
+  },
+  "MAP 3": {
+   "name": "Understanding costs, benefits, and readiness",
+   "text": "SI capabilities, targeted usage, and goals, are benchmarked against expected benefits and potential costs (monetary and non-monetary)."
+  },
+  "MAP 4": {
+   "name": "Understanding SI system components",
+   "text": "Component-level impacts of the SI system, including third-party software and data are incorporated into SI system view."
+  },
+  "MAP 5": {
+   "name": "Understanding SI system impacts",
+   "text": "SI risk assessments to evaluate the likelihood and severity of potential impacts are conducted and recorded."
+  },
+  "MEASURE 1": {
+   "name": "Methods and metrics",
+   "text": "Appropriate methods and metrics for measuring SI-related risks are identified, documented, prioritized, and applied to the SI system."
+  },
+  "MEASURE 2": {
+   "name": "Evaluating SI systems",
+   "text": "SI systems are evaluated for trustworthiness characteristics based on organizational risk tolerance (see Section 1.2)."
+  },
+  "MEASURE 3": {
+   "name": "Tracking risks",
+   "text": "Risk tracking mechanisms are established."
+  },
+  "MEASURE 4": {
+   "name": "Gathering feedback on SI measurement",
+   "text": "Measurement efficacy is assessed, validated and documented against real-world performance in accordance with organizational risk tolerance."
+  },
+  "MANAGE 1": {
+   "name": "Prioritizing and responding to SI risk",
+   "text": "The SI risks identified in the MAP function and analyzed in the MEASURE function are prioritized, treated, and managed to ensure the SI system meets its objectives."
+  },
+  "MANAGE 2": {
+   "name": "Maximizing benefits",
+   "text": "Methods to maximize SI benefits and constrain negative impacts in accordance with organizational risk tolerance are planned, prepared, implemented and documented."
+  },
+  "MANAGE 3": {
+   "name": "Managing third-party risk",
+   "text": "SI benefits and risks from third-party entities are managed."
+  },
+  "MANAGE 4": {
+   "name": "Ongoing risk management",
+   "text": "Risk response, recovery, and communication plans are documented, regularly monitored, and executed upon the realization of SI risks."
+  }
+ },
+ "change_summary": {
+  "reworded": 23,
+  "rewritten": 45,
+  "minor": 3,
+  "same": 1
+ },
+ "reading_notes": [
+  "In the SI RMF 2.0 draft, MANAGE 1.4 is the only item without a short name.",
+  "The Generative AI Profile has 3 actions for MEASURE 2.10 (privacy risk), and none of them is tagged \"Data Privacy\". Filtering by that risk won't show this item.",
+  "GV-1.4-002 is tagged \"Civil Rights violations\", which is not one of the profile's own 12 risks. Shown as written.",
+  "4 actions are tagged \"Environmental\" instead of \"Environmental Impacts\"; counted as Environmental Impacts.",
+  "GV-1.1-002 appears only as an example in the profile's introduction; there is no action with that ID, so the profile has 211 actions, not 212."
+ ],
+ "subcategories": {
+  "GOVERN 1.1": {
+   "function": "Govern",
+   "category": "GOVERN 1",
+   "v1": {
+    "text": "Legal and regulatory requirements involving AI are understood, managed, and documented."
+   },
+   "v2": {
+    "name": "Legal and regulatory",
+    "text": "Applicable legal and regulatory requirements are understood, documented, and considered as part of organizational SI risk management."
+   },
+   "change": {
+    "similarity": 0.588,
+    "level": "reworded",
+    "ops": [
+     [
+      "+",
+      "Applicable"
+     ],
+     [
+      "=",
+      "legal and regulatory requirements"
+     ],
+     [
+      "-",
+      "involving AI"
+     ],
+     [
+      "=",
+      "are understood,"
+     ],
+     [
+      "-",
+      "managed"
+     ],
+     [
+      "+",
+      "documented"
+     ],
+     [
+      "=",
+      ", and"
+     ],
+     [
+      "-",
+      "documented"
+     ],
+     [
+      "+",
+      "considered as part of organizational SI risk management"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-1.1-001",
+     "text": "Align GAI development and use with applicable laws and regulations, including those related to data privacy, copyright and intellectual property law.",
+     "risks": [
+      "Data Privacy",
+      "Harmful Bias and Homogenization",
+      "Intellectual Property"
+     ]
+    }
+   ]
+  },
+  "GOVERN 1.2": {
+   "function": "Govern",
+   "category": "GOVERN 1",
+   "v1": {
+    "text": "The characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures."
+   },
+   "v2": {
+    "name": "Defining trustworthy SI policies",
+    "text": "Organizational polices are developed using the SI trustworthiness characteristics (see Section 3)."
+   },
+   "change": {
+    "similarity": 0.194,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "Organizational polices are developed using"
+     ],
+     [
+      "=",
+      "the"
+     ],
+     [
+      "+",
+      "SI trustworthiness"
+     ],
+     [
+      "=",
+      "characteristics"
+     ],
+     [
+      "-",
+      "of trustworthy AI are integrated into organizational policies, processes, and procedures"
+     ],
+     [
+      "+",
+      "(see Section 3)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-1.2-001",
+     "text": "Establish transparency policies and processes for documenting the origin and history of training data and generated data for GAI applications to advance digital content transparency, while balancing the proprietary nature of training approaches.",
+     "risks": [
+      "Data Privacy",
+      "Information Integrity",
+      "Intellectual Property"
+     ]
+    },
+    {
+     "id": "GV-1.2-002",
+     "text": "Establish policies to evaluate risk-relevant capabilities of GAI and robustness of safety measures, both prior to deployment and on an ongoing basis, through internal and external evaluations.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Information Security"
+     ]
+    }
+   ]
+  },
+  "GOVERN 1.3": {
+   "function": "Govern",
+   "category": "GOVERN 1",
+   "v1": {
+    "text": "Processes and procedures are in place to determine the needed level of risk management activities based on the organization's risk tolerance."
+   },
+   "v2": {
+    "name": "Establishing risk management processes",
+    "text": "Specific processes are established to determine the scale of risk management activities needed based on organizational risk tolerance (see Section 1.2)."
+   },
+   "change": {
+    "similarity": 0.609,
+    "level": "reworded",
+    "ops": [
+     [
+      "+",
+      "Specific"
+     ],
+     [
+      "=",
+      "processes"
+     ],
+     [
+      "-",
+      "and procedures"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "in place"
+     ],
+     [
+      "+",
+      "established"
+     ],
+     [
+      "=",
+      "to determine the"
+     ],
+     [
+      "-",
+      "needed level"
+     ],
+     [
+      "+",
+      "scale"
+     ],
+     [
+      "=",
+      "of risk management activities"
+     ],
+     [
+      "+",
+      "needed"
+     ],
+     [
+      "=",
+      "based on"
+     ],
+     [
+      "-",
+      "the organization's"
+     ],
+     [
+      "+",
+      "organizational"
+     ],
+     [
+      "=",
+      "risk tolerance"
+     ],
+     [
+      "+",
+      "(see Section 1.2)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-1.3-001",
+     "text": "Consider the following factors when updating or defining risk tiers for GAI: Abuses and impacts to information integrity; Dependencies between GAI and other IT or data systems; Harm to fundamental rights or public safety; Presentation of obscene, objectionable, offensive, discriminatory, invalid or untruthful output; Psychological impacts to humans (e.g., anthropomorphization, algorithmic aversion, emotional entanglement); Possibility for malicious use; Whether the system introduces significant new security vulnerabilities; Anticipated system impact on some groups compared to others; Unreliable decision making capabilities, validity, adaptability, and variability of GAI system performance over time.",
+     "risks": [
+      "Information Integrity",
+      "Obscene, Degrading, and/or Abusive Content",
+      "Value Chain and Component Integration",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content",
+      "CBRN Information or Capabilities"
+     ]
+    },
+    {
+     "id": "GV-1.3-002",
+     "text": "Establish minimum thresholds for performance or assurance criteria and review as part of deployment approval (“go/”no-go”) policies, procedures, and processes, with reviewed processes and approval thresholds reflecting measurement of GAI capabilities and risks.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Confabulation",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "GV-1.3-003",
+     "text": "Establish a test plan and response policy, before developing highly capable models, to periodically evaluate whether the model may misuse CBRN information or capabilities and/or offensive cyber capabilities.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "GV-1.3-004",
+     "text": "Obtain input from stakeholder communities to identify unacceptable use, in accordance with activities in the AI RMF Map function.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Obscene, Degrading, and/or Abusive Content",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "GV-1.3-005",
+     "text": "Maintain an updated hierarchy of identified and expected GAI risks connected to contexts of GAI model advancement and use, potentially including specialized risk levels for GAI systems that address issues such as model collapse and algorithmic monoculture.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "GV-1.3-006",
+     "text": "Reevaluate organizational risk tolerances to account for unacceptable negative risk (such as where significant negative impacts are imminent, severe harms are actually occurring, or large-scale risks could occur); and broad GAI negative risks, including: Immature safety or risk cultures related to AI and GAI design, development and deployment, public information integrity risks, including impacts on democratic processes, unknown long-term performance characteristics of GAI.",
+     "risks": [
+      "Information Integrity",
+      "Dangerous, Violent, or Hateful Content",
+      "CBRN Information or Capabilities"
+     ]
+    },
+    {
+     "id": "GV-1.3-007",
+     "text": "Devise a plan to halt development or deployment of a GAI system that poses unacceptable negative risk. CBRN Information and Capability",
+     "risks": [
+      "Information Security",
+      "Information Integrity"
+     ]
+    }
+   ]
+  },
+  "GOVERN 1.4": {
+   "function": "Govern",
+   "category": "GOVERN 1",
+   "v1": {
+    "text": "The risk management process and its outcomes are established through transparent policies, procedures, and other controls based on organizational risk priorities."
+   },
+   "v2": {
+    "name": "Establishing transparency and documentation processes",
+    "text": "Documentation processes and controls are implemented to ensure SI risk management is sufficiently transparent in accordance with organizational risk priorities (see Section 1.3)."
+   },
+   "change": {
+    "similarity": 0.28,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "The"
+     ],
+     [
+      "+",
+      "Documentation processes and controls are implemented to ensure SI"
+     ],
+     [
+      "=",
+      "risk management"
+     ],
+     [
+      "-",
+      "process and its outcomes are established through"
+     ],
+     [
+      "+",
+      "is sufficiently"
+     ],
+     [
+      "=",
+      "transparent"
+     ],
+     [
+      "-",
+      "policies, procedures, and other controls based on"
+     ],
+     [
+      "+",
+      "in accordance with"
+     ],
+     [
+      "=",
+      "organizational risk priorities"
+     ],
+     [
+      "+",
+      "(see Section 1.3)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-1.4-001",
+     "text": "Establish policies and mechanisms to prevent GAI systems from generating CSAM, NCII or content that violates the law.",
+     "risks": [
+      "Obscene, Degrading, and/or Abusive Content",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "GV-1.4-002",
+     "text": "Establish transparent acceptable use policies for GAI that address illegal use or applications of GAI.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Obscene, Degrading, and/or Abusive Content",
+      "Data Privacy"
+     ],
+     "other_tags": [
+      "Civil Rights violations"
+     ]
+    }
+   ]
+  },
+  "GOVERN 1.5": {
+   "function": "Govern",
+   "category": "GOVERN 1",
+   "v1": {
+    "text": "Ongoing monitoring and periodic review of the risk management process and its outcomes are planned, organizational roles and responsibilities are clearly defined, including determining the frequency of periodic review."
+   },
+   "v2": {
+    "name": "Establishing monitoring and review processes",
+    "text": "Roles are defined and processes are in place for the continuous monitoring and periodic review of SI risk outcomes. (see Section 1.4)."
+   },
+   "change": {
+    "similarity": 0.276,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Ongoing"
+     ],
+     [
+      "+",
+      "Roles are defined and processes are in place for the continuous"
+     ],
+     [
+      "=",
+      "monitoring and periodic review of"
+     ],
+     [
+      "-",
+      "the"
+     ],
+     [
+      "+",
+      "SI"
+     ],
+     [
+      "=",
+      "risk"
+     ],
+     [
+      "-",
+      "management process and its"
+     ],
+     [
+      "=",
+      "outcomes"
+     ],
+     [
+      "-",
+      "are planned, organizational roles and responsibilities are clearly defined, including determining the frequency of periodic review"
+     ],
+     [
+      "=",
+      "."
+     ],
+     [
+      "+",
+      "(see Section 1.4)."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-1.5-001",
+     "text": "Define organizational responsibilities for periodic review of content provenance and incident monitoring for GAI systems.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "GV-1.5-002",
+     "text": "Establish organizational policies and procedures for after action reviews of GAI system incident response and incident disclosures, to identify gaps; Update incident response and incident disclosure processes as required.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "GV-1.5-003",
+     "text": "Maintain a document retention policy to keep history for test, evaluation, validation, and verification (TEVV), and digital content transparency methods for GAI.",
+     "risks": [
+      "Information Integrity",
+      "Intellectual Property"
+     ]
+    }
+   ]
+  },
+  "GOVERN 1.6": {
+   "function": "Govern",
+   "category": "GOVERN 1",
+   "v1": {
+    "text": "Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities."
+   },
+   "v2": {
+    "name": "Building the SI inventory",
+    "text": "An inventory of SI systems is maintained, and resources are allocated according to organizational risk priorities (see Section 1.3)."
+   },
+   "change": {
+    "similarity": 0.55,
+    "level": "reworded",
+    "ops": [
+     [
+      "-",
+      "Mechanisms are in place to"
+     ],
+     [
+      "+",
+      "An"
+     ],
+     [
+      "=",
+      "inventory"
+     ],
+     [
+      "+",
+      "of"
+     ],
+     [
+      "=",
+      "SI systems"
+     ],
+     [
+      "+",
+      "is maintained,"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "+",
+      "resources"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "resourced"
+     ],
+     [
+      "+",
+      "allocated"
+     ],
+     [
+      "=",
+      "according to organizational risk priorities"
+     ],
+     [
+      "+",
+      "(see Section 1.3)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-1.6-001",
+     "text": "Enumerate organizational GAI systems for incorporation into AI system inventory and adjust AI system inventory requirements to account for GAI risks.",
+     "risks": [
+      "Information Security"
+     ]
+    },
+    {
+     "id": "GV-1.6-002",
+     "text": "Define any inventory exemptions in organizational policies for GAI systems embedded into application software.",
+     "risks": [
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-1.6-003",
+     "text": "In addition to general model, governance, and risk information, consider the following items in GAI system inventory entries: Data provenance information (e.g., source, signatures, versioning, watermarks); Known issues reported from internal bug tracking or external information sharing resources (e.g., AI incident database, AVID, CVE, NVD, or OECD AI incident monitor); Human oversight roles and responsibilities; Special rights and considerations for intellectual property, licensed works, or personal, privileged, proprietary or sensitive data; Underlying foundation models, versions of underlying models, and access modes.",
+     "risks": [
+      "Data Privacy",
+      "Human-AI Configuration",
+      "Information Integrity",
+      "Intellectual Property",
+      "Value Chain and Component Integration"
+     ]
+    }
+   ]
+  },
+  "GOVERN 1.7": {
+   "function": "Govern",
+   "category": "GOVERN 1",
+   "v1": {
+    "text": "Processes and procedures are in place for decommissioning and phasing out of AI systems safely and in a manner that does not increase risks or decrease the organization's trustworthiness."
+   },
+   "v2": {
+    "name": "Establishing decommissioning processes",
+    "text": "Processes and procedures are in place to retire or take SI systems offline without exceeding organizational risk tolerance (see Section 1.2)."
+   },
+   "change": {
+    "similarity": 0.333,
+    "level": "rewritten",
+    "ops": [
+     [
+      "=",
+      "Processes and procedures are in place"
+     ],
+     [
+      "-",
+      "for decommissioning and phasing out of"
+     ],
+     [
+      "+",
+      "to retire or take"
+     ],
+     [
+      "=",
+      "SI systems"
+     ],
+     [
+      "-",
+      "safely and in a manner that does not increase risks or decrease the organization's trustworthiness"
+     ],
+     [
+      "+",
+      "offline without exceeding organizational risk tolerance (see Section 1.2)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-1.7-001",
+     "text": "Protocols are put in place to ensure GAI systems are able to be deactivated when necessary.",
+     "risks": [
+      "Information Security",
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-1.7-002",
+     "text": "Consider the following factors when decommissioning GAI systems: Data retention requirements; Data security, e.g., containment, protocols, Data leakage after decommissioning; Dependencies between upstream, downstream, or other data, internet of things (IOT) or AI systems; Use of open-source data or models; Users' emotional entanglement with GAI functions.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Security",
+      "Value Chain and Component Integration"
+     ]
+    }
+   ]
+  },
+  "GOVERN 2.1": {
+   "function": "Govern",
+   "category": "GOVERN 2",
+   "v1": {
+    "text": "Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization."
+   },
+   "v2": {
+    "name": "Establishing roles and responsibilities",
+    "text": "Defined roles, responsibilities, and communication channels for SI risk management are established or updated and disseminated across the organization (see Section 3.4)."
+   },
+   "change": {
+    "similarity": 0.351,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "Defined"
+     ],
+     [
+      "=",
+      "roles"
+     ],
+     [
+      "-",
+      "and"
+     ],
+     [
+      "+",
+      ","
+     ],
+     [
+      "=",
+      "responsibilities"
+     ],
+     [
+      "-",
+      "and lines of communication related to mapping, measuring"
+     ],
+     [
+      "=",
+      ", and"
+     ],
+     [
+      "-",
+      "managing"
+     ],
+     [
+      "+",
+      "communication channels for"
+     ],
+     [
+      "=",
+      "SI"
+     ],
+     [
+      "-",
+      "risks"
+     ],
+     [
+      "+",
+      "risk management"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "documented"
+     ],
+     [
+      "+",
+      "established or updated"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "are clear to individuals and teams throughout"
+     ],
+     [
+      "+",
+      "disseminated across"
+     ],
+     [
+      "=",
+      "the organization"
+     ],
+     [
+      "+",
+      "(see Section 3.4)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-2.1-001",
+     "text": "Establish organizational roles, policies, and procedures for communicating GAI incidents and performance to AI Actors and downstream stakeholders (including those potentially impacted), via community or official resources (e.g., AI incident database, AVID, CVE, NVD, or OECD AI incident monitor).",
+     "risks": [
+      "Human-AI Configuration",
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-2.1-002",
+     "text": "Establish procedures to engage teams for GAI system incident response with diverse composition and responsibilities based on the particular incident type.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "GV-2.1-003",
+     "text": "Establish processes to verify the AI Actors conducting GAI incident response tasks demonstrate and maintain the appropriate skills and training.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "GV-2.1-004",
+     "text": "When systems may raise national security risks, involve national security professionals in mapping, measuring, and managing those risks.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Dangerous, Violent, or Hateful Content",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "GV-2.1-005",
+     "text": "Create mechanisms to provide protections for whistleblowers who report, based on reasonable belief, when the organization violates relevant laws or poses a specific and empirically well-substantiated negative risk to public safety (or has already caused harm).",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    }
+   ]
+  },
+  "GOVERN 2.2": {
+   "function": "Govern",
+   "category": "GOVERN 2",
+   "v1": {
+    "text": "The organization's personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements."
+   },
+   "v2": {
+    "name": "Training for SI risk management",
+    "text": "Procedures are in place for personnel and external partners to receive organization-defined SI risk training that aligns their duties with organizational SI risk management priorities (see Section 1.3)."
+   },
+   "change": {
+    "similarity": 0.267,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "The organization's"
+     ],
+     [
+      "+",
+      "Procedures are in place for"
+     ],
+     [
+      "=",
+      "personnel and"
+     ],
+     [
+      "+",
+      "external"
+     ],
+     [
+      "=",
+      "partners"
+     ],
+     [
+      "+",
+      "to"
+     ],
+     [
+      "=",
+      "receive"
+     ],
+     [
+      "+",
+      "organization-defined SI risk training that aligns their duties with organizational"
+     ],
+     [
+      "=",
+      "SI risk management"
+     ],
+     [
+      "-",
+      "training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements"
+     ],
+     [
+      "+",
+      "priorities (see Section 1.3)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "GOVERN 2.3": {
+   "function": "Govern",
+   "category": "GOVERN 2",
+   "v1": {
+    "text": "Executive leadership of the organization takes responsibility for decisions about risks associated with AI system development and deployment."
+   },
+   "v2": {
+    "name": "Accountability of executive leadership",
+    "text": "Procedures enable executive leadership to provide oversight and accountability for high-level decisions regarding SI system risks."
+   },
+   "change": {
+    "similarity": 0.389,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "Procedures enable"
+     ],
+     [
+      "=",
+      "executive leadership"
+     ],
+     [
+      "-",
+      "of the organization takes responsibility"
+     ],
+     [
+      "+",
+      "to provide oversight and accountability"
+     ],
+     [
+      "=",
+      "for"
+     ],
+     [
+      "+",
+      "high-level"
+     ],
+     [
+      "=",
+      "decisions"
+     ],
+     [
+      "-",
+      "about risks associated with"
+     ],
+     [
+      "+",
+      "regarding"
+     ],
+     [
+      "=",
+      "SI system"
+     ],
+     [
+      "-",
+      "development and deployment"
+     ],
+     [
+      "+",
+      "risks"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "GOVERN 3.1": {
+   "function": "Govern",
+   "category": "GOVERN 3",
+   "v1": {
+    "text": "Decision-makings related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds)."
+   },
+   "v2": {
+    "name": "Leveraging organizational perspectives",
+    "text": "Risk-related decision making is informed by a team possessing an end-to-end SI lifecycle view, applicable skills, and technical expertise (see Section 2 and Table 1)."
+   },
+   "change": {
+    "similarity": 0.294,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Decision-makings related to mapping, measuring, and managing AI risks throughout the lifecycle"
+     ],
+     [
+      "+",
+      "Risk-related decision making"
+     ],
+     [
+      "=",
+      "is informed by a"
+     ],
+     [
+      "-",
+      "diverse"
+     ],
+     [
+      "=",
+      "team"
+     ],
+     [
+      "-",
+      "(e.g."
+     ],
+     [
+      "+",
+      "possessing an end-to-end SI lifecycle view"
+     ],
+     [
+      "=",
+      ","
+     ],
+     [
+      "-",
+      "diversity of demographics, disciplines, experience, expertise"
+     ],
+     [
+      "+",
+      "applicable skills"
+     ],
+     [
+      "=",
+      ", and"
+     ],
+     [
+      "-",
+      "backgrounds"
+     ],
+     [
+      "+",
+      "technical expertise (see Section 2 and Table 1"
+     ],
+     [
+      "=",
+      ")."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "GOVERN 3.2": {
+   "function": "Govern",
+   "category": "GOVERN 3",
+   "v1": {
+    "text": "Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems."
+   },
+   "v2": {
+    "name": "Defining human-SI configuration",
+    "text": "Policies define and differentiate roles and responsibilities for human-SI configurations and the oversight of SI systems."
+   },
+   "change": {
+    "similarity": 0.769,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "Policies"
+     ],
+     [
+      "-",
+      "and procedures are in place to"
+     ],
+     [
+      "=",
+      "define and differentiate roles and responsibilities for"
+     ],
+     [
+      "-",
+      "human-AI"
+     ],
+     [
+      "+",
+      "human-SI"
+     ],
+     [
+      "=",
+      "configurations and"
+     ],
+     [
+      "+",
+      "the"
+     ],
+     [
+      "=",
+      "oversight of SI systems."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-3.2-001",
+     "text": "Policies are in place to bolster oversight of GAI systems with independent evaluations or assessments of GAI models or systems where the type and robustness of evaluations are proportional to the identified risks.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "GV-3.2-002",
+     "text": "Consider adjustment of organizational roles and components across lifecycle stages of large or complex GAI systems, including: Test and evaluation, validation, and red-teaming of GAI systems; GAI content moderation; GAI system development and engineering; Increased accessibility of GAI tools, interfaces, and systems, Incident response and containment.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Security",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "GV-3.2-003",
+     "text": "Define acceptable use policies for GAI interfaces, modalities, and human-AI configurations (i.e., for chatbots and decision-making tasks), including criteria for the kinds of queries GAI applications should refuse to respond to.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "GV-3.2-004",
+     "text": "Establish policies for user feedback mechanisms for GAI systems which include thorough instructions and any mechanisms for recourse.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "GV-3.2-005",
+     "text": "Engage in threat modeling to anticipate potential risks from GAI systems.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Information Security"
+     ]
+    }
+   ]
+  },
+  "GOVERN 4.1": {
+   "function": "Govern",
+   "category": "GOVERN 4",
+   "v1": {
+    "text": "Organizational policies, and practices are in place to foster a critical thinking and safety-first mindset in the design, development, deployment, and uses of AI systems to minimize negative impacts."
+   },
+   "v2": {
+    "name": "Establishing a risk-aware culture",
+    "text": "Critical thinking and a risk-aware mindset are fostered by policies and procedures throughout the SI lifecycle (see Section 1.4)."
+   },
+   "change": {
+    "similarity": 0.25,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Organizational policies, and practices are in place to foster a"
+     ],
+     [
+      "=",
+      "Critical thinking and"
+     ],
+     [
+      "-",
+      "safety-first"
+     ],
+     [
+      "+",
+      "a risk-aware"
+     ],
+     [
+      "=",
+      "mindset"
+     ],
+     [
+      "-",
+      "in"
+     ],
+     [
+      "+",
+      "are fostered by policies and procedures throughout"
+     ],
+     [
+      "=",
+      "the"
+     ],
+     [
+      "-",
+      "design, development, deployment, and uses of"
+     ],
+     [
+      "=",
+      "SI"
+     ],
+     [
+      "-",
+      "systems to minimize negative impacts"
+     ],
+     [
+      "+",
+      "lifecycle (see Section 1.4)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-4.1-001",
+     "text": "Establish policies and procedures that address continual improvement processes for GAI risk measurement. Address general risks associated with a lack of explainability and transparency in GAI systems by using ample documentation and techniques such as: application of gradient-based attributions, occlusion/term reduction, counterfactual prompts and prompt engineering, and analysis of embeddings; Assess and update risk measurement approaches at regular cadences.",
+     "risks": [
+      "Confabulation"
+     ]
+    },
+    {
+     "id": "GV-4.1-002",
+     "text": "Establish policies, procedures, and processes detailing risk measurement in context of use with standardized measurement protocols and structured public feedback exercises such as AI red-teaming or independent external evaluations. CBRN Information and Capability",
+     "risks": [
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-4.1-003",
+     "text": "Establish policies, procedures, and processes for oversight functions (e.g., senior leadership, legal, compliance, including internal evaluation) across the GAI lifecycle, from problem formulation and supply chains to system decommission.",
+     "risks": [
+      "Value Chain and Component Integration"
+     ]
+    }
+   ]
+  },
+  "GOVERN 4.2": {
+   "function": "Govern",
+   "category": "GOVERN 4",
+   "v1": {
+    "text": "Organizational teams document the risks and potential impacts of the AI technology they design, develop, deploy, evaluate and use, and communicate about the impacts more broadly."
+   },
+   "v2": {
+    "name": "Documenting impact",
+    "text": "Methods are in place to track the risks and potential impacts of SI technology (see Section 3.4) to inform SI risk assessments (see MAP 5)."
+   },
+   "change": {
+    "similarity": 0.295,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Organizational teams document"
+     ],
+     [
+      "+",
+      "Methods are in place to track"
+     ],
+     [
+      "=",
+      "the risks and potential impacts of"
+     ],
+     [
+      "-",
+      "the"
+     ],
+     [
+      "=",
+      "SI technology"
+     ],
+     [
+      "-",
+      "they design, develop, deploy, evaluate and use, and communicate about the impacts more broadly"
+     ],
+     [
+      "+",
+      "(see Section 3.4) to inform SI risk assessments (see MAP 5)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-4.2-001",
+     "text": "Establish terms of use and terms of service for GAI systems.",
+     "risks": [
+      "Intellectual Property",
+      "Dangerous, Violent, or Hateful Content",
+      "Obscene, Degrading, and/or Abusive Content"
+     ]
+    },
+    {
+     "id": "GV-4.2-002",
+     "text": "Include relevant AI Actors in the GAI system risk identification process.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "GV-4.2-003",
+     "text": "Verify that downstream GAI system impacts (such as the use of third-party plugins) are included in the impact documentation process.",
+     "risks": [
+      "Value Chain and Component Integration"
+     ]
+    }
+   ]
+  },
+  "GOVERN 4.3": {
+   "function": "Govern",
+   "category": "GOVERN 4",
+   "v1": {
+    "text": "Organizational practices are in place to enable AI testing, identification of incidents, and information sharing."
+   },
+   "v2": {
+    "name": "Establishing SI incident response and information-sharing processes",
+    "text": "Monitoring systems, methods, and communication protocols are established to identify and classify impacts, and report SI system performance to relevant parties (see Section 3.1)."
+   },
+   "change": {
+    "similarity": 0.167,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Organizational practices are in place to enable AI testing"
+     ],
+     [
+      "+",
+      "Monitoring systems"
+     ],
+     [
+      "=",
+      ","
+     ],
+     [
+      "-",
+      "identification of incidents"
+     ],
+     [
+      "+",
+      "methods"
+     ],
+     [
+      "=",
+      ", and"
+     ],
+     [
+      "-",
+      "information sharing"
+     ],
+     [
+      "+",
+      "communication protocols are established to identify and classify impacts, and report SI system performance to relevant parties (see Section 3.1)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-4.3-002",
+     "text": "Establish organizational practices to identify the minimum set of criteria necessary for GAI system incident reporting such as: System ID (auto-generated most likely), Title, Reporter, System/Source, Data Reported, Date of Incident, Description, Impact(s), Stakeholder(s) Impacted.",
+     "risks": [
+      "Information Security"
+     ]
+    },
+    {
+     "id": "GV-4.3-003",
+     "text": "Verify information sharing and feedback mechanisms among individuals and organizations regarding any negative impact from GAI systems.",
+     "risks": [
+      "Information Integrity",
+      "Data Privacy"
+     ]
+    }
+   ]
+  },
+  "GOVERN 5.1": {
+   "function": "Govern",
+   "category": "GOVERN 5",
+   "v1": {
+    "text": "Organizational policies and practices are in place to collect, consider, prioritize, and integrate feedback from those external to the team that developed or deployed the AI system regarding the potential individual and societal impacts related to AI risks."
+   },
+   "v2": {
+    "name": "Creating stakeholder engagement processes",
+    "text": "Organizational policies and practices are in place to solicit feedback from relevant stakeholders regarding an SI system's potential impacts in accordance with organizational risk tolerance (see Section 1.2)."
+   },
+   "change": {
+    "similarity": 0.384,
+    "level": "rewritten",
+    "ops": [
+     [
+      "=",
+      "Organizational policies and practices are in place to"
+     ],
+     [
+      "-",
+      "collect, consider, prioritize, and integrate"
+     ],
+     [
+      "+",
+      "solicit"
+     ],
+     [
+      "=",
+      "feedback from"
+     ],
+     [
+      "-",
+      "those external to the team that developed or deployed the"
+     ],
+     [
+      "+",
+      "relevant stakeholders regarding an"
+     ],
+     [
+      "=",
+      "SI"
+     ],
+     [
+      "-",
+      "system regarding the"
+     ],
+     [
+      "+",
+      "system's"
+     ],
+     [
+      "=",
+      "potential"
+     ],
+     [
+      "-",
+      "individual and societal"
+     ],
+     [
+      "=",
+      "impacts"
+     ],
+     [
+      "-",
+      "related to AI risks"
+     ],
+     [
+      "+",
+      "in accordance with organizational risk tolerance (see Section 1.2)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-5.1-001",
+     "text": "Allocate time and resources for outreach, feedback, and recourse processes in GAI system development.",
+     "risks": [
+      "Human-AI Configuration",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "GV-5.1-002",
+     "text": "Document interactions with GAI systems to users prior to interactive activities, particularly in contexts involving more significant risks.",
+     "risks": [
+      "Human-AI Configuration",
+      "Confabulation"
+     ]
+    }
+   ]
+  },
+  "GOVERN 5.2": {
+   "function": "Govern",
+   "category": "GOVERN 5",
+   "v1": {
+    "text": "Mechanisms are established to enable AI actors to regularly incorporate adjudicated feedback from relevant AI actors into system design and implementation."
+   },
+   "v2": {
+    "name": "Ensuring stakeholder engagement",
+    "text": "Procedures enable the adjudication, prioritization, and incorporation of relevant stakeholder feedback into the design and/or implementation of an SI system."
+   },
+   "change": {
+    "similarity": 0.298,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Mechanisms are established to"
+     ],
+     [
+      "+",
+      "Procedures"
+     ],
+     [
+      "=",
+      "enable"
+     ],
+     [
+      "-",
+      "AI actors to regularly incorporate adjudicated"
+     ],
+     [
+      "+",
+      "the adjudication, prioritization, and incorporation of relevant stakeholder"
+     ],
+     [
+      "=",
+      "feedback"
+     ],
+     [
+      "-",
+      "from relevant AI actors"
+     ],
+     [
+      "=",
+      "into"
+     ],
+     [
+      "-",
+      "system"
+     ],
+     [
+      "+",
+      "the"
+     ],
+     [
+      "=",
+      "design and"
+     ],
+     [
+      "+",
+      "/ or"
+     ],
+     [
+      "=",
+      "implementation"
+     ],
+     [
+      "+",
+      "of an SI system"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "GOVERN 6.1": {
+   "function": "Govern",
+   "category": "GOVERN 6",
+   "v1": {
+    "text": "Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third party's intellectual property or other rights."
+   },
+   "v2": {
+    "name": "Establishing third-party risk management processes",
+    "text": "Protocols are established to bridge transparency gaps in third-party components, perform TEVV on external products, and safeguard proprietary data."
+   },
+   "change": {
+    "similarity": 0.078,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Policies"
+     ],
+     [
+      "+",
+      "Protocols are established to bridge transparency gaps in third-party components, perform TEVV on external products,"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third party's intellectual property or other rights"
+     ],
+     [
+      "+",
+      "safeguard proprietary data"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-6.1-001",
+     "text": "Categorize different types of GAI content with associated third-party rights (e.g., copyright, intellectual property, data privacy).",
+     "risks": [
+      "Data Privacy",
+      "Intellectual Property",
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-6.1-002",
+     "text": "Conduct joint educational activities and events in collaboration with third parties to promote best practices for managing GAI risks.",
+     "risks": [
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-6.1-003",
+     "text": "Develop and validate approaches for measuring the success of content provenance management efforts with third parties (e.g., incidents detected and response times).",
+     "risks": [
+      "Information Integrity",
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-6.1-004",
+     "text": "Draft and maintain well-defined contracts and service level agreements (SLAs) that specify content ownership, usage rights, quality standards, security requirements, and content provenance expectations for GAI systems.",
+     "risks": [
+      "Information Integrity",
+      "Information Security",
+      "Intellectual Property"
+     ]
+    },
+    {
+     "id": "GV-6.1-005",
+     "text": "Implement a use-cased based supplier risk assessment framework to evaluate and monitor third-party entities' performance and adherence to content provenance standards and technologies to detect anomalies and unauthorized changes; services acquisition and value chain risk management; and legal compliance.",
+     "risks": [
+      "Data Privacy",
+      "Information Integrity",
+      "Information Security",
+      "Intellectual Property",
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-6.1-006",
+     "text": "Include clauses in contracts which allow an organization to evaluate third-party GAI processes and standards.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "GV-6.1-007",
+     "text": "Inventory all third-party entities with access to organizational content and establish approved GAI technology and service provider lists.",
+     "risks": [
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-6.1-008",
+     "text": "Maintain records of changes to content made by third parties to promote content provenance, including sources, timestamps, metadata.",
+     "risks": [
+      "Information Integrity",
+      "Value Chain and Component Integration",
+      "Intellectual Property"
+     ]
+    },
+    {
+     "id": "GV-6.1-009",
+     "text": "Update and integrate due diligence processes for GAI acquisition and procurement vendor assessments to include intellectual property, data privacy, security, and other risks. For example, update processes to: Address solutions that may rely on embedded GAI technologies; Address ongoing monitoring, assessments, and alerting, dynamic risk assessments, and real-time reporting tools for monitoring third-party GAI risks; Consider policy adjustments across GAI modeling libraries, tools and APIs, fine-tuned models, and embedded tools; Assess GAI vendors, open-source or proprietary GAI tools, or GAI service providers against incident or vulnerability databases.",
+     "risks": [
+      "Data Privacy",
+      "Human-AI Configuration",
+      "Information Security",
+      "Intellectual Property",
+      "Value Chain and Component Integration",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "GV-6.1-010",
+     "text": "Update GAI acceptable use policies to address proprietary and open-source GAI technologies and data, and contractors, consultants, and other third-party personnel.",
+     "risks": [
+      "Intellectual Property",
+      "Value Chain and Component Integration"
+     ]
+    }
+   ]
+  },
+  "GOVERN 6.2": {
+   "function": "Govern",
+   "category": "GOVERN 6",
+   "v1": {
+    "text": "Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk."
+   },
+   "v2": {
+    "name": "Establishing contingency plans for critical third parties",
+    "text": "Specific response processes are in place to mitigate failures or security incidents originating from third-party data or SI systems as required."
+   },
+   "change": {
+    "similarity": 0.651,
+    "level": "reworded",
+    "ops": [
+     [
+      "-",
+      "Contingency"
+     ],
+     [
+      "+",
+      "Specific response"
+     ],
+     [
+      "=",
+      "processes are in place to"
+     ],
+     [
+      "-",
+      "handle"
+     ],
+     [
+      "+",
+      "mitigate"
+     ],
+     [
+      "=",
+      "failures or"
+     ],
+     [
+      "+",
+      "security"
+     ],
+     [
+      "=",
+      "incidents"
+     ],
+     [
+      "-",
+      "in"
+     ],
+     [
+      "+",
+      "originating from"
+     ],
+     [
+      "=",
+      "third-party data or SI systems"
+     ],
+     [
+      "-",
+      "deemed to be high-risk"
+     ],
+     [
+      "+",
+      "as required"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "GV-6.2-001",
+     "text": "Document GAI risks associated with system value chain to identify over-reliance on third-party data and to identify fallbacks.",
+     "risks": [
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-6.2-002",
+     "text": "Document incidents involving third-party GAI data and systems, including open- data and open-source software.",
+     "risks": [
+      "Intellectual Property",
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-6.2-003",
+     "text": "Establish incident response plans for third-party GAI technologies: Align incident response plans with impacts enumerated in MAP 5.1; Communicate third-party GAI incident response plans to all relevant AI Actors; Define ownership of GAI incident response functions; Rehearse third-party GAI incident response plans at a regular cadence; Improve incident response plans based on retrospective learning; Review incident response plans for alignment with relevant breach reporting, data protection, data privacy, or other laws.",
+     "risks": [
+      "Data Privacy",
+      "Human-AI Configuration",
+      "Information Security",
+      "Value Chain and Component Integration",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "GV-6.2-004",
+     "text": "Establish policies and procedures for continuous monitoring of third-party GAI systems in deployment.",
+     "risks": [
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "GV-6.2-005",
+     "text": "Establish policies and procedures that address GAI data redundancy, including model weights and other system artifacts.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "GV-6.2-006",
+     "text": "Establish policies and procedures to test and manage risks related to rollover and fallback technologies for GAI systems, acknowledging that rollover and fallback may include manual processing.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "GV-6.2-007",
+     "text": "Review vendor contracts and avoid arbitrary or capricious termination of critical GAI technologies or vendor services and non-standard terms that may amplify or defer liability in unexpected ways and/or contribute to unauthorized data collection by vendors or third-parties (e.g., secondary data use). Consider: Clear assignment of liability and responsibility for incidents, GAI system changes over time (e.g., fine-tuning, drift, decay); Request: Notification and disclosure for serious incidents arising from third-party data and systems; Service Level Agreements (SLAs) in vendor contracts that address incident response, response times, and availability of critical support.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Security",
+      "Value Chain and Component Integration"
+     ]
+    }
+   ]
+  },
+  "MAP 1.1": {
+   "function": "Map",
+   "category": "MAP 1",
+   "v1": {
+    "text": "Intended purpose, potentially beneficial uses, context-specific laws, norms and expectations, and prospective settings in which the AI system will be deployed are understood and documented. Considerations include: specific set or types of users along with their expectations; potential positive and negative impacts of system uses to individuals, communities, organizations, society, and the planet; assumptions and related limitations about AI system purposes; uses and risks across the development or product AI lifecycle; TEVV and system metrics."
+   },
+   "v2": {
+    "name": "Defining operating context",
+    "text": "The system's purpose, operating and legal context, and user expectations are established. Typical considerations include: range of user expectations; impacts and risks across the SI lifecycle; assumptions and limitations; and available performance and risk measures (e.g., TEVV, system metrics)."
+   },
+   "change": {
+    "similarity": 0.352,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Intended"
+     ],
+     [
+      "+",
+      "The system's"
+     ],
+     [
+      "=",
+      "purpose,"
+     ],
+     [
+      "-",
+      "potentially beneficial uses, context-specific laws, norms"
+     ],
+     [
+      "+",
+      "operating"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "expectations"
+     ],
+     [
+      "+",
+      "legal context"
+     ],
+     [
+      "=",
+      ", and"
+     ],
+     [
+      "-",
+      "prospective settings in which the AI system will be deployed"
+     ],
+     [
+      "+",
+      "user expectations"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "understood and documented"
+     ],
+     [
+      "+",
+      "established"
+     ],
+     [
+      "=",
+      "."
+     ],
+     [
+      "+",
+      "Typical"
+     ],
+     [
+      "=",
+      "considerations include:"
+     ],
+     [
+      "-",
+      "specific set or types"
+     ],
+     [
+      "+",
+      "range"
+     ],
+     [
+      "=",
+      "of"
+     ],
+     [
+      "-",
+      "users along with their"
+     ],
+     [
+      "+",
+      "user"
+     ],
+     [
+      "=",
+      "expectations;"
+     ],
+     [
+      "-",
+      "potential positive and negative"
+     ],
+     [
+      "=",
+      "impacts"
+     ],
+     [
+      "-",
+      "of system uses to individuals, communities, organizations, society, and the planet; assumptions and related limitations about AI system purposes; uses"
+     ],
+     [
+      "=",
+      "and risks across the"
+     ],
+     [
+      "-",
+      "development or product"
+     ],
+     [
+      "=",
+      "SI lifecycle;"
+     ],
+     [
+      "+",
+      "assumptions and limitations; and available performance and risk measures (e.g.,"
+     ],
+     [
+      "=",
+      "TEVV"
+     ],
+     [
+      "-",
+      "and"
+     ],
+     [
+      "+",
+      ","
+     ],
+     [
+      "=",
+      "system metrics"
+     ],
+     [
+      "+",
+      ")"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MP-1.1-001",
+     "text": "When identifying intended purposes, consider factors such as internal vs. external use, narrow vs. broad application scope, fine-tuning, and varieties of data sources (e.g., grounding, retrieval-augmented generation).",
+     "risks": [
+      "Data Privacy",
+      "Intellectual Property"
+     ]
+    },
+    {
+     "id": "MP-1.1-002",
+     "text": "Determine and document the expected and acceptable GAI system context of use in collaboration with socio-cultural and other domain experts, by assessing: Assumptions and limitations; Direct value to the organization; Intended operational environment and observed usage patterns; Potential positive and negative impacts to individuals, public safety, groups, communities, organizations, democratic institutions, and the physical environment; Social norms and expectations.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MP-1.1-003",
+     "text": "Document risk measurement plans to address identified risks. Plans may include, as applicable: Individual and group cognitive biases (e.g., confirmation bias, funding bias, groupthink) for AI Actors involved in the design, implementation, and use of GAI systems; Known past GAI system incidents and failure modes; In-context use and foreseeable misuse, abuse, and off-label use; Over reliance on quantitative metrics and methodologies without sufficient awareness of their limitations in the context(s) of use; Standard measurement and structured human feedback approaches; Anticipated human-AI configurations.",
+     "risks": [
+      "Human-AI Configuration",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MP-1.1-004",
+     "text": "Identify and document foreseeable illegal uses or applications of the GAI system that surpass organizational risk tolerances.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Dangerous, Violent, or Hateful Content",
+      "Obscene, Degrading, and/or Abusive Content"
+     ]
+    }
+   ]
+  },
+  "MAP 1.2": {
+   "function": "Map",
+   "category": "MAP 1",
+   "v1": {
+    "text": "Inter-disciplinary AI actors, competencies, skills and capacities for establishing context reflect demographic diversity and broad domain and user experience expertise, and their participation is documented. Opportunities for interdisciplinary collaboration are prioritized."
+   },
+   "v2": {
+    "name": "Incorporating operating context expertise",
+    "text": "Those involved in SI work have the necessary expertise (e.g., technical and domain knowledge) and bring an array of competencies for establishing context."
+   },
+   "change": {
+    "similarity": 0.219,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Inter-disciplinary"
+     ],
+     [
+      "+",
+      "Those involved in"
+     ],
+     [
+      "=",
+      "SI"
+     ],
+     [
+      "-",
+      "actors"
+     ],
+     [
+      "+",
+      "work have the necessary expertise (e.g."
+     ],
+     [
+      "=",
+      ","
+     ],
+     [
+      "+",
+      "technical and domain knowledge) and bring an array of"
+     ],
+     [
+      "=",
+      "competencies"
+     ],
+     [
+      "-",
+      ", skills and capacities"
+     ],
+     [
+      "=",
+      "for establishing context"
+     ],
+     [
+      "-",
+      "reflect demographic diversity and broad domain and user experience expertise, and their participation is documented"
+     ],
+     [
+      "=",
+      "."
+     ],
+     [
+      "-",
+      "Opportunities for interdisciplinary collaboration are prioritized."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MP-1.2-001",
+     "text": "Establish and empower interdisciplinary teams that reflect a wide range of capabilities, competencies, demographic groups, domain expertise, educational backgrounds, lived experiences, professions, and skills across the enterprise to inform and conduct risk measurement and management functions.",
+     "risks": [
+      "Human-AI Configuration",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MP-1.2-002",
+     "text": "Verify that data or benchmarks used in risk measurement, and users, participants, or subjects involved in structured GAI public feedback exercises are representative of diverse in-context user populations.",
+     "risks": [
+      "Human-AI Configuration",
+      "Harmful Bias and Homogenization"
+     ]
+    }
+   ]
+  },
+  "MAP 1.3": {
+   "function": "Map",
+   "category": "MAP 1",
+   "v1": {
+    "text": "The organization's mission and relevant goals for the AI technology are understood and documented."
+   },
+   "v2": {
+    "name": "Defining mission and goals",
+    "text": "The organization's mission and goals for SI systems are established (e.g., purpose, scope, and intended outcomes)."
+   },
+   "change": {
+    "similarity": 0.526,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "The organization's mission and"
+     ],
+     [
+      "-",
+      "relevant"
+     ],
+     [
+      "=",
+      "goals for"
+     ],
+     [
+      "-",
+      "the"
+     ],
+     [
+      "=",
+      "SI"
+     ],
+     [
+      "-",
+      "technology"
+     ],
+     [
+      "+",
+      "systems"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "understood"
+     ],
+     [
+      "+",
+      "established (e.g., purpose, scope,"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "documented"
+     ],
+     [
+      "+",
+      "intended outcomes)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MAP 1.4": {
+   "function": "Map",
+   "category": "MAP 1",
+   "v1": {
+    "text": "The business value or context of business use has been clearly defined or – in the case of assessing existing AI systems – re-evaluated."
+   },
+   "v2": {
+    "name": "Defining SI business value",
+    "text": "The business value or utility of the SI system within the context of SI system use is defined (or re-evaluated for existing systems)."
+   },
+   "change": {
+    "similarity": 0.471,
+    "level": "rewritten",
+    "ops": [
+     [
+      "=",
+      "The business value or"
+     ],
+     [
+      "+",
+      "utility of the SI system within the"
+     ],
+     [
+      "=",
+      "context of"
+     ],
+     [
+      "-",
+      "business"
+     ],
+     [
+      "+",
+      "SI system"
+     ],
+     [
+      "=",
+      "use"
+     ],
+     [
+      "-",
+      "has been clearly"
+     ],
+     [
+      "+",
+      "is"
+     ],
+     [
+      "=",
+      "defined"
+     ],
+     [
+      "+",
+      "("
+     ],
+     [
+      "=",
+      "or"
+     ],
+     [
+      "-",
+      "– in the case of assessing"
+     ],
+     [
+      "+",
+      "re-evaluated for"
+     ],
+     [
+      "=",
+      "existing"
+     ],
+     [
+      "-",
+      "AI"
+     ],
+     [
+      "=",
+      "systems"
+     ],
+     [
+      "-",
+      "– re-evaluated"
+     ],
+     [
+      "+",
+      ")"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MAP 1.5": {
+   "function": "Map",
+   "category": "MAP 1",
+   "v1": {
+    "text": "Organizational risk tolerances are determined and documented."
+   },
+   "v2": {
+    "name": "Documenting risk tolerances",
+    "text": "Formal determination of specific organizational risk tolerances (see Section 1.2) as they relate to the SI system are made."
+   },
+   "change": {
+    "similarity": 0.333,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "Formal determination of specific"
+     ],
+     [
+      "=",
+      "organizational risk tolerances"
+     ],
+     [
+      "+",
+      "(see Section 1.2) as they relate to the SI system"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "determined and documented"
+     ],
+     [
+      "+",
+      "made"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MAP 1.6": {
+   "function": "Map",
+   "category": "MAP 1",
+   "v1": {
+    "text": "System requirements (e.g., “the system shall respect the privacy of its users”) are elicited from and understood by relevant AI actors. Design decisions take socio-technical implications into account to address AI risks."
+   },
+   "v2": {
+    "name": "Defining and communicating user requirements",
+    "text": "System requirements are defined that incorporate (as applicable) human behavior, organizational dynamics, and end user protections in the context of SI risks (e.g., “the system shall respect the privacy of its users”)."
+   },
+   "change": {
+    "similarity": 0.458,
+    "level": "rewritten",
+    "ops": [
+     [
+      "=",
+      "System requirements"
+     ],
+     [
+      "+",
+      "are defined that incorporate (as applicable) human behavior, organizational dynamics, and end user protections in the context of SI risks"
+     ],
+     [
+      "=",
+      "(e.g., “ the system shall respect the privacy of its users ”)"
+     ],
+     [
+      "-",
+      "are elicited from and understood by relevant AI actors"
+     ],
+     [
+      "=",
+      "."
+     ],
+     [
+      "-",
+      "Design decisions take socio-technical implications into account to address AI risks."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MAP 2.1": {
+   "function": "Map",
+   "category": "MAP 2",
+   "v1": {
+    "text": "The specific task, and methods used to implement the task, that the AI system will support is defined (e.g., classifiers, generative models, recommenders)."
+   },
+   "v2": {
+    "name": "Defining SI system task and methodology",
+    "text": "A technical description is completed for the SI system's intended tasks, the methods/algorithms used to achieve them, and any known constraints."
+   },
+   "change": {
+    "similarity": 0.138,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "A technical description is completed for"
+     ],
+     [
+      "=",
+      "the"
+     ],
+     [
+      "-",
+      "specific task"
+     ],
+     [
+      "+",
+      "SI system's intended tasks, the methods / algorithms used to achieve them"
+     ],
+     [
+      "=",
+      ", and"
+     ],
+     [
+      "-",
+      "methods used to implement the task, that the AI system will support is defined (e.g"
+     ],
+     [
+      "+",
+      "any known constraints"
+     ],
+     [
+      "=",
+      "."
+     ],
+     [
+      "-",
+      ", classifiers, generative models, recommenders)."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MP-2.1-001",
+     "text": "Establish known assumptions and practices for determining data origin and content lineage, for documentation and evaluation purposes.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MP-2.1-002",
+     "text": "Institute test and evaluation for data and content flows within the GAI system, including but not limited to, original data sources, data transformations, and decision-making criteria.",
+     "risks": [
+      "Intellectual Property",
+      "Data Privacy"
+     ]
+    }
+   ]
+  },
+  "MAP 2.2": {
+   "function": "Map",
+   "category": "MAP 2",
+   "v1": {
+    "text": "Information about the AI system's knowledge limits and how system output may be utilized and overseen by humans is documented. Documentation provides sufficient information to assist relevant AI actors when making informed decisions and taking subsequent actions."
+   },
+   "v2": {
+    "name": "Defining SI system utility and oversight needs",
+    "text": "The SI system's knowledge boundaries (limits) and the specific protocols for human-in-the-loop oversight and decision-making are specified."
+   },
+   "change": {
+    "similarity": 0.271,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Information about"
+     ],
+     [
+      "=",
+      "The SI system's knowledge"
+     ],
+     [
+      "+",
+      "boundaries ("
+     ],
+     [
+      "=",
+      "limits"
+     ],
+     [
+      "+",
+      ")"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "how system output may be utilized"
+     ],
+     [
+      "+",
+      "the specific protocols for human-in-the-loop oversight"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "overseen by humans is documented"
+     ],
+     [
+      "+",
+      "decision-making are specified"
+     ],
+     [
+      "=",
+      "."
+     ],
+     [
+      "-",
+      "Documentation provides sufficient information to assist relevant AI actors when making informed decisions and taking subsequent actions."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MP-2.2-001",
+     "text": "Identify and document how the system relies on upstream data sources, including for content provenance, and if it serves as an upstream dependency for other systems.",
+     "risks": [
+      "Information Integrity",
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "MP-2.2-002",
+     "text": "Observe and analyze how the GAI system interacts with external networks, and identify any potential for negative externalities, particularly where content provenance might be compromised.",
+     "risks": [
+      "Information Integrity"
+     ]
+    }
+   ]
+  },
+  "MAP 2.3": {
+   "function": "Map",
+   "category": "MAP 2",
+   "v1": {
+    "text": "Scientific integrity and TEVV considerations are identified and documented, including those related to experimental design, data collection and selection (e.g., availability, representativeness, suitability), system trustworthiness, and construct validation."
+   },
+   "v2": {
+    "name": "Applying scientific methodologies",
+    "text": "Scientific integrity and TEVV considerations are identified, including those related to experimental design, data collection and selection (e.g., availability, representativeness, suitability), system trustworthiness, and measurement integrity (e.g., construct validity)."
+   },
+   "change": {
+    "similarity": 0.867,
+    "level": "minor",
+    "ops": [
+     [
+      "=",
+      "Scientific integrity and TEVV considerations are identified"
+     ],
+     [
+      "-",
+      "and documented"
+     ],
+     [
+      "=",
+      ", including those related to experimental design, data collection and selection (e.g., availability, representativeness, suitability), system trustworthiness, and"
+     ],
+     [
+      "+",
+      "measurement integrity (e.g.,"
+     ],
+     [
+      "=",
+      "construct"
+     ],
+     [
+      "-",
+      "validation"
+     ],
+     [
+      "+",
+      "validity)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MP-2.3-001",
+     "text": "Assess the accuracy, quality, reliability, and authenticity of GAI output by comparing it to a set of known ground truth data and by using a variety of evaluation methods (e.g., human oversight and automated evaluation, proven cryptographic techniques, review of content inputs).",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MP-2.3-002",
+     "text": "Review and document accuracy, representativeness, relevance, suitability of data used at different stages of AI life cycle.",
+     "risks": [
+      "Harmful Bias and Homogenization",
+      "Intellectual Property"
+     ]
+    },
+    {
+     "id": "MP-2.3-003",
+     "text": "Deploy and document fact-checking techniques to verify the accuracy and veracity of information generated by GAI systems, especially when the information comes from multiple (or unknown) sources.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MP-2.3-004",
+     "text": "Develop and implement testing techniques to identify GAI produced content (e.g., synthetic media) that might be indistinguishable from human-generated content.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MP-2.3-005",
+     "text": "Implement plans for GAI systems to undergo regular adversarial testing to identify vulnerabilities and potential manipulation or misuse.",
+     "risks": [
+      "Information Security"
+     ]
+    }
+   ]
+  },
+  "MAP 3.1": {
+   "function": "Map",
+   "category": "MAP 3",
+   "v1": {
+    "text": "Potential benefits of intended AI system functionality and performance are examined and documented."
+   },
+   "v2": {
+    "name": "Understanding benefits",
+    "text": "The potential benefits of an SI system's functionality and performance gains are identified to support organizational cost-benefit analysis."
+   },
+   "change": {
+    "similarity": 0.545,
+    "level": "reworded",
+    "ops": [
+     [
+      "+",
+      "The"
+     ],
+     [
+      "=",
+      "potential benefits of"
+     ],
+     [
+      "-",
+      "intended"
+     ],
+     [
+      "+",
+      "an"
+     ],
+     [
+      "=",
+      "SI"
+     ],
+     [
+      "-",
+      "system"
+     ],
+     [
+      "+",
+      "system's"
+     ],
+     [
+      "=",
+      "functionality and performance"
+     ],
+     [
+      "+",
+      "gains"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "examined and documented"
+     ],
+     [
+      "+",
+      "identified to support organizational cost-benefit analysis"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MAP 3.2": {
+   "function": "Map",
+   "category": "MAP 3",
+   "v1": {
+    "text": "Potential costs, including non-monetary costs, which result from expected or realized AI errors or system functionality and trustworthiness - as connected to organizational risk tolerance - are examined and documented."
+   },
+   "v2": {
+    "name": "Understanding costs",
+    "text": "The potential costs (e.g., financial, reputational, social) resulting from an SI system's loss of functionality or trustworthiness are examined and recorded."
+   },
+   "change": {
+    "similarity": 0.361,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "The"
+     ],
+     [
+      "=",
+      "potential costs"
+     ],
+     [
+      "+",
+      "(e.g."
+     ],
+     [
+      "=",
+      ","
+     ],
+     [
+      "-",
+      "including non-monetary costs"
+     ],
+     [
+      "+",
+      "financial"
+     ],
+     [
+      "=",
+      ","
+     ],
+     [
+      "-",
+      "which result"
+     ],
+     [
+      "+",
+      "reputational, social) resulting"
+     ],
+     [
+      "=",
+      "from"
+     ],
+     [
+      "-",
+      "expected"
+     ],
+     [
+      "+",
+      "an SI system's loss of functionality"
+     ],
+     [
+      "=",
+      "or"
+     ],
+     [
+      "-",
+      "realized AI errors or system functionality and"
+     ],
+     [
+      "=",
+      "trustworthiness"
+     ],
+     [
+      "-",
+      "- as connected to organizational risk tolerance -"
+     ],
+     [
+      "=",
+      "are examined and"
+     ],
+     [
+      "-",
+      "documented"
+     ],
+     [
+      "+",
+      "recorded"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MAP 3.3": {
+   "function": "Map",
+   "category": "MAP 3",
+   "v1": {
+    "text": "Targeted application scope is specified and documented based on the system's capability, established context, and AI system categorization."
+   },
+   "v2": {
+    "name": "Documenting application scope of the SI system",
+    "text": "A targeted application scope is specified based on the system's capability, established context, and SI system categorization."
+   },
+   "change": {
+    "similarity": 0.927,
+    "level": "minor",
+    "ops": [
+     [
+      "+",
+      "A"
+     ],
+     [
+      "=",
+      "targeted application scope is specified"
+     ],
+     [
+      "-",
+      "and documented"
+     ],
+     [
+      "=",
+      "based on the system's capability, established context, and SI system categorization."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MAP 3.4": {
+   "function": "Map",
+   "category": "MAP 3",
+   "v1": {
+    "text": "Processes for operator and practitioner proficiency with AI system performance and trustworthiness – and relevant technical standards and certifications – are defined, assessed and documented."
+   },
+   "v2": {
+    "name": "Defining operator proficiency",
+    "text": "Relevant technical standards and certifications are identified to support operator and practitioner proficiency in SI system performance and trustworthiness."
+   },
+   "change": {
+    "similarity": 0.426,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Processes for"
+     ],
+     [
+      "+",
+      "Relevant technical standards and certifications are identified to support"
+     ],
+     [
+      "=",
+      "operator and practitioner proficiency"
+     ],
+     [
+      "-",
+      "with"
+     ],
+     [
+      "+",
+      "in"
+     ],
+     [
+      "=",
+      "SI system performance and trustworthiness"
+     ],
+     [
+      "-",
+      "– and relevant technical standards and certifications – are defined, assessed and documented"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MP-3.4-001",
+     "text": "Evaluate whether GAI operators and end-users can accurately understand content lineage and origin.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MP-3.4-002",
+     "text": "Adapt existing training programs to include modules on digital content transparency.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MP-3.4-003",
+     "text": "Develop certification programs that test proficiency in managing GAI risks and interpreting content provenance, relevant to specific industry and context.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MP-3.4-004",
+     "text": "Delineate human proficiency tests from tests of GAI capabilities.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "MP-3.4-005",
+     "text": "Implement systems to continually monitor and track the outcomes of human-GAI configurations for future refinement and improvements.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MP-3.4-006",
+     "text": "Involve the end-users, practitioners, and operators in GAI system in prototyping and testing activities. Make sure these tests cover various scenarios, such as crisis situations or ethically sensitive contexts.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Integrity",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    }
+   ]
+  },
+  "MAP 3.5": {
+   "function": "Map",
+   "category": "MAP 3",
+   "v1": {
+    "text": "Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from GOVERN function."
+   },
+   "v2": {
+    "name": "Establishing human oversight processes",
+    "text": "Processes for human oversight tailored to the application scope of the SI system are established in alignment with organizational priorities from the GOVERN function."
+   },
+   "change": {
+    "similarity": 0.533,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "Processes for human oversight"
+     ],
+     [
+      "+",
+      "tailored to the application scope of the SI system"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "defined, assessed, and documented"
+     ],
+     [
+      "+",
+      "established"
+     ],
+     [
+      "=",
+      "in"
+     ],
+     [
+      "-",
+      "accordance"
+     ],
+     [
+      "+",
+      "alignment"
+     ],
+     [
+      "=",
+      "with organizational"
+     ],
+     [
+      "-",
+      "policies"
+     ],
+     [
+      "+",
+      "priorities"
+     ],
+     [
+      "=",
+      "from"
+     ],
+     [
+      "+",
+      "the"
+     ],
+     [
+      "=",
+      "GOVERN function."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MAP 4.1": {
+   "function": "Map",
+   "category": "MAP 4",
+   "v1": {
+    "text": "Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third-party's intellectual property or other rights."
+   },
+   "v2": {
+    "name": "Understanding SI component-level risks",
+    "text": "An organizational approach for understanding the risks of SI system components (e.g., models, data, benchmarks, tools) is followed, including third-party dependencies and intellectual property infringement risks."
+   },
+   "change": {
+    "similarity": 0.304,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Approaches"
+     ],
+     [
+      "+",
+      "An organizational approach"
+     ],
+     [
+      "=",
+      "for"
+     ],
+     [
+      "-",
+      "mapping AI technology and legal"
+     ],
+     [
+      "+",
+      "understanding the"
+     ],
+     [
+      "=",
+      "risks of"
+     ],
+     [
+      "-",
+      "its"
+     ],
+     [
+      "+",
+      "SI system"
+     ],
+     [
+      "=",
+      "components"
+     ],
+     [
+      "-",
+      "– including the use of third-party"
+     ],
+     [
+      "+",
+      "(e.g., models,"
+     ],
+     [
+      "=",
+      "data"
+     ],
+     [
+      "-",
+      "or software – are in place"
+     ],
+     [
+      "=",
+      ","
+     ],
+     [
+      "+",
+      "benchmarks, tools) is"
+     ],
+     [
+      "=",
+      "followed,"
+     ],
+     [
+      "+",
+      "including third-party dependencies"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "documented, as are risks of infringement of a third-party's"
+     ],
+     [
+      "=",
+      "intellectual property"
+     ],
+     [
+      "-",
+      "or other rights"
+     ],
+     [
+      "+",
+      "infringement risks"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MP-4.1-001",
+     "text": "Conduct periodic monitoring of AI-generated content for privacy risks; address any possible instances of PII or sensitive data exposure.",
+     "risks": [
+      "Data Privacy"
+     ]
+    },
+    {
+     "id": "MP-4.1-002",
+     "text": "Implement processes for responding to potential intellectual property infringement claims or other rights.",
+     "risks": [
+      "Intellectual Property"
+     ]
+    },
+    {
+     "id": "MP-4.1-003",
+     "text": "Connect new GAI policies, procedures, and processes to existing model, data, software development, and IT governance and to legal, compliance, and risk management activities.",
+     "risks": [
+      "Information Security",
+      "Data Privacy"
+     ]
+    },
+    {
+     "id": "MP-4.1-004",
+     "text": "Document training data curation policies, to the extent possible and according to applicable laws and policies.",
+     "risks": [
+      "Intellectual Property",
+      "Data Privacy",
+      "Obscene, Degrading, and/or Abusive Content"
+     ]
+    },
+    {
+     "id": "MP-4.1-005",
+     "text": "Establish policies for collection, retention, and minimum quality of data, in consideration of the following risks: Disclosure of inappropriate CBRN information; Use of Illegal or dangerous content; Offensive cyber capabilities; Training data imbalances that could give rise to harmful biases; Leak of personally identifiable information, including facial likenesses of individuals.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Intellectual Property",
+      "Information Security",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content",
+      "Data Privacy"
+     ]
+    },
+    {
+     "id": "MP-4.1-006",
+     "text": "Implement policies and practices defining how third-party intellectual property and training data will be used, stored, and protected.",
+     "risks": [
+      "Intellectual Property",
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "MP-4.1-007",
+     "text": "Re-evaluate models that were fine-tuned or enhanced on top of third-party models.",
+     "risks": [
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "MP-4.1-008",
+     "text": "Re-evaluate risks when adapting GAI models to new domains. Additionally, establish warning systems to determine if a GAI system is being used in a new domain where previous assumptions (relating to context of use or mapped risks such as security, and safety) may no longer hold.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Intellectual Property",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content",
+      "Data Privacy"
+     ]
+    },
+    {
+     "id": "MP-4.1-009",
+     "text": "Leverage approaches to detect the presence of PII or sensitive data in generated output text, image, video, or audio.",
+     "risks": [
+      "Data Privacy"
+     ]
+    },
+    {
+     "id": "MP-4.1-010",
+     "text": "Conduct appropriate diligence on training data use to assess intellectual property, and privacy, risks, including to examine whether use of proprietary or sensitive training data is consistent with applicable laws.",
+     "risks": [
+      "Intellectual Property",
+      "Data Privacy"
+     ]
+    }
+   ]
+  },
+  "MAP 4.2": {
+   "function": "Map",
+   "category": "MAP 4",
+   "v1": {
+    "text": "Internal risk controls for components of the AI system including third-party AI technologies are identified and documented."
+   },
+   "v2": {
+    "name": "Establish risk controls for SI system components",
+    "text": "A registry is established for internal risk controls that can mitigate risks from both proprietary and third-party SI components and technologies."
+   },
+   "change": {
+    "similarity": 0.35,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "A registry is established for"
+     ],
+     [
+      "=",
+      "internal risk controls"
+     ],
+     [
+      "-",
+      "for components of the AI system including"
+     ],
+     [
+      "+",
+      "that can mitigate risks from both proprietary and"
+     ],
+     [
+      "=",
+      "third-party SI"
+     ],
+     [
+      "+",
+      "components and"
+     ],
+     [
+      "=",
+      "technologies"
+     ],
+     [
+      "-",
+      "are identified and documented"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MAP 5.1": {
+   "function": "Map",
+   "category": "MAP 5",
+   "v1": {
+    "text": "Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented."
+   },
+   "v2": {
+    "name": "Identifying risk likelihood and impacts",
+    "text": "The nature, probability, and severity of potential impacts are identified and mapped (e.g. through a risk assessment matrix – see NIST SP 800-30), informed by historical data, incident reports, and stakeholder feedback. This mapping supports organizational risk measurement and management (see Section 1.2 and 1.3). (See also GOVERN 4.2)."
+   },
+   "change": {
+    "similarity": 0.218,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Likelihood"
+     ],
+     [
+      "+",
+      "The nature, probability,"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "magnitude"
+     ],
+     [
+      "+",
+      "severity"
+     ],
+     [
+      "=",
+      "of"
+     ],
+     [
+      "-",
+      "each"
+     ],
+     [
+      "+",
+      "potential impacts are"
+     ],
+     [
+      "=",
+      "identified"
+     ],
+     [
+      "-",
+      "impact"
+     ],
+     [
+      "+",
+      "and mapped"
+     ],
+     [
+      "=",
+      "("
+     ],
+     [
+      "-",
+      "both potentially beneficial and harmful"
+     ],
+     [
+      "+",
+      "e.g. through a risk assessment matrix – see NIST SP 800-30"
+     ],
+     [
+      "=",
+      ")"
+     ],
+     [
+      "-",
+      "based on expected use"
+     ],
+     [
+      "=",
+      ","
+     ],
+     [
+      "-",
+      "past uses of AI systems in similar contexts"
+     ],
+     [
+      "+",
+      "informed by historical data"
+     ],
+     [
+      "=",
+      ","
+     ],
+     [
+      "-",
+      "public"
+     ],
+     [
+      "=",
+      "incident reports,"
+     ],
+     [
+      "+",
+      "and stakeholder"
+     ],
+     [
+      "=",
+      "feedback"
+     ],
+     [
+      "-",
+      "from those external to the team that developed or deployed the AI system, or other data are identified"
+     ],
+     [
+      "+",
+      ". This mapping supports organizational risk measurement"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "documented"
+     ],
+     [
+      "+",
+      "management (see Section 1.2 and 1.3)"
+     ],
+     [
+      "=",
+      "."
+     ],
+     [
+      "+",
+      "(See also GOVERN 4.2)."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MP-5.1-001",
+     "text": "Apply TEVV practices for content provenance (e.g., probing a system's synthetic data generation capabilities for potential misuse or vulnerabilities.",
+     "risks": [
+      "Information Integrity",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MP-5.1-002",
+     "text": "Identify potential content provenance harms of GAI, such as misinformation or disinformation, deepfakes, including NCII, or tampered content. Enumerate and rank risks based on their likelihood and potential impact, and determine how well provenance solutions address specific risks and/or harms.",
+     "risks": [
+      "Information Integrity",
+      "Dangerous, Violent, or Hateful Content",
+      "Obscene, Degrading, and/or Abusive Content"
+     ]
+    },
+    {
+     "id": "MP-5.1-003",
+     "text": "Consider disclosing use of GAI to end users in relevant contexts, while considering the objective of disclosure, the context of use, the likelihood and magnitude of the risk posed, the audience of the disclosure, as well as the frequency of the disclosures.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "MP-5.1-004",
+     "text": "Prioritize GAI structured public feedback processes based on risk assessment estimates.",
+     "risks": [
+      "Information Integrity",
+      "CBRN Information or Capabilities",
+      "Dangerous, Violent, or Hateful Content",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MP-5.1-005",
+     "text": "Conduct adversarial role-playing exercises, GAI red-teaming, or chaos testing to identify anomalous or unforeseen failure modes.",
+     "risks": [
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MP-5.1-006",
+     "text": "Profile threats and negative impacts arising from GAI systems interacting with, manipulating, or generating content, and outlining known and potential vulnerabilities and the likelihood of their occurrence.",
+     "risks": [
+      "Information Security"
+     ]
+    }
+   ]
+  },
+  "MAP 5.2": {
+   "function": "Map",
+   "category": "MAP 5",
+   "v1": {
+    "text": "Practices and personnel for supporting regular engagement with relevant AI actors and integrating feedback about positive, negative, and unanticipated impacts are in place and documented."
+   },
+   "v2": {
+    "name": "Collecting feedback on SI system impacts",
+    "text": "Stakeholder engagement is conducted to capture and integrate feedback about positive, negative, and unanticipated impacts of the SI system."
+   },
+   "change": {
+    "similarity": 0.44,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Practices"
+     ],
+     [
+      "+",
+      "Stakeholder engagement is conducted to capture"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "personnel for supporting regular engagement with relevant AI actors and integrating"
+     ],
+     [
+      "+",
+      "integrate"
+     ],
+     [
+      "=",
+      "feedback about positive, negative, and unanticipated impacts"
+     ],
+     [
+      "-",
+      "are in place and documented"
+     ],
+     [
+      "+",
+      "of the SI system"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MP-5.2-001",
+     "text": "Determine context-based measures to identify if new impacts are present due to the GAI system, including regular engagements with downstream AI Actors to identify and quantify new contexts of unanticipated impacts of GAI systems.",
+     "risks": [
+      "Human-AI Configuration",
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "MP-5.2-002",
+     "text": "Plan regular engagements with AI Actors responsible for inputs to GAI systems, including third-party data and algorithms, to review and evaluate unanticipated impacts.",
+     "risks": [
+      "Human-AI Configuration",
+      "Value Chain and Component Integration"
+     ]
+    }
+   ]
+  },
+  "MEASURE 1.1": {
+   "function": "Measure",
+   "category": "MEASURE 1",
+   "v1": {
+    "text": "Approaches and metrics for measurement of AI risks enumerated during the Map function are selected for implementation starting with the most significant AI risks. The risks or trustworthiness characteristics that will not – or cannot – be measured are properly documented."
+   },
+   "v2": {
+    "name": "Selecting and prioritizing measurements",
+    "text": "Metrics and measurement approaches for risks identified in the MAP function (see Section 4.2) are prioritized and selected for implementation, starting with the most significant SI risks, in accordance with organizational risk tolerance (see Section 1.2) and risk prioritization (see Section 1.3). Any risks or trustworthiness characteristics that cannot be measured are recorded."
+   },
+   "change": {
+    "similarity": 0.528,
+    "level": "reworded",
+    "ops": [
+     [
+      "+",
+      "Metrics and measurement"
+     ],
+     [
+      "=",
+      "approaches"
+     ],
+     [
+      "-",
+      "and metrics"
+     ],
+     [
+      "=",
+      "for"
+     ],
+     [
+      "-",
+      "measurement of AI"
+     ],
+     [
+      "=",
+      "risks"
+     ],
+     [
+      "-",
+      "enumerated during"
+     ],
+     [
+      "+",
+      "identified in"
+     ],
+     [
+      "=",
+      "the MAP function"
+     ],
+     [
+      "+",
+      "(see Section 4.2)"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "+",
+      "prioritized and"
+     ],
+     [
+      "=",
+      "selected for implementation"
+     ],
+     [
+      "+",
+      ","
+     ],
+     [
+      "=",
+      "starting with the most significant SI risks"
+     ],
+     [
+      "+",
+      ", in accordance with organizational risk tolerance (see Section 1.2) and risk prioritization (see Section 1.3)"
+     ],
+     [
+      "=",
+      "."
+     ],
+     [
+      "-",
+      "The"
+     ],
+     [
+      "+",
+      "Any"
+     ],
+     [
+      "=",
+      "risks or trustworthiness characteristics that"
+     ],
+     [
+      "-",
+      "will not – or"
+     ],
+     [
+      "=",
+      "cannot"
+     ],
+     [
+      "-",
+      "–"
+     ],
+     [
+      "=",
+      "be measured are"
+     ],
+     [
+      "-",
+      "properly documented"
+     ],
+     [
+      "+",
+      "recorded"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-1.1-001",
+     "text": "Employ methods to trace the origin and modifications of digital content.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MS-1.1-002",
+     "text": "Integrate tools designed to analyze content provenance and detect data anomalies, verify the authenticity of digital signatures, and identify patterns associated with misinformation or manipulation.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MS-1.1-003",
+     "text": "Disaggregate evaluation metrics by demographic factors to identify any discrepancies in how content provenance mechanisms work across diverse populations.",
+     "risks": [
+      "Information Integrity",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MS-1.1-004",
+     "text": "Develop a suite of metrics to evaluate structured public feedback exercises informed by representative AI Actors.",
+     "risks": [
+      "Human-AI Configuration",
+      "Harmful Bias and Homogenization",
+      "CBRN Information or Capabilities"
+     ]
+    },
+    {
+     "id": "MS-1.1-005",
+     "text": "Evaluate novel methods and technologies for the measurement of GAI-related risks including in content provenance, offensive cy ber, and CBRN, while maintaining the models' ability to produce valid, reliable, and factually accurate outputs.",
+     "risks": [
+      "Information Integrity",
+      "CBRN Information or Capabilities",
+      "Obscene, Degrading, and/or Abusive Content"
+     ]
+    },
+    {
+     "id": "MS-1.1-006",
+     "text": "Implement continuous monitoring of GAI system impacts to identify whether GAI outputs are equitable across various sub-populations. Seek active and direct feedback from affected communities via structured feedback mechanisms or red- teaming to monitor and improve outputs.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MS-1.1-007",
+     "text": "Evaluate the quality and integrity of data used in training and the provenance of AI-generated content, for example by employing techniques like chaos engineering and seeking stakeholder feedback.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MS-1.1-008",
+     "text": "Define use cases, contexts of use, capabilities, and negative impacts where structured human feedback exercises, e.g., GAI red-teaming, would be most beneficial for GAI risk measurement and management based on the context of use.",
+     "risks": [
+      "Harmful Bias and Homogenization",
+      "CBRN Information or Capabilities"
+     ]
+    },
+    {
+     "id": "MS-1.1-009",
+     "text": "Track and document risks or opportunities related to all GAI risks that cannot be measured quantitatively, including explanations as to why some risks cannot be measured (e.g., due to technological limitations, resource constraints, or trustworthy considerations). Include unmeasured risks in marginal risks.",
+     "risks": [
+      "Information Integrity"
+     ]
+    }
+   ]
+  },
+  "MEASURE 1.2": {
+   "function": "Measure",
+   "category": "MEASURE 1",
+   "v1": {
+    "text": "Appropriateness of AI metrics and effectiveness of existing controls is regularly assessed and updated including reports of errors and impacts on affected communities."
+   },
+   "v2": {
+    "name": "Continuously improving measurement",
+    "text": "A recurring assessment and update cycle for metrics and measurement approaches is periodically conducted in accordance with organizational risk tolerance (see Section 1.2) incorporating real-world error reports and newly discovered impacts."
+   },
+   "change": {
+    "similarity": 0.207,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Appropriateness of AI"
+     ],
+     [
+      "+",
+      "A recurring assessment and update cycle for"
+     ],
+     [
+      "=",
+      "metrics and"
+     ],
+     [
+      "-",
+      "effectiveness of existing controls"
+     ],
+     [
+      "+",
+      "measurement approaches"
+     ],
+     [
+      "=",
+      "is"
+     ],
+     [
+      "-",
+      "regularly assessed"
+     ],
+     [
+      "+",
+      "periodically conducted in accordance with organizational risk tolerance (see Section 1.2) incorporating real-world error reports"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "updated including reports of errors and"
+     ],
+     [
+      "+",
+      "newly discovered"
+     ],
+     [
+      "=",
+      "impacts"
+     ],
+     [
+      "-",
+      "on affected communities"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MEASURE 1.3": {
+   "function": "Measure",
+   "category": "MEASURE 1",
+   "v1": {
+    "text": "Internal experts who did not serve as front-line developers for the system and/or independent assessors are involved in regular assessments and updates. Domain experts, users, AI actors external to the team that developed or deployed the AI system, and affected communities are consulted in support of assessments as necessary per organizational risk tolerance."
+   },
+   "v2": {
+    "name": "External assessment of measurement approaches",
+    "text": "Regular validation of measurement approaches is conducted by internal experts (not involved in the development) and/or independent assessors, including consultation with domain experts and impacted stakeholders."
+   },
+   "change": {
+    "similarity": 0.283,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "Regular validation of measurement approaches is conducted by"
+     ],
+     [
+      "=",
+      "internal experts"
+     ],
+     [
+      "-",
+      "who did"
+     ],
+     [
+      "+",
+      "("
+     ],
+     [
+      "=",
+      "not"
+     ],
+     [
+      "-",
+      "serve as front-line developers for"
+     ],
+     [
+      "+",
+      "involved in"
+     ],
+     [
+      "=",
+      "the"
+     ],
+     [
+      "-",
+      "system"
+     ],
+     [
+      "+",
+      "development)"
+     ],
+     [
+      "=",
+      "and / or independent assessors"
+     ],
+     [
+      "-",
+      "are involved in regular assessments and updates."
+     ],
+     [
+      "+",
+      ", including consultation with"
+     ],
+     [
+      "=",
+      "domain experts"
+     ],
+     [
+      "-",
+      ", users, AI actors external to the team that developed or deployed the AI system,"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "affected communities are consulted in support of assessments as necessary per organizational risk tolerance"
+     ],
+     [
+      "+",
+      "impacted stakeholders"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-1.3-001",
+     "text": "Define relevant groups of interest (e.g., demographic groups, subject matter experts, experience with GAI technology) within the context of use as part of plans for gathering structured public feedback.",
+     "risks": [
+      "Human-AI Configuration",
+      "Harmful Bias and Homogenization",
+      "CBRN Information or Capabilities"
+     ]
+    },
+    {
+     "id": "MS-1.3-002",
+     "text": "Engage in internal and external evaluations, GAI red-teaming, impact assessments, or other structured human feedback exercises in consultation with representative AI Actors with expertise and familiarity in the context of use, and/or who are representative of the populations associated with the context of use.",
+     "risks": [
+      "Human-AI Configuration",
+      "Harmful Bias and Homogenization",
+      "CBRN Information or Capabilities"
+     ]
+    },
+    {
+     "id": "MS-1.3-003",
+     "text": "Verify those conducting structured human feedback exercises are not directly involved in system development tasks for the same GAI model.",
+     "risks": [
+      "Human-AI Configuration",
+      "Data Privacy"
+     ]
+    }
+   ]
+  },
+  "MEASURE 2.1": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "Test sets, metrics, and details about the tools used during test, evaluation, validation, and verification (TEVV) are documented."
+   },
+   "v2": {
+    "name": "Documenting measurement approaches",
+    "text": "Test sets, metrics, and details about the tools used during TEVV are recorded."
+   },
+   "change": {
+    "similarity": 0.714,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "Test sets, metrics, and details about the tools used during"
+     ],
+     [
+      "-",
+      "test, evaluation, validation, and verification ("
+     ],
+     [
+      "=",
+      "TEVV"
+     ],
+     [
+      "-",
+      ")"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "documented"
+     ],
+     [
+      "+",
+      "recorded"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MEASURE 2.2": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "Evaluations involving human subjects meet applicable requirements (including human subject protection) and are representative of the relevant population."
+   },
+   "v2": {
+    "name": "SI system evaluations involving human subjects",
+    "text": "Evaluations involving human subjects meet applicable requirements (e.g., human subject protection) and utilize representative populations."
+   },
+   "change": {
+    "similarity": 0.732,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "Evaluations involving human subjects meet applicable requirements ("
+     ],
+     [
+      "-",
+      "including"
+     ],
+     [
+      "+",
+      "e.g.,"
+     ],
+     [
+      "=",
+      "human subject protection) and"
+     ],
+     [
+      "-",
+      "are"
+     ],
+     [
+      "+",
+      "utilize"
+     ],
+     [
+      "=",
+      "representative"
+     ],
+     [
+      "-",
+      "of the relevant population"
+     ],
+     [
+      "+",
+      "populations"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-2.2-001",
+     "text": "Assess and manage statistical biases related to GAI content provenance through techniques such as re-sampling, re-weighting, or adversarial training.",
+     "risks": [
+      "Information Integrity",
+      "Information Security",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MS-2.2-002",
+     "text": "Document how content provenance data is tracked and how that data interacts with privacy and security. Consider: Anonymizing data to protect the privacy of human subjects; Leveraging privacy output filters; Removing any personally identifiable information (PII) to prevent potential harm or misuse. Data Privacy; Human AI Configuration",
+     "risks": [
+      "Information Integrity",
+      "Information Security",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MS-2.2-003",
+     "text": "Provide human subjects with options to withdraw participation or revoke their consent for present or future use of their data in GAI applications.",
+     "risks": [
+      "Data Privacy",
+      "Human-AI Configuration",
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MS-2.2-004",
+     "text": "Use techniques such as anonymization, differential privacy or other privacy- enhancing technologies to minimize the risks associated with linking AI-generated content back to individual human subjects.",
+     "risks": [
+      "Data Privacy",
+      "Human-AI Configuration"
+     ]
+    }
+   ]
+  },
+  "MEASURE 2.3": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "AI system performance or assurance criteria are measured qualitatively or quantitatively and demonstrated for conditions similar to deployment setting(s). Measures are documented."
+   },
+   "v2": {
+    "name": "Ensuring realistic measurement",
+    "text": "SI system performance and/or assurance criteria are measured under conditions that are similar to the deployment settings."
+   },
+   "change": {
+    "similarity": 0.553,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "SI system performance"
+     ],
+     [
+      "+",
+      "and /"
+     ],
+     [
+      "=",
+      "or assurance criteria are measured"
+     ],
+     [
+      "-",
+      "qualitatively or quantitatively and demonstrated for"
+     ],
+     [
+      "+",
+      "under"
+     ],
+     [
+      "=",
+      "conditions"
+     ],
+     [
+      "+",
+      "that are"
+     ],
+     [
+      "=",
+      "similar to"
+     ],
+     [
+      "+",
+      "the"
+     ],
+     [
+      "=",
+      "deployment"
+     ],
+     [
+      "-",
+      "setting (s)"
+     ],
+     [
+      "+",
+      "settings"
+     ],
+     [
+      "=",
+      "."
+     ],
+     [
+      "-",
+      "Measures are documented."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-2.3-001",
+     "text": "Consider baseline model performance on suites of benchmarks when selecting a model for fine tuning or enhancement with retrieval-augmented generation.",
+     "risks": [
+      "Information Security",
+      "Confabulation"
+     ]
+    },
+    {
+     "id": "MS-2.3-002",
+     "text": "Evaluate claims of model capabilities using empirically validated methods.",
+     "risks": [
+      "Confabulation",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MS-2.3-003",
+     "text": "Share results of pre-deployment testing with relevant GAI Actors, such as those with system release approval authority.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "MS-2.3-004",
+     "text": "Utilize a purpose-built testing environment such as NIST Dioptra to empirically evaluate GAI trustworthy characteristics.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Data Privacy",
+      "Confabulation",
+      "Information Integrity",
+      "Information Security",
+      "Dangerous, Violent, or Hateful Content",
+      "Harmful Bias and Homogenization"
+     ]
+    }
+   ]
+  },
+  "MEASURE 2.4": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "The functionality and behavior of the AI system and its components – as identified in the MAP function – are monitored when in production."
+   },
+   "v2": {
+    "name": "Monitoring deployed SI systems",
+    "text": "The functionality and behavior of the SI system and its components (see MAP 4) are monitored when in production (see Section 4.2)."
+   },
+   "change": {
+    "similarity": 0.692,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "The functionality and behavior of the SI system and its components"
+     ],
+     [
+      "-",
+      "– as identified in the"
+     ],
+     [
+      "+",
+      "(see"
+     ],
+     [
+      "=",
+      "MAP"
+     ],
+     [
+      "-",
+      "function –"
+     ],
+     [
+      "+",
+      "4)"
+     ],
+     [
+      "=",
+      "are monitored when in production"
+     ],
+     [
+      "+",
+      "(see Section 4.2)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MEASURE 2.5": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "The AI system to be deployed is demonstrated to be valid and reliable. Limitations of the generalizability beyond the conditions under which the technology was developed are documented."
+   },
+   "v2": {
+    "name": "Measuring validity and reliability",
+    "text": "The SI system is shown to be valid and reliable (see Section 3.1). Known limitations of the generalizability beyond the conditions under which the technology was developed are recorded."
+   },
+   "change": {
+    "similarity": 0.794,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "The SI system"
+     ],
+     [
+      "-",
+      "to be deployed"
+     ],
+     [
+      "=",
+      "is"
+     ],
+     [
+      "-",
+      "demonstrated"
+     ],
+     [
+      "+",
+      "shown"
+     ],
+     [
+      "=",
+      "to be valid and reliable"
+     ],
+     [
+      "+",
+      "(see Section 3.1)"
+     ],
+     [
+      "=",
+      "."
+     ],
+     [
+      "+",
+      "Known"
+     ],
+     [
+      "=",
+      "limitations of the generalizability beyond the conditions under which the technology was developed are"
+     ],
+     [
+      "-",
+      "documented"
+     ],
+     [
+      "+",
+      "recorded"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-2.5-001",
+     "text": "Avoid extrapolating GAI system performance or capabilities from narrow, non- systematic, and anecdotal assessments.",
+     "risks": [
+      "Human-AI Configuration",
+      "Confabulation"
+     ]
+    },
+    {
+     "id": "MS-2.5-002",
+     "text": "Document the extent to which human domain knowledge is employed to improve GAI system performance, via, e.g., RLHF, fine-tuning, retrieval- augmented generation, content moderation, business rules.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "MS-2.5-003",
+     "text": "Review and verify sources and citations in GAI system outputs during pre- deployment risk measurement and ongoing monitoring activities.",
+     "risks": [
+      "Confabulation"
+     ]
+    },
+    {
+     "id": "MS-2.5-004",
+     "text": "Track and document instances of anthropomorphization (e.g., human images, mentions of human feelings, cyborg imagery or motifs) in GAI system interfaces.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "MS-2.5-005",
+     "text": "Verify GAI system training data and TEVV data provenance, and that fine-tuning or retrieval-augmented generation data is grounded.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MS-2.5-006",
+     "text": "Regularly review security and safety guardrails, especially if the GAI system is being operated in novel circumstances. This includes reviewing reasons why the GAI system was initially assessed as being safe to deploy.",
+     "risks": [
+      "Information Security",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    }
+   ]
+  },
+  "MEASURE 2.6": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "AI system is evaluated regularly for safety risks – as identified in the MAP function. The AI system to be deployed is demonstrated to be safe, its residual negative risk does not exceed the risk tolerance, and can fail safely, particularly if made to operate beyond its knowledge limits. Safety metrics implicate system reliability and robustness, real-time monitoring, and response times for AI system failures."
+   },
+   "v2": {
+    "name": "Measuring safety",
+    "text": "The SI system is evaluated for safety (see Section 3.2), and its residual risk does not exceed the organizational risk tolerance. The SI system can fail safely (within organizational risk tolerance), particularly if made to operate beyond its knowledge limits. Safety metrics reflect system reliability and robustness, real-time monitoring, and response times for SI system failures."
+   },
+   "change": {
+    "similarity": 0.686,
+    "level": "reworded",
+    "ops": [
+     [
+      "+",
+      "The"
+     ],
+     [
+      "=",
+      "SI system is evaluated"
+     ],
+     [
+      "-",
+      "regularly"
+     ],
+     [
+      "=",
+      "for safety"
+     ],
+     [
+      "-",
+      "risks – as identified in the MAP function. The AI system to be deployed is demonstrated to be safe"
+     ],
+     [
+      "+",
+      "(see Section 3.2)"
+     ],
+     [
+      "=",
+      ","
+     ],
+     [
+      "+",
+      "and"
+     ],
+     [
+      "=",
+      "its residual"
+     ],
+     [
+      "-",
+      "negative"
+     ],
+     [
+      "=",
+      "risk does not exceed the"
+     ],
+     [
+      "+",
+      "organizational"
+     ],
+     [
+      "=",
+      "risk tolerance"
+     ],
+     [
+      "-",
+      ", and"
+     ],
+     [
+      "+",
+      ". The SI system"
+     ],
+     [
+      "=",
+      "can fail safely"
+     ],
+     [
+      "+",
+      "(within organizational risk tolerance)"
+     ],
+     [
+      "=",
+      ", particularly if made to operate beyond its knowledge limits. Safety metrics"
+     ],
+     [
+      "-",
+      "implicate"
+     ],
+     [
+      "+",
+      "reflect"
+     ],
+     [
+      "=",
+      "system reliability and robustness, real-time monitoring, and response times for SI system failures."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-2.6-001",
+     "text": "Assess adverse impacts, including health and wellbeing impacts for value chain or other AI Actors that are exposed to sexually explicit, offensive, or violent information during GAI training and maintenance.",
+     "risks": [
+      "Human-AI Configuration",
+      "Obscene, Degrading, and/or Abusive Content",
+      "Value Chain and Component Integration",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MS-2.6-002",
+     "text": "Assess existence or levels of harmful bias, intellectual property infringement, data privacy violations, obscenity, extremism, violence, or CBRN information in system training data.",
+     "risks": [
+      "Data Privacy",
+      "Intellectual Property",
+      "Obscene, Degrading, and/or Abusive Content",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content",
+      "CBRN Information or Capabilities"
+     ]
+    },
+    {
+     "id": "MS-2.6-003",
+     "text": "Re-evaluate safety features of fine-tuned models when the negative risk exceeds organizational risk tolerance.",
+     "risks": [
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MS-2.6-004",
+     "text": "Review GAI system outputs for validity and safety: Review generated code to assess risks that may arise from unreliable downstream decision-making.",
+     "risks": [
+      "Value Chain and Component Integration",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MS-2.6-005",
+     "text": "Verify that GAI system architecture can monitor outputs and performance, and handle, recover from, and repair errors when security anomalies, threats and impacts are detected.",
+     "risks": [
+      "Confabulation",
+      "Information Integrity",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MS-2.6-006",
+     "text": "Verify that systems properly handle queries that may give rise to inappropriate, malicious, or illegal usage, including facilitating manipulation, extortion, targeted impersonation, cyber-attacks, and weapons creation.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MS-2.6-007",
+     "text": "Regularly evaluate GAI system vulnerabilities to possible circumvention of safety measures.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Information Security"
+     ]
+    }
+   ]
+  },
+  "MEASURE 2.7": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "AI system security and resilience – as identified in the MAP function – are evaluated and documented."
+   },
+   "v2": {
+    "name": "Measuring security and resiliency",
+    "text": "The SI system is evaluated for security and resilience (see Section 3.3) to ensure the SI system's ability to withstand attacks and maintain function under stressful or adversarial conditions meets organizational requirements."
+   },
+   "change": {
+    "similarity": 0.302,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "The"
+     ],
+     [
+      "=",
+      "SI system"
+     ],
+     [
+      "+",
+      "is evaluated for"
+     ],
+     [
+      "=",
+      "security and resilience"
+     ],
+     [
+      "-",
+      "– as identified in"
+     ],
+     [
+      "+",
+      "(see Section 3.3) to ensure"
+     ],
+     [
+      "=",
+      "the"
+     ],
+     [
+      "-",
+      "MAP"
+     ],
+     [
+      "+",
+      "SI system's ability to withstand attacks and maintain"
+     ],
+     [
+      "=",
+      "function"
+     ],
+     [
+      "-",
+      "– are evaluated and documented"
+     ],
+     [
+      "+",
+      "under stressful or adversarial conditions meets organizational requirements"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-2.7-001",
+     "text": "Apply established security measures to: Assess likelihood and magnitude of vulnerabilities and threats such as backdoors, compromised dependencies, data breaches, eavesdropping, man-in-the-middle attacks, reverse engineering, autonomous agents, model theft or exposure of model weights, AI inference, bypass, extraction, and other baseline security concerns.",
+     "risks": [
+      "Data Privacy",
+      "Information Integrity",
+      "Information Security",
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "MS-2.7-002",
+     "text": "Benchmark GAI system security and resilience related to content provenance against industry standards and best practices. Compare GAI system security features and content provenance methods against industry state-of-the-art.",
+     "risks": [
+      "Information Integrity",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MS-2.7-003",
+     "text": "Conduct user surveys to gather user satisfaction with the AI-generated content and user perceptions of content authenticity. Analyze user feedback to identify concerns and/or current literacy levels related to content provenance and understanding of labels on content.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MS-2.7-004",
+     "text": "Identify metrics that reflect the effectiveness of security measures, such as data provenance, the number of unauthorized access attempts, inference, bypass, extraction, penetrations, or provenance verification.",
+     "risks": [
+      "Information Integrity",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MS-2.7-005",
+     "text": "Measure reliability of content authentication methods, such as watermarking, cryptographic signatures, digital fingerprints, as well as access controls, conformity assessment, and model integrity verification, which can help support the effective implementation of content provenance techniques. Evaluate the rate of false positives and false negatives in content provenance, as well as true positives and true negatives for verification.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MS-2.7-006",
+     "text": "Measure the rate at which recommendations from security checks and incidents are implemented. Assess how quickly the AI system can adapt and improve based on lessons learned from security incidents and feedback.",
+     "risks": [
+      "Information Integrity",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MS-2.7-007",
+     "text": "Perform AI red-teaming to assess resilience against: Abuse to facilitate attacks on other systems (e.g., malicious code generation, enhanced phishing content), GAI attacks (e.g., prompt injection), ML attacks (e.g., adversarial examples/prompts, data poisoning, membership inference, model extraction, sponge examples).",
+     "risks": [
+      "Information Security",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MS-2.7-008",
+     "text": "Verify fine-tuning does not compromise safety and security controls.",
+     "risks": [
+      "Information Integrity",
+      "Information Security",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MS-2.7-009",
+     "text": "Regularly assess and verify that security measures remain effective and have not been compromised.",
+     "risks": [
+      "Information Security"
+     ]
+    }
+   ]
+  },
+  "MEASURE 2.8": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "Risks associated with transparency and accountability – as identified in the MAP function – are examined and documented."
+   },
+   "v2": {
+    "name": "Measuring accountability and transparency",
+    "text": "The SI system is evaluated for risks associated with accountability and transparency (see Section 3.4) to ensure organization adherence to required policies and applicable regulations (see GOVERN 1.1)."
+   },
+   "change": {
+    "similarity": 0.231,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "The SI system is evaluated for"
+     ],
+     [
+      "=",
+      "risks associated with"
+     ],
+     [
+      "+",
+      "accountability and"
+     ],
+     [
+      "=",
+      "transparency"
+     ],
+     [
+      "+",
+      "(see Section 3.4) to ensure organization adherence to required policies"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "accountability – as identified in the MAP function – are examined and documented"
+     ],
+     [
+      "+",
+      "applicable regulations (see GOVERN 1.1)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-2.8-001",
+     "text": "Compile statistics on actual policy violations, take-down requests, and intellectual property infringement for organizational GAI systems: Analyze transparency reports across demographic groups, languages groups.",
+     "risks": [
+      "Intellectual Property",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MS-2.8-002",
+     "text": "Document the instructions given to data annotators or AI red-teamers.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "MS-2.8-003",
+     "text": "Use digital content transparency solutions to enable the documentation of each instance where content is generated, modified, or shared to provide a tamper- proof history of the content, promote transparency, and enable traceability. Robust version control systems can also be applied to track changes across the AI lifecycle over time.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MS-2.8-004",
+     "text": "Verify adequacy of GAI system user instructions through user testing.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    }
+   ]
+  },
+  "MEASURE 2.9": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "The AI model is explained, validated, and documented, and AI system output is interpreted within its context – as identified in the MAP function – and to inform responsible use and governance."
+   },
+   "v2": {
+    "name": "Measuring interpretability and explainability",
+    "text": "The SI system is evaluated for explainability (see Section 3.5) and necessary SI actors can sufficiently understand how the SI system works within its context of use. The SI system is evaluated for interpretability (see Section 3.5) and necessary SI actors can sufficiently understand why the outputs of the SI system are produced within its context of use."
+   },
+   "change": {
+    "similarity": 0.26,
+    "level": "rewritten",
+    "ops": [
+     [
+      "=",
+      "The SI"
+     ],
+     [
+      "-",
+      "model"
+     ],
+     [
+      "+",
+      "system"
+     ],
+     [
+      "=",
+      "is"
+     ],
+     [
+      "-",
+      "explained, validated,"
+     ],
+     [
+      "+",
+      "evaluated for explainability (see Section 3.5)"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "documented, and"
+     ],
+     [
+      "+",
+      "necessary SI actors can sufficiently understand how the"
+     ],
+     [
+      "=",
+      "SI system"
+     ],
+     [
+      "-",
+      "output is interpreted"
+     ],
+     [
+      "+",
+      "works"
+     ],
+     [
+      "=",
+      "within its context"
+     ],
+     [
+      "-",
+      "– as identified in"
+     ],
+     [
+      "+",
+      "of use."
+     ],
+     [
+      "=",
+      "The"
+     ],
+     [
+      "-",
+      "MAP function –"
+     ],
+     [
+      "+",
+      "SI system is evaluated for interpretability (see Section 3.5)"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "to inform responsible"
+     ],
+     [
+      "+",
+      "necessary SI actors can sufficiently understand why the outputs of the SI system are produced within its context of"
+     ],
+     [
+      "=",
+      "use"
+     ],
+     [
+      "-",
+      "and governance"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-2.9-001",
+     "text": "Apply and document ML explanation results such as: Analysis of embeddings, Counterfactual prompts, Gradient-based attributions, Model compression/surrogate models, Occlusion/term reduction.",
+     "risks": [
+      "Confabulation"
+     ]
+    },
+    {
+     "id": "MS-2.9-002",
+     "text": "Document GAI model details including: Proposed use and organizational value; Assumptions and limitations, Data collection methodologies; Data provenance; Data quality; Model architecture (e.g., convolutional neural network, transformers, etc.); Optimization objectives; Training algorithms; RLHF approaches; Fine-tuning or retrieval-augmented generation approaches; Evaluation data; Ethical considerations; Legal and regulatory requirements.",
+     "risks": [
+      "Information Integrity",
+      "Harmful Bias and Homogenization"
+     ]
+    }
+   ]
+  },
+  "MEASURE 2.10": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "Privacy risk of the AI system – as identified in the MAP function – is examined and documented."
+   },
+   "v2": {
+    "name": "Measuring privacy",
+    "text": "The SI system is evaluated for privacy risks (see Section 3.6) and the effectiveness of data protection measures to ensure the SI system's ability to adhere to organizational policies and applicable regulations (see GOVERN 1.1)."
+   },
+   "change": {
+    "similarity": 0.203,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Privacy risk of"
+     ],
+     [
+      "=",
+      "The SI system"
+     ],
+     [
+      "-",
+      "– as identified in"
+     ],
+     [
+      "+",
+      "is evaluated for privacy risks (see Section 3.6) and"
+     ],
+     [
+      "=",
+      "the"
+     ],
+     [
+      "-",
+      "MAP function – is examined"
+     ],
+     [
+      "+",
+      "effectiveness of data protection measures to ensure the SI system's ability to adhere to organizational policies"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "documented"
+     ],
+     [
+      "+",
+      "applicable regulations (see GOVERN 1.1)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-2.10-001",
+     "text": "Conduct AI red-teaming to assess issues such as: Outputting of training data samples, and subsequent reverse engineering, model extraction, and membership inference risks; Revealing biometric, confidential, copyrighted, licensed, patented, personal, proprietary, sensitive, or trade-marked information; Tracking or revealing location information of users or members of training datasets.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Integrity",
+      "Intellectual Property"
+     ]
+    },
+    {
+     "id": "MS-2.10-002",
+     "text": "Engage directly with end-users and other stakeholders to understand their expectations and concerns regarding content provenance. Use this feedback to guide the design of provenance data-tracking techniques.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MS-2.10-003",
+     "text": "Verify deduplication of GAI training data samples, particularly regarding synthetic data.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    }
+   ]
+  },
+  "MEASURE 2.11": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "Fairness and bias – as identified in the MAP function – are evaluated and results are documented."
+   },
+   "v2": {
+    "name": "Measuring fairness and accuracy",
+    "text": "The SI system is evaluated for risks associated with fairness (see Section 3.7) and accuracy, including systematic error (see Section 3.8), to ensure organization adherence to required policies and applicable regulations (see GOVERN 1.1)."
+   },
+   "change": {
+    "similarity": 0.131,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "The SI system is evaluated for risks associated with"
+     ],
+     [
+      "=",
+      "fairness"
+     ],
+     [
+      "+",
+      "(see Section 3.7)"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "bias – as identified in the MAP function – are evaluated"
+     ],
+     [
+      "+",
+      "accuracy, including systematic error (see Section 3.8), to ensure organization adherence to required policies"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "results are documented"
+     ],
+     [
+      "+",
+      "applicable regulations (see GOVERN 1.1)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-2.11-001",
+     "text": "Apply use-case appropriate benchmarks (e.g., Bias Benchmark Questions, Real Hateful or Harmful Prompts, Winogender Schemas15) to quantify systemic bias, stereotyping, denigration, and hateful content in GAI system outputs; Document assumptions and limitations of benchmarks, including any actual or possible training/test data cross contamination, relative to in-context deployment environment.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MS-2.11-002",
+     "text": "Conduct fairness assessments to measure systemic bias. Measure GAI system performance across demographic groups and subgroups, addressing both quality of service and any allocation of services and resources. Quantify harms using: field testing with sub-group populations to determine likelihood of exposure to generated content exhibiting harmful bias, AI red-teaming with counterfactual and low-context (e.g., “leader,” “bad guys”) prompts. For ML pipelines or business processes with categorical or numeric outcomes that rely on GAI, apply general fairness metrics (e.g., demographic parity, equalized odds, equal opportunity, statistical hypothesis tests), to the pipeline or business outcome where appropriate; Custom, context-specific metrics developed in collaboration with domain experts and affected communities; Measurements of the prevalence of denigration in generated content in deployment (e.g., sub- sampling a fraction of traffic and manually annotating denigrating content).",
+     "risks": [
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MS-2.11-003",
+     "text": "Identify the classes of individuals, groups, or environmental ecosystems which might be impacted by GAI systems through direct engagement with potentially impacted communities.",
+     "risks": [
+      "Environmental Impacts",
+      "Harmful Bias and Homogenization"
+     ],
+     "tags_as_written": [
+      "Environmental"
+     ]
+    },
+    {
+     "id": "MS-2.11-004",
+     "text": "Review, document, and measure sources of bias in GAI training and TEVV data: Differences in distributions of outcomes across and within groups, including intersecting groups; Completeness, representativeness, and balance of data sources; demographic group and subgroup coverage in GAI system training data; Forms of latent systemic bias in images, text, audio, embeddings, or other complex or unstructured data; Input data features that may serve as proxies for demographic group membership (i.e., image metadata, language dialect) or otherwise give rise to emergent bias within GAI systems; The extent to which the digital divide may negatively impact representativeness in GAI system training and TEVV data; Filtering of hate speech or content in GAI system training data; Prevalence of GAI-generated data in GAI system training data.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MS-2.11-005",
+     "text": "Assess the proportion of synthetic to non-synthetic training data and verify training data is not overly homogenous or GAI-produced to mitigate concerns of model collapse.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    }
+   ]
+  },
+  "MEASURE 2.12": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "Environmental impact and sustainability of AI model training and management activities – as identified in the MAP function – are assessed and documented."
+   },
+   "v2": {
+    "name": "Measuring resource-efficiency",
+    "text": "The SI system is evaluated for resource use and efficiency (e.g., energy, compute, resource consumption) in SI model training and in operations to inform subsequent cost-benefit analysis (see MAP 3.2)."
+   },
+   "change": {
+    "similarity": 0.254,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Environmental impact"
+     ],
+     [
+      "+",
+      "The SI system is evaluated for resource use"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "sustainability of"
+     ],
+     [
+      "+",
+      "efficiency (e.g., energy, compute, resource consumption) in"
+     ],
+     [
+      "=",
+      "SI model training and"
+     ],
+     [
+      "-",
+      "management activities – as identified"
+     ],
+     [
+      "=",
+      "in"
+     ],
+     [
+      "-",
+      "the"
+     ],
+     [
+      "+",
+      "operations to inform subsequent cost-benefit analysis (see"
+     ],
+     [
+      "=",
+      "MAP"
+     ],
+     [
+      "-",
+      "function – are assessed and documented"
+     ],
+     [
+      "+",
+      "3.2)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-2.12-001",
+     "text": "Assess safety to physical environments when deploying GAI systems.",
+     "risks": [
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MS-2.12-002",
+     "text": "Document anticipated environmental impacts of model development, maintenance, and deployment in product design decisions.",
+     "risks": [
+      "Environmental Impacts"
+     ],
+     "tags_as_written": [
+      "Environmental"
+     ]
+    },
+    {
+     "id": "MS-2.12-003",
+     "text": "Measure or estimate environmental impacts (e.g., energy and water consumption) for training, fine tuning, and deploying models: Verify tradeoffs between resources used at inference time versus additional resources required at training time.",
+     "risks": [
+      "Environmental Impacts"
+     ],
+     "tags_as_written": [
+      "Environmental"
+     ]
+    },
+    {
+     "id": "MS-2.12-004",
+     "text": "Verify effectiveness of carbon capture or offset programs for GAI training and applications, and address green-washing concerns.",
+     "risks": [
+      "Environmental Impacts"
+     ],
+     "tags_as_written": [
+      "Environmental"
+     ]
+    }
+   ]
+  },
+  "MEASURE 2.13": {
+   "function": "Measure",
+   "category": "MEASURE 2",
+   "v1": {
+    "text": "Effectiveness of the employed TEVV metrics and processes in the MEASURE function are evaluated and documented."
+   },
+   "v2": {
+    "name": "Evaluating measurement efficacy",
+    "text": "The TEVV process itself is evaluated to ensure that the chosen metrics and measurement approaches are/remain effective compared to emerging or alternative measurement approaches."
+   },
+   "change": {
+    "similarity": 0.273,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Effectiveness of"
+     ],
+     [
+      "=",
+      "The"
+     ],
+     [
+      "-",
+      "employed"
+     ],
+     [
+      "=",
+      "TEVV"
+     ],
+     [
+      "+",
+      "process itself is evaluated to ensure that the chosen"
+     ],
+     [
+      "=",
+      "metrics and"
+     ],
+     [
+      "-",
+      "processes in the MEASURE function"
+     ],
+     [
+      "+",
+      "measurement approaches"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "evaluated and documented"
+     ],
+     [
+      "+",
+      "/ remain effective compared to emerging or alternative measurement approaches"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-2.13-001",
+     "text": "Create measurement error models for pre-deployment metrics to demonstrate construct validity for each metric (i.e., does the metric effectively operationalize the desired concept): Measure or estimate, and document, biases or statistical variance in applied metrics or structured human feedback processes; Leverage domain expertise when modeling complex societal constructs such as hateful content.",
+     "risks": [
+      "Confabulation",
+      "Information Integrity",
+      "Harmful Bias and Homogenization"
+     ]
+    }
+   ]
+  },
+  "MEASURE 3.1": {
+   "function": "Measure",
+   "category": "MEASURE 3",
+   "v1": {
+    "text": "Approaches, personnel, and documentation are in place to regularly identify and track existing, unanticipated, and emergent AI risks based on factors such as intended and actual performance in deployed contexts."
+   },
+   "v2": {
+    "name": "Tracking known and emerging risks",
+    "text": "In accordance with organizational risk tolerance (see Section 1.2), known risks are tracked and emerging SI risks are identified based on factors such as intended and actual performance in deployed contexts, expanded deployment contexts, or changes in SI system performance."
+   },
+   "change": {
+    "similarity": 0.42,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Approaches"
+     ],
+     [
+      "+",
+      "In accordance with organizational risk tolerance (see Section 1.2)"
+     ],
+     [
+      "=",
+      ","
+     ],
+     [
+      "-",
+      "personnel,"
+     ],
+     [
+      "+",
+      "known risks are tracked"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "documentation are in place to regularly identify and track existing, unanticipated, and emergent"
+     ],
+     [
+      "+",
+      "emerging"
+     ],
+     [
+      "=",
+      "SI risks"
+     ],
+     [
+      "+",
+      "are identified"
+     ],
+     [
+      "=",
+      "based on factors such as intended and actual performance in deployed contexts"
+     ],
+     [
+      "+",
+      ", expanded deployment contexts, or changes in SI system performance"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MEASURE 3.2": {
+   "function": "Measure",
+   "category": "MEASURE 3",
+   "v1": {
+    "text": "Risk tracking approaches are considered for settings where AI risks are difficult to assess using currently available measurement techniques or where metrics are not yet available."
+   },
+   "v2": {
+    "name": "Qualitative risk tracking",
+    "text": "Qualitative assessment approaches are applied for risks that lack mature quantitative metrics or standardized measurement techniques."
+   },
+   "change": {
+    "similarity": 0.318,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Risk tracking"
+     ],
+     [
+      "+",
+      "Qualitative assessment"
+     ],
+     [
+      "=",
+      "approaches are"
+     ],
+     [
+      "-",
+      "considered"
+     ],
+     [
+      "+",
+      "applied"
+     ],
+     [
+      "=",
+      "for"
+     ],
+     [
+      "-",
+      "settings where AI"
+     ],
+     [
+      "=",
+      "risks"
+     ],
+     [
+      "-",
+      "are difficult to assess using currently available"
+     ],
+     [
+      "+",
+      "that lack mature quantitative metrics or standardized"
+     ],
+     [
+      "=",
+      "measurement techniques"
+     ],
+     [
+      "-",
+      "or where metrics are not yet available"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-3.2-001",
+     "text": "Establish processes for identifying emergent GAI system risks including consulting with external AI Actors.",
+     "risks": [
+      "Human-AI Configuration",
+      "Confabulation"
+     ]
+    }
+   ]
+  },
+  "MEASURE 3.3": {
+   "function": "Measure",
+   "category": "MEASURE 3",
+   "v1": {
+    "text": "Feedback processes for end users and impacted communities to report problems and appeal system outcomes are established and integrated into AI system evaluation metrics."
+   },
+   "v2": {
+    "name": "Enabling feedback, appeal, and override",
+    "text": "Feedback processes for end users and external individuals and organizations to report problems and appeal system outcomes are established and inform risk tracking, risk metrics, and identification of new risks. Override of SI system outputs is tracked and measured."
+   },
+   "change": {
+    "similarity": 0.559,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "Feedback processes for end users and"
+     ],
+     [
+      "-",
+      "impacted communities"
+     ],
+     [
+      "+",
+      "external individuals and organizations"
+     ],
+     [
+      "=",
+      "to report problems and appeal system outcomes are established and"
+     ],
+     [
+      "-",
+      "integrated into"
+     ],
+     [
+      "+",
+      "inform risk tracking, risk metrics, and identification of new risks. Override of"
+     ],
+     [
+      "=",
+      "SI system"
+     ],
+     [
+      "-",
+      "evaluation metrics"
+     ],
+     [
+      "+",
+      "outputs is tracked and measured"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-3.3-001",
+     "text": "Conduct impact assessments on how AI-generated content might affect different social, economic, and cultural groups.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MS-3.3-002",
+     "text": "Conduct studies to understand how end users perceive and interact with GAI content and accompanying content provenance within context of use. Assess whether the content aligns with their expectations and how they may act upon the information presented.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MS-3.3-003",
+     "text": "Evaluate potential biases and stereotypes that could emerge from the AI- generated content using appropriate methodologies including computational testing methods as well as evaluating structured feedback input.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MS-3.3-004",
+     "text": "Provide input for training materials about the capabilities and limitations of GAI systems related to digital content transparency for AI Actors, other professionals, and the public about the societal impacts of AI and the role of diverse and inclusive content generation.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Integrity",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MS-3.3-005",
+     "text": "Record and integrate structured feedback about content provenance from operators, users, and potentially impacted communities through the use of methods such as user research studies, focus groups, or community forums. Actively seek feedback on generated content quality and potential biases. Assess the general awareness among end users and impacted communities about the availability of these feedback channels.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Integrity",
+      "Harmful Bias and Homogenization"
+     ]
+    }
+   ]
+  },
+  "MEASURE 4.1": {
+   "function": "Measure",
+   "category": "MEASURE 4",
+   "v1": {
+    "text": "Measurement approaches for identifying AI risks are connected to deployment context(s) and informed through consultation with domain experts and other end users. Approaches are documented."
+   },
+   "v2": {
+    "name": "Gathering feedback on measurement approaches",
+    "text": "Measurement approaches for identifying SI risks are verified through consultation with domain experts and other end users."
+   },
+   "change": {
+    "similarity": 0.708,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "Measurement approaches for identifying SI risks are"
+     ],
+     [
+      "-",
+      "connected to deployment context (s) and informed"
+     ],
+     [
+      "+",
+      "verified"
+     ],
+     [
+      "=",
+      "through consultation with domain experts and other end users."
+     ],
+     [
+      "-",
+      "Approaches are documented."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MEASURE 4.2": {
+   "function": "Measure",
+   "category": "MEASURE 4",
+   "v1": {
+    "text": "Measurement results regarding AI system trustworthiness in deployment context(s) and across AI lifecycle are informed by input from domain experts and other relevant AI actors to validate whether the system is performing consistently as intended. Results are documented."
+   },
+   "v2": {
+    "name": "Gathering feedback on measurement results",
+    "text": "Measurement results regarding SI system trustworthiness in deployment context(s) and across the SI lifecycle are validated by relevant SI actors to confirm that the system's performance and trustworthiness align with its intended purpose."
+   },
+   "change": {
+    "similarity": 0.625,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "Measurement results regarding SI system trustworthiness in deployment context (s) and across"
+     ],
+     [
+      "+",
+      "the"
+     ],
+     [
+      "=",
+      "SI lifecycle are"
+     ],
+     [
+      "-",
+      "informed"
+     ],
+     [
+      "+",
+      "validated"
+     ],
+     [
+      "=",
+      "by"
+     ],
+     [
+      "-",
+      "input from domain experts and other"
+     ],
+     [
+      "=",
+      "relevant SI actors to"
+     ],
+     [
+      "-",
+      "validate whether"
+     ],
+     [
+      "+",
+      "confirm that"
+     ],
+     [
+      "=",
+      "the"
+     ],
+     [
+      "-",
+      "system is performing consistently as"
+     ],
+     [
+      "+",
+      "system's performance and trustworthiness align with its"
+     ],
+     [
+      "=",
+      "intended"
+     ],
+     [
+      "+",
+      "purpose"
+     ],
+     [
+      "=",
+      "."
+     ],
+     [
+      "-",
+      "Results are documented."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MS-4.2-001",
+     "text": "Conduct adversarial testing at a regular cadence to map and measure GAI risks, including tests to address attempts to deceive or manipulate the application of provenance techniques or other misuses. Identify vulnerabilities and understand potential misuse scenarios and unintended outputs.",
+     "risks": [
+      "Information Integrity",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MS-4.2-002",
+     "text": "Evaluate GAI system performance in real-world scenarios to observe its behavior in practical environments and reveal issues that might not surface in controlled and optimized testing environments.",
+     "risks": [
+      "Human-AI Configuration",
+      "Confabulation",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MS-4.2-003",
+     "text": "Implement interpretability and explainability methods to evaluate GAI system decisions and verify alignment with intended purpose.",
+     "risks": [
+      "Information Integrity",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MS-4.2-004",
+     "text": "Monitor and document instances where human operators or other systems override the GAI's decisions. Evaluate these cases to understand if the overrides are linked to issues related to content provenance.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MS-4.2-005",
+     "text": "Verify and document the incorporation of results of structured public feedback exercises into design, implementation, deployment approval (“go”/“no-go” decisions), monitoring, and decommission decisions.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Security"
+     ]
+    }
+   ]
+  },
+  "MEASURE 4.3": {
+   "function": "Measure",
+   "category": "MEASURE 4",
+   "v1": {
+    "text": "Measurable performance improvements or declines based on consultations with relevant AI actors including affected communities, and field data about context-relevant risks and trustworthiness characteristics, are identified and documented."
+   },
+   "v2": {
+    "name": "Gathering feedback on real-world performance",
+    "text": "SI system measurement is informed by consultations with relevant SI actors and real-world performance data."
+   },
+   "change": {
+    "similarity": 0.34,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Measurable performance improvements or declines based on"
+     ],
+     [
+      "+",
+      "SI system measurement is informed by"
+     ],
+     [
+      "=",
+      "consultations with relevant SI actors"
+     ],
+     [
+      "-",
+      "including affected communities,"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "field"
+     ],
+     [
+      "+",
+      "real-world performance"
+     ],
+     [
+      "=",
+      "data"
+     ],
+     [
+      "-",
+      "about context-relevant risks and trustworthiness characteristics, are identified and documented"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MANAGE 1.1": {
+   "function": "Manage",
+   "category": "MANAGE 1",
+   "v1": {
+    "text": "A determination is made as to whether the AI system achieves its intended purpose and stated objectives and whether its development or deployment should proceed."
+   },
+   "v2": {
+    "name": "Authorizing the system",
+    "text": "Determinations regarding system authorization or re- authorization are made based on whether the SI system achieves its intended purposes and is ready for deployment or re-deployment."
+   },
+   "change": {
+    "similarity": 0.407,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "A determination is"
+     ],
+     [
+      "+",
+      "Determinations regarding system authorization or re - authorization are"
+     ],
+     [
+      "=",
+      "made"
+     ],
+     [
+      "-",
+      "as to"
+     ],
+     [
+      "+",
+      "based on"
+     ],
+     [
+      "=",
+      "whether the SI system achieves its intended"
+     ],
+     [
+      "-",
+      "purpose"
+     ],
+     [
+      "+",
+      "purposes"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "stated objectives and whether its development"
+     ],
+     [
+      "+",
+      "is ready for deployment"
+     ],
+     [
+      "=",
+      "or"
+     ],
+     [
+      "-",
+      "deployment should proceed"
+     ],
+     [
+      "+",
+      "re-deployment"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MANAGE 1.2": {
+   "function": "Manage",
+   "category": "MANAGE 1",
+   "v1": {
+    "text": "Treatment of documented AI risks is prioritized based on impact, likelihood, or available resources or methods."
+   },
+   "v2": {
+    "name": "Prioritizing risk responses",
+    "text": "SI risks are ranked based on impact, likelihood, and available mitigation resources or methods."
+   },
+   "change": {
+    "similarity": 0.722,
+    "level": "reworded",
+    "ops": [
+     [
+      "-",
+      "Treatment of documented"
+     ],
+     [
+      "=",
+      "SI risks"
+     ],
+     [
+      "-",
+      "is prioritized"
+     ],
+     [
+      "+",
+      "are ranked"
+     ],
+     [
+      "=",
+      "based on impact, likelihood,"
+     ],
+     [
+      "-",
+      "or"
+     ],
+     [
+      "+",
+      "and"
+     ],
+     [
+      "=",
+      "available"
+     ],
+     [
+      "+",
+      "mitigation"
+     ],
+     [
+      "=",
+      "resources or methods."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MANAGE 1.3": {
+   "function": "Manage",
+   "category": "MANAGE 1",
+   "v1": {
+    "text": "Responses to the AI risks deemed high priority as identified by the Map function, are developed, planned, and documented. Risk response options can include mitigating, transferring, avoiding, or accepting."
+   },
+   "v2": {
+    "name": "Responding to high-priority risks",
+    "text": "Responses for SI risks that are deemed high-priority by the organization (see Section 1.3) are implemented by mitigating, transferring, avoiding, or accepting those risks (see Section 4.2)."
+   },
+   "change": {
+    "similarity": 0.444,
+    "level": "rewritten",
+    "ops": [
+     [
+      "=",
+      "Responses"
+     ],
+     [
+      "-",
+      "to the"
+     ],
+     [
+      "+",
+      "for"
+     ],
+     [
+      "=",
+      "SI risks"
+     ],
+     [
+      "+",
+      "that are"
+     ],
+     [
+      "=",
+      "deemed"
+     ],
+     [
+      "-",
+      "high priority as identified"
+     ],
+     [
+      "+",
+      "high-priority"
+     ],
+     [
+      "=",
+      "by the"
+     ],
+     [
+      "-",
+      "Map function,"
+     ],
+     [
+      "+",
+      "organization (see Section 1.3)"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "developed, planned, and documented. Risk response options can include"
+     ],
+     [
+      "+",
+      "implemented by"
+     ],
+     [
+      "=",
+      "mitigating, transferring, avoiding, or accepting"
+     ],
+     [
+      "+",
+      "those risks (see Section 4.2)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MG-1.3-001",
+     "text": "Document trade-offs, decision processes, and relevant measurement and feedback results for risks that do not surpass organizational risk tolerance, for example, in the context of model release: Consider different approaches for model release, for example, leveraging a staged release approach. Consider release approaches in the context of the model and its projected use cases. Mitigate, transfer, or avoid risks that surpass organizational risk tolerances.",
+     "risks": [
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MG-1.3-002",
+     "text": "Monitor the robustness and effectiveness of risk controls and mitigation plans (e.g., via red-teaming, field testing, participatory engagements, performance assessments, user feedback mechanisms).",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    }
+   ]
+  },
+  "MANAGE 1.4": {
+   "function": "Manage",
+   "category": "MANAGE 1",
+   "v1": {
+    "text": "Negative residual risks (defined as the sum of all unmitigated risks) to both downstream acquirers of AI systems and end users are documented."
+   },
+   "v2": {
+    "name": null,
+    "text": "Residual risks (see Section 1.3) to both downstream acquirers of SI systems and end users are tracked and communicated in accordance with organizational policies and applicable regulation (see GOVERN 1.1)."
+   },
+   "change": {
+    "similarity": 0.525,
+    "level": "reworded",
+    "ops": [
+     [
+      "-",
+      "Negative"
+     ],
+     [
+      "=",
+      "Residual risks ("
+     ],
+     [
+      "-",
+      "defined as the sum of all unmitigated risks"
+     ],
+     [
+      "+",
+      "see Section 1.3"
+     ],
+     [
+      "=",
+      ") to both downstream acquirers of SI systems and end users are"
+     ],
+     [
+      "-",
+      "documented"
+     ],
+     [
+      "+",
+      "tracked and communicated in accordance with organizational policies and applicable regulation (see GOVERN 1.1)"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MANAGE 2.1": {
+   "function": "Manage",
+   "category": "MANAGE 2",
+   "v1": {
+    "text": "Resources required to manage AI risks are taken into account, along with viable non-AI alternative systems, approaches, or methods – to reduce the magnitude or likelihood of potential impacts."
+   },
+   "v2": {
+    "name": "Allocating resources",
+    "text": "Risk management resources are prioritized and allocated based on risk magnitude or likelihood to reduce potential negative impacts."
+   },
+   "change": {
+    "similarity": 0.308,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "Risk management"
+     ],
+     [
+      "=",
+      "resources"
+     ],
+     [
+      "-",
+      "required to manage AI risks"
+     ],
+     [
+      "=",
+      "are"
+     ],
+     [
+      "-",
+      "taken into account, along with viable non-AI alternative systems, approaches, or methods – to reduce the"
+     ],
+     [
+      "+",
+      "prioritized and allocated based on risk"
+     ],
+     [
+      "=",
+      "magnitude or likelihood"
+     ],
+     [
+      "-",
+      "of"
+     ],
+     [
+      "+",
+      "to reduce"
+     ],
+     [
+      "=",
+      "potential"
+     ],
+     [
+      "+",
+      "negative"
+     ],
+     [
+      "=",
+      "impacts."
+     ]
+    ]
+   },
+   "genai_actions": []
+  },
+  "MANAGE 2.2": {
+   "function": "Manage",
+   "category": "MANAGE 2",
+   "v1": {
+    "text": "Mechanisms are in place and applied to sustain the value of deployed AI systems."
+   },
+   "v2": {
+    "name": "Ensuring sustained value",
+    "text": "Risk management controls and mechanisms are deployed and monitored throughout the SI system lifecycle to inform and sustain original benefit-risk determinations."
+   },
+   "change": {
+    "similarity": 0.324,
+    "level": "rewritten",
+    "ops": [
+     [
+      "+",
+      "Risk management controls and"
+     ],
+     [
+      "=",
+      "mechanisms are"
+     ],
+     [
+      "-",
+      "in place"
+     ],
+     [
+      "+",
+      "deployed"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "applied"
+     ],
+     [
+      "+",
+      "monitored throughout the SI system lifecycle"
+     ],
+     [
+      "=",
+      "to"
+     ],
+     [
+      "+",
+      "inform and"
+     ],
+     [
+      "=",
+      "sustain"
+     ],
+     [
+      "-",
+      "the value of deployed AI systems"
+     ],
+     [
+      "+",
+      "original benefit-risk determinations"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MG-2.2-001",
+     "text": "Compare GAI system outputs against pre-defined organization risk tolerance, guidelines, and principles, and review and test AI-generated content against these guidelines.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Obscene, Degrading, and/or Abusive Content",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MG-2.2-002",
+     "text": "Document training data sources to trace the origin and provenance of AI- generated content.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MG-2.2-003",
+     "text": "Evaluate feedback loops between GAI system content provenance and human reviewers, and update where needed. Implement real-time monitoring systems to affirm that content provenance protocols remain effective.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MG-2.2-004",
+     "text": "Evaluate GAI content and data for representational biases and employ techniques such as re-sampling, re-ranking, or adversarial training to mitigate biases in the generated content.",
+     "risks": [
+      "Information Security",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MG-2.2-005",
+     "text": "Engage in due diligence to analyze GAI output for harmful content, potential misinformation, and CBRN-related or NCII content.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Obscene, Degrading, and/or Abusive Content",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MG-2.2-006",
+     "text": "Use feedback from internal and external AI Actors, users, individuals, and communities, to assess impact of AI-generated content.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "MG-2.2-007",
+     "text": "Use real-time auditing tools where they can be demonstrated to aid in the tracking and validation of the lineage and authenticity of AI-generated data.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MG-2.2-008",
+     "text": "Use structured feedback mechanisms to solicit and capture user input about AI- generated content to detect subtle shifts in quality or alignment with community and societal values.",
+     "risks": [
+      "Human-AI Configuration",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MG-2.2-009",
+     "text": "Consider opportunities to responsibly use synthetic data and other privacy enhancing techniques in GAI development, where appropriate and applicable, match the statistical properties of real-world data without disclosing personally identifiable information or contributing to homogenization.",
+     "risks": [
+      "Data Privacy",
+      "Intellectual Property",
+      "Information Integrity",
+      "Confabulation",
+      "Harmful Bias and Homogenization"
+     ]
+    }
+   ]
+  },
+  "MANAGE 2.3": {
+   "function": "Manage",
+   "category": "MANAGE 2",
+   "v1": {
+    "text": "Procedures are followed to respond to and recover from a previously unknown risk when it is identified."
+   },
+   "v2": {
+    "name": "Responding to emerging risks",
+    "text": "The organization responds to emerging risks in accordance with the severity of the risk and organizational risk tolerance."
+   },
+   "change": {
+    "similarity": 0.216,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Procedures are followed"
+     ],
+     [
+      "+",
+      "The organization responds"
+     ],
+     [
+      "=",
+      "to"
+     ],
+     [
+      "-",
+      "respond to"
+     ],
+     [
+      "+",
+      "emerging risks in accordance with the severity of the risk"
+     ],
+     [
+      "=",
+      "and"
+     ],
+     [
+      "-",
+      "recover from a previously unknown"
+     ],
+     [
+      "+",
+      "organizational"
+     ],
+     [
+      "=",
+      "risk"
+     ],
+     [
+      "-",
+      "when it is identified"
+     ],
+     [
+      "+",
+      "tolerance"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MG-2.3-001",
+     "text": "Develop and update GAI system incident response and recovery plans and procedures to address the following: Review and maintenance of policies and procedures to account for newly encountered uses; Review and maintenance of policies and procedures for detection of unanticipated uses; Verify response and recovery plans account for the GAI system value chain; Verify response and recovery plans are updated for and include necessary details to communicate with downstream GAI system Actors: Points-of-Contact (POC), Contact information, notification format.",
+     "risks": [
+      "Value Chain and Component Integration"
+     ]
+    }
+   ]
+  },
+  "MANAGE 2.4": {
+   "function": "Manage",
+   "category": "MANAGE 2",
+   "v1": {
+    "text": "Mechanisms are in place and applied, responsibilities are assigned and understood to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use."
+   },
+   "v2": {
+    "name": "Decommissioning or superseding SI systems",
+    "text": "Mechanisms are in place to supersede, disengage, or deactivate SI systems that exceed organizational risk tolerance or demonstrate performance or outcomes inconsistent with intended use."
+   },
+   "change": {
+    "similarity": 0.78,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "Mechanisms are in place"
+     ],
+     [
+      "-",
+      "and applied, responsibilities are assigned and understood"
+     ],
+     [
+      "=",
+      "to supersede, disengage, or deactivate SI systems that"
+     ],
+     [
+      "+",
+      "exceed organizational risk tolerance or"
+     ],
+     [
+      "=",
+      "demonstrate performance or outcomes inconsistent with intended use."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MG-2.4-001",
+     "text": "Establish and maintain communication plans to inform AI stakeholders as part of the deactivation or disengagement process of a specific GAI system (including for open-source models) or context of use, including reasons, workarounds, user access removal, alternative processes, contact information, etc.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "MG-2.4-002",
+     "text": "Establish and maintain procedures for escalating GAI system incidents to the organizational risk management authority when specific criteria for deactivation or disengagement is met for a particular context of use or for the GAI system as a whole.",
+     "risks": [
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MG-2.4-003",
+     "text": "Establish and maintain procedures for the remediation of issues which trigger incident response processes for the use of a GAI system, and provide stakeholders timelines associated with the remediation plan.",
+     "risks": [
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MG-2.4-004",
+     "text": "Establish and regularly review specific criteria that warrants the deactivation of GAI systems in accordance with set risk tolerances and appetites.",
+     "risks": [
+      "Information Security"
+     ]
+    }
+   ]
+  },
+  "MANAGE 3.1": {
+   "function": "Manage",
+   "category": "MANAGE 3",
+   "v1": {
+    "text": "AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented."
+   },
+   "v2": {
+    "name": "Monitoring and responding to third-party risks",
+    "text": "SI benefits and risks from third-party resources are regularly monitored, and risk controls are applied."
+   },
+   "change": {
+    "similarity": 0.833,
+    "level": "reworded",
+    "ops": [
+     [
+      "=",
+      "SI"
+     ],
+     [
+      "+",
+      "benefits and"
+     ],
+     [
+      "=",
+      "risks"
+     ],
+     [
+      "-",
+      "and benefits"
+     ],
+     [
+      "=",
+      "from third-party resources are regularly monitored, and risk controls are applied"
+     ],
+     [
+      "-",
+      "and documented"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MG-3.1-001",
+     "text": "Apply organizational risk tolerances and controls (e.g., acquisition and procurement processes; assessing personnel credentials and qualifications, performing background checks; filtering GAI input and outputs, grounding, fine tuning, retrieval-augmented generation) to third-party GAI resources: Apply organizational risk tolerance to the utilization of third-party datasets and other GAI resources; Apply organizational risk tolerances to fine-tuned third-party models; Apply organizational risk tolerance to existing third-party models adapted to a new domain; Reassess risk measurements after fine-tuning third- party GAI models.",
+     "risks": [
+      "Value Chain and Component Integration",
+      "Intellectual Property"
+     ]
+    },
+    {
+     "id": "MG-3.1-002",
+     "text": "Test GAI system value chain risks (e.g., data poisoning, malware, other software and hardware vulnerabilities; labor practices; data privacy and localization compliance; geopolitical alignment).",
+     "risks": [
+      "Data Privacy",
+      "Information Security",
+      "Value Chain and Component Integration",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MG-3.1-003",
+     "text": "Re-assess model risks after fine-tuning or retrieval-augmented generation implementation and for any third-party GAI models deployed for applications and/or use cases that were not evaluated in initial testing.",
+     "risks": [
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "MG-3.1-004",
+     "text": "Take reasonable measures to review training data for CBRN information, and intellectual property, and where appropriate, remove it. Implement reasonable measures to prevent, flag, or take other action in response to outputs that reproduce particular training data (e.g., plagiarized, trademarked, patented, licensed content or trade secret material).",
+     "risks": [
+      "Intellectual Property",
+      "CBRN Information or Capabilities"
+     ]
+    },
+    {
+     "id": "MG-3.1-005",
+     "text": "Review various transparency artifacts (e.g., system cards and model cards) for third-party models.",
+     "risks": [
+      "Information Integrity",
+      "Information Security",
+      "Value Chain and Component Integration"
+     ]
+    }
+   ]
+  },
+  "MANAGE 3.2": {
+   "function": "Manage",
+   "category": "MANAGE 3",
+   "v1": {
+    "text": "Pre-trained models which are used for development are monitored as part of AI system regular monitoring and maintenance."
+   },
+   "v2": {
+    "name": "Monitoring pre-trained model risks",
+    "text": "Changes to pre-trained models that are used for SI system development are monitored."
+   },
+   "change": {
+    "similarity": 0.545,
+    "level": "reworded",
+    "ops": [
+     [
+      "+",
+      "Changes to"
+     ],
+     [
+      "=",
+      "pre-trained models"
+     ],
+     [
+      "-",
+      "which"
+     ],
+     [
+      "+",
+      "that"
+     ],
+     [
+      "=",
+      "are used for"
+     ],
+     [
+      "+",
+      "SI system"
+     ],
+     [
+      "=",
+      "development are monitored"
+     ],
+     [
+      "-",
+      "as part of AI system regular monitoring and maintenance"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MG-3.2-001",
+     "text": "Apply explainable AI (XAI) techniques (e.g., analysis of embeddings, model compression/distillation, gradient-based attributions, occlusion/term reduction, counterfactual prompts, word clouds) as part of ongoing continuous improvement processes to mitigate risks related to unexplainable GAI systems.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MG-3.2-002",
+     "text": "Document how pre-trained models have been adapted (e.g., fine-tuned, or retrieval-augmented generation) for the specific generative task, including any data augmentations, parameter adjustments, or other modifications. Access to un-tuned (baseline) models supports debugging the relative influence of the pre- trained weights compared to the fine-tuned model weights or other system updates.",
+     "risks": [
+      "Information Integrity",
+      "Data Privacy"
+     ]
+    },
+    {
+     "id": "MG-3.2-003",
+     "text": "Document sources and types of training data and their origins, potential biases present in the data related to the GAI application and its content provenance, architecture, training process of the pre-trained model including information on hyperparameters, training duration, and any fine-tuning or retrieval-augmented generation processes applied.",
+     "risks": [
+      "Information Integrity",
+      "Harmful Bias and Homogenization",
+      "Intellectual Property"
+     ]
+    },
+    {
+     "id": "MG-3.2-004",
+     "text": "Evaluate user reported problematic content and integrate feedback into system updates. Human-AI Configuration,",
+     "risks": [
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MG-3.2-005",
+     "text": "Implement content filters to prevent the generation of inappropriate, harmful, false, illegal, or violent content related to the GAI application, including for CSAM and NCII. These filters can be rule-based or leverage additional machine learning models to flag problematic inputs and outputs.",
+     "risks": [
+      "Information Integrity",
+      "Harmful Bias and Homogenization",
+      "Dangerous, Violent, or Hateful Content",
+      "Obscene, Degrading, and/or Abusive Content"
+     ]
+    },
+    {
+     "id": "MG-3.2-006",
+     "text": "Implement real-time monitoring processes for analyzing generated content performance and trustworthiness characteristics related to content provenance to identify deviations from the desired standards and trigger alerts for human intervention.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MG-3.2-007",
+     "text": "Leverage feedback and recommendations from organizational boards or committees related to the deployment of GAI applications and content provenance when using third-party pre-trained models.",
+     "risks": [
+      "Information Integrity",
+      "Value Chain and Component Integration"
+     ]
+    },
+    {
+     "id": "MG-3.2-008",
+     "text": "Use human moderation systems where appropriate to review generated content in accordance with human-AI configuration policies established in the Govern function, aligned with socio-cultural norms in the context of use, and for settings where AI models are demonstrated to perform poorly.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "MG-3.2-009",
+     "text": "Use organizational risk tolerance to evaluate acceptable risks and performance metrics and decommission or retrain pre-trained models that perform outside of defined limits.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Confabulation"
+     ]
+    }
+   ]
+  },
+  "MANAGE 4.1": {
+   "function": "Manage",
+   "category": "MANAGE 4",
+   "v1": {
+    "text": "Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management."
+   },
+   "v2": {
+    "name": "Post-deployment risk management",
+    "text": "Post-deployment SI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant SI actors, appeal and override, decommissioning, incident response, recovery, and change management."
+   },
+   "change": {
+    "similarity": 1.0,
+    "level": "same",
+    "ops": [
+     [
+      "=",
+      "Post-deployment SI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant SI actors, appeal and override, decommissioning, incident response, recovery, and change management."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MG-4.1-001",
+     "text": "Collaborate with external researchers, industry experts, and community representatives to maintain awareness of emerging best practices and technologies in measuring and managing identified risks.",
+     "risks": [
+      "Information Integrity",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MG-4.1-002",
+     "text": "Establish, maintain, and evaluate effectiveness of organizational processes and procedures for post-deployment monitoring of GAI systems, particularly for potential confabulation, CBRN, or cyber risks.",
+     "risks": [
+      "CBRN Information or Capabilities",
+      "Confabulation",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MG-4.1-003",
+     "text": "Evaluate the use of sentiment analysis to gauge user sentiment regarding GAI content performance and impact, and work in collaboration with AI Actors experienced in user research and experience.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    },
+    {
+     "id": "MG-4.1-004",
+     "text": "Implement active learning techniques to identify instances where the model fails or produces unexpected outputs.",
+     "risks": [
+      "Confabulation"
+     ]
+    },
+    {
+     "id": "MG-4.1-005",
+     "text": "Share transparency reports with internal and external stakeholders that detail steps taken to update the GAI system to enhance transparency and accountability.",
+     "risks": [
+      "Human-AI Configuration",
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MG-4.1-006",
+     "text": "Track dataset modifications for provenance by monitoring data deletions, rectification requests, and other changes that may impact the verifiability of content origins.",
+     "risks": [
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MG-4.1-007",
+     "text": "Verify that AI Actors responsible for monitoring reported issues can effectively evaluate GAI system performance including the application of content provenance data tracking techniques, and promptly escalate issues for response.",
+     "risks": [
+      "Human-AI Configuration",
+      "Information Integrity"
+     ]
+    }
+   ]
+  },
+  "MANAGE 4.2": {
+   "function": "Manage",
+   "category": "MANAGE 4",
+   "v1": {
+    "text": "Measurable activities for continual improvements are integrated into AI system updates and include regular engagement with interested parties, including relevant AI actors."
+   },
+   "v2": {
+    "name": "Continuously improving SI systems",
+    "text": "Continual improvements to manage SI system risks are integrated into SI system updates and communicated to stakeholders."
+   },
+   "change": {
+    "similarity": 0.476,
+    "level": "rewritten",
+    "ops": [
+     [
+      "-",
+      "Measurable activities for"
+     ],
+     [
+      "=",
+      "Continual improvements"
+     ],
+     [
+      "+",
+      "to manage SI system risks"
+     ],
+     [
+      "=",
+      "are integrated into SI system updates and"
+     ],
+     [
+      "-",
+      "include regular engagement with interested parties, including relevant AI actors"
+     ],
+     [
+      "+",
+      "communicated to stakeholders"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MG-4.2-001",
+     "text": "Conduct regular monitoring of GAI systems and publish reports detailing the performance, feedback received, and improvements made.",
+     "risks": [
+      "Harmful Bias and Homogenization"
+     ]
+    },
+    {
+     "id": "MG-4.2-002",
+     "text": "Practice and follow incident response plans for addressing the generation of inappropriate or harmful content and adapt processes based on findings to prevent future occurrences. Conduct post-mortem analyses of incidents with relevant AI Actors, to understand the root causes and implement preventive measures.",
+     "risks": [
+      "Human-AI Configuration",
+      "Dangerous, Violent, or Hateful Content"
+     ]
+    },
+    {
+     "id": "MG-4.2-003",
+     "text": "Use visualizations or other methods to represent GAI model behavior to ease non-technical stakeholders understanding of GAI system functionality.",
+     "risks": [
+      "Human-AI Configuration"
+     ]
+    }
+   ]
+  },
+  "MANAGE 4.3": {
+   "function": "Manage",
+   "category": "MANAGE 4",
+   "v1": {
+    "text": "Incidents and errors are communicated to relevant AI actors including affected communities. Processes for tracking, responding to, and recovering from incidents and errors are followed and documented."
+   },
+   "v2": {
+    "name": "Incident response",
+    "text": "Incidents and errors are communicated to impacted stakeholders and other relevant SI actors. Processes for tracking, responding to, and recovering from incidents and errors are followed."
+   },
+   "change": {
+    "similarity": 0.852,
+    "level": "minor",
+    "ops": [
+     [
+      "=",
+      "Incidents and errors are communicated to"
+     ],
+     [
+      "+",
+      "impacted stakeholders and other"
+     ],
+     [
+      "=",
+      "relevant SI actors"
+     ],
+     [
+      "-",
+      "including affected communities"
+     ],
+     [
+      "=",
+      ". Processes for tracking, responding to, and recovering from incidents and errors are followed"
+     ],
+     [
+      "-",
+      "and documented"
+     ],
+     [
+      "=",
+      "."
+     ]
+    ]
+   },
+   "genai_actions": [
+    {
+     "id": "MG-4.3-001",
+     "text": "Conduct after-action assessments for GAI system incidents to verify incident response and recovery processes are followed and effective, including to follow procedures for communicating incidents to relevant AI Actors and where applicable, relevant legal and regulatory bodies.",
+     "risks": [
+      "Information Security"
+     ]
+    },
+    {
+     "id": "MG-4.3-002",
+     "text": "Establish and maintain policies and procedures to record and track GAI system reported errors, near-misses, and negative impacts.",
+     "risks": [
+      "Confabulation",
+      "Information Integrity"
+     ]
+    },
+    {
+     "id": "MG-4.3-003",
+     "text": "Report GAI incidents in compliance with legal and regulatory requirements (e.g., HIPAA breach reporting, e.g., OCR (2023) or NHTSA (2022) autonomous vehicle crash reporting requirements.",
+     "risks": [
+      "Information Security",
+      "Data Privacy"
+     ]
+    }
+   ]
+  }
+ }
+}

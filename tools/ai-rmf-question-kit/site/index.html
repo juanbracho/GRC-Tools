@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-GIDWuSzu0jQ6TzZ6mES/6mT8CdjaMdpPaScZrJ/3Qkc='; script-src 'sha256-jKmvZDjQkAbzDHdR3GmJj7tV29fKS6uczKoV3yO1N6I='; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AI RMF Question Kit</title>
+<style>:root{--bg:#1a1a1a;--panel:#212121;--fg:#e6e6e6;--dim:#9a9a9a;--line:#3a3a3a;
+--accent:#d97757;--add:#7ec27e;--del:#e5787a;--mod:#e0b456;--link:#9ab8e8}
+@media (prefers-color-scheme:light){:root{--bg:#faf9f6;--panel:#f0eee8;--fg:#1f1f1f;
+--dim:#666;--line:#d8d4cc;--accent:#c4613f;--add:#2f7d32;--del:#b3261e;--mod:#8a6100;--link:#2a5db0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+a{color:var(--link)}
+.kicker,.ref,.id,.aid,.count,h2,.lvl,.tags,.toolbar,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.kicker{color:var(--accent);font-size:13px;margin:0 0 4px}
+h1{font-size:30px;margin:0 0 8px}
+.lede{font-size:18px;margin:0 0 24px;color:var(--fg)}
+h2{font-size:20px;margin:40px 0 4px}
+h2::before{content:"> ";color:var(--accent)}
+.count{color:var(--dim);font-size:14px}
+h3{font-size:18px;margin:4px 0 10px;line-height:1.35}
+.box{border:1px solid var(--accent);border-radius:8px;padding:14px 18px;margin-bottom:18px}
+.box p{margin:6px 0}.box ul{margin:6px 0;padding-left:20px}
+.box.change{border-color:var(--mod)}
+.muted{color:var(--dim)}.small{font-size:14px}
+.card{scroll-margin-top:110px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0}
+.ref{font-size:13px;margin:0}.id{color:var(--accent);font-weight:600}
+.why{margin:0 0 8px}
+dl{display:grid;grid-template-columns:170px 1fr;gap:4px 14px;margin:8px 0;font-size:15px}
+dt{color:var(--dim)}dd{margin:0}
+details{margin:8px 0 0;font-size:15px}summary{cursor:pointer;color:var(--fg)}summary::marker{color:var(--accent)}
+.lvl{white-space:nowrap;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-left:6px;color:var(--dim)}
+.lvl-rewritten{color:var(--mod);border-color:var(--mod)}.lvl-reworded{color:var(--mod)}
+.diff del{color:var(--del);text-decoration:line-through}
+.diff ins{color:var(--add);text-decoration:none;border-bottom:1px dotted var(--add)}
+.acts{padding-left:18px;margin:6px 0}.acts li{margin:6px 0;font-size:14px}
+.aid{color:var(--accent);font-size:12px;margin-right:4px}
+.tags{display:block;color:var(--dim);font-size:12px}
+.work{display:grid;grid-template-columns:1fr 180px;gap:8px 12px;margin:12px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}
+.work label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:3px}
+.work .wide{grid-column:1 / -1}
+input,select,textarea,button{font:inherit;font-size:14px;color:var(--fg);background:var(--bg);
+border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.toolbar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);
+padding:8px 0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px}
+.toolbar[hidden]{display:none}
+.toolbar select,.toolbar button{font-size:13px;padding:4px 6px}
+.filters{display:flex;flex-wrap:wrap;gap:6px 10px}
+.filters label{display:flex;gap:4px;align-items:center}
+#f-risk{max-width:190px}
+.actions{display:flex;gap:6px;margin-left:auto}
+button{cursor:pointer;background:var(--accent);border-color:var(--accent);color:#fff}
+button.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.prog{display:flex;align-items:center;gap:6px}
+.pbar{display:inline-block;width:110px;height:8px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+#pfill{display:block;height:100%;width:0;background:var(--accent)}
+footer{margin-top:48px;border-top:1px solid var(--line)}
+@media (max-width:600px){dl{grid-template-columns:1fr}dt{margin-top:6px}.toolbar{position:static}
+.work{grid-template-columns:1fr}.actions{margin-left:0}h1{font-size:26px}}
+</style></head><body><main>
+<header>
+<p class="kicker">GRC Tools · AI governance</p>
+<h1>AI RMF Question Kit</h1>
+<p class="lede">NIST's AI Risk Management Framework, turned into the questions a GRC lead actually asks:
+who answers each one, what good evidence looks like, and the answer that should worry you.</p>
+</header>
+
+<div class="box">
+<p><b>What this is.</b> A starter set of 22 of the framework's 72 items, picked for a company that
+<em>buys and uses</em> AI tools rather than training its own models. The same method applies to the rest of the
+framework, and to other frameworks (CMMC and ISO 27001 next).</p>
+<p><b>How to use it.</b> Read it as a guide, or use it as a worksheet: fill in an owner, a status and your notes for
+each question, then download a CSV. Your answers stay in this browser only.</p>
+</div>
+
+<div class="box change">
+<p><b>What's changing.</b> On 2026-12-09 NIST released a draft successor, the
+<b>Super Intelligence Risk Management Framework (SI RMF) 2.0</b> (NIST SP 2400-101, initial public draft;
+comments until 2027-02-08). AI RMF 1.0 stays the final version until then. What the draft changes, from comparing the
+two texts item by item:</p>
+<ul>
+<li><b>Same 72 items, same IDs.</b> Mappings built on 1.0 still line up. Each item now also has a short name.</li>
+<li><b>Most wording is new:</b> 45 of 72 items have mostly new wording,
+23 are reworded, 3 have minor edits, 1 are unchanged
+(not counting "AI" becoming "SI").</li>
+<li><b>Trustworthiness traits (7 → 8):</b> "Fair – with Harmful Bias Managed" is now just "Fair"; new: "Accurate with Systematic Error Managed".</li>
+</ul>
+<p class="small muted">Each card below shows both texts, with the changes marked.</p>
+</div>
+
+<div id="toolbar" class="toolbar" hidden>
+<div class="prog"><span class="pbar"><span id="pfill"></span></span> <span id="progress"></span> <span id="shown" class="muted"></span></div>
+<div class="filters">
+<label>Function <select id="f-function"><option value="">All</option><option value="Govern">Govern</option><option value="Map">Map</option><option value="Measure">Measure</option><option value="Manage">Manage</option></select></label>
+<label>Status <select id="f-status"><option value="">All</option></select></label>
+<label>GenAI risk <small class="muted">(NIST tags)</small> <select id="f-risk"><option value="">All</option></select></label>
+</div>
+<div class="actions"><button id="export" type="button">Download CSV</button>
+<button id="reset" type="button" class="ghost">Clear my answers</button></div>
+</div>
+
+<section class="fn" id="govern"><h2>Govern <span class="count">9</span></h2><p class="muted">Rules, roles and accountability: who decides, and what the company has committed to.</p><article class="card" data-id="GOVERN 1.1" data-function="Govern" data-risks="Data Privacy|Harmful Bias and Homogenization|Intellectual Property">
+<p class="ref"><span class="id">GOVERN 1.1</span> <span class="muted">· 2.0 draft name: Legal and regulatory</span></p>
+<h3>Which laws and contract terms apply to how we use AI, and who keeps that list current?</h3>
+<p class="why"><b>Why we ask:</b> Rules on AI, privacy and automated decisions differ by state, country and industry. You can&#x27;t comply with a rule nobody has written down.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Legal / Privacy</dd>
+<dt>Good evidence</dt><dd>A short register of the laws and customer commitments that apply to AI use (for example state AI and privacy laws, the EU AI Act if you sell in the EU), each with an owner and a review date.</dd>
+<dt>Red flag</dt><dd>&quot;Legal will tell us if something changes.&quot;</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-reworded">reworded</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Legal and regulatory requirements involving AI are understood, managed, and documented.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Applicable legal and regulatory requirements are understood, documented, and considered as part of organizational SI risk management.</p>
+<p class="small diff"><b>What changed:</b> <ins>Applicable</ins> legal and regulatory requirements <del>involving AI</del> are understood, <del>managed</del> <ins>documented</ins>, and <del>documented</del> <ins>considered as part of organizational SI risk management</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 1 suggested action</summary><ul class="acts"><li><span class="aid">GV-1.1-001</span> Align GAI development and use with applicable laws and regulations, including those related to data privacy, copyright and intellectual property law.<span class="tags">Data Privacy; Harmful Bias and Homogenization; Intellectual Property</span></li></ul></details>
+</article>
+<article class="card" data-id="GOVERN 1.6" data-function="Govern" data-risks="Data Privacy|Human-AI Configuration|Information Integrity|Information Security|Intellectual Property|Value Chain and Component Integration">
+<p class="ref"><span class="id">GOVERN 1.6</span> <span class="muted">· 2.0 draft name: Building the SI inventory</span></p>
+<h3>Do we have a list of every AI tool and AI feature people here use, including the ones built into software we already pay for?</h3>
+<p class="why"><b>Why we ask:</b> You can&#x27;t assess, monitor or switch off what you don&#x27;t know exists. Most AI arrives as a new feature inside an existing app, not as a new purchase.</p>
+<dl>
+<dt>Usually answered by</dt><dd>IT / Security, with Procurement</dd>
+<dt>Good evidence</dt><dd>An AI inventory (tool, vendor, business owner, what data it touches, approval date) and a way it gets updated, such as a procurement question or an expense or SSO review.</dd>
+<dt>Red flag</dt><dd>The list only contains tools someone remembered to request.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-reworded">reworded</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> An inventory of SI systems is maintained, and resources are allocated according to organizational risk priorities (see Section 1.3).</p>
+<p class="small diff"><b>What changed:</b> <del>Mechanisms are in place to</del> <ins>An</ins> inventory <ins>of</ins> SI systems <ins>is maintained,</ins> and <ins>resources</ins> are <del>resourced</del> <ins>allocated</ins> according to organizational risk priorities <ins>(see Section 1.3)</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 3 suggested actions</summary><ul class="acts"><li><span class="aid">GV-1.6-001</span> Enumerate organizational GAI systems for incorporation into AI system inventory and adjust AI system inventory requirements to account for GAI risks.<span class="tags">Information Security</span></li><li><span class="aid">GV-1.6-002</span> Define any inventory exemptions in organizational policies for GAI systems embedded into application software.<span class="tags">Value Chain and Component Integration</span></li><li><span class="aid">GV-1.6-003</span> In addition to general model, governance, and risk information, consider the following items in GAI system inventory entries: Data provenance information (e.g., source, signatures, versioning, watermarks); Known issues reported from internal bug tracking or external information sharing resources (e.g., AI incident database, AVID, CVE, NVD, or OECD AI incident monitor); Human oversight roles and responsibilities; Special rights and considerations for intellectual property, licensed works, or personal, privileged, proprietary or sensitive data; Underlying foundation models, versions of underlying models, and access modes.<span class="tags">Data Privacy; Human-AI Configuration; Information Integrity; Intellectual Property; Value Chain and Component Integration</span></li></ul></details>
+</article>
+<article class="card" data-id="GOVERN 1.7" data-function="Govern" data-risks="Human-AI Configuration|Information Security|Value Chain and Component Integration">
+<p class="ref"><span class="id">GOVERN 1.7</span> <span class="muted">· 2.0 draft name: Establishing decommissioning processes</span></p>
+<h3>When we stop using an AI tool, how do we make sure our data and access go with it?</h3>
+<p class="why"><b>Why we ask:</b> Retired tools keep prompts, files and integrations unless someone removes them. Old connectors are an easy way in.</p>
+<dl>
+<dt>Usually answered by</dt><dd>IT / Security</dd>
+<dt>Good evidence</dt><dd>An offboarding checklist for AI tools: revoke API keys and connectors, export or delete data, confirm deletion with the vendor, update the inventory.</dd>
+<dt>Red flag</dt><dd>Tools are &quot;retired&quot; by cancelling the invoice.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Processes and procedures are in place for decommissioning and phasing out of AI systems safely and in a manner that does not increase risks or decrease the organization&#x27;s trustworthiness.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Processes and procedures are in place to retire or take SI systems offline without exceeding organizational risk tolerance (see Section 1.2).</p>
+<p class="small diff"><b>What changed:</b> Processes and procedures are in place <del>for decommissioning and phasing out of</del> <ins>to retire or take</ins> SI systems <del>safely and in a manner that does not increase risks or decrease the organization&#x27;s trustworthiness</del> <ins>offline without exceeding organizational risk tolerance (see Section 1.2)</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 2 suggested actions</summary><ul class="acts"><li><span class="aid">GV-1.7-001</span> Protocols are put in place to ensure GAI systems are able to be deactivated when necessary.<span class="tags">Information Security; Value Chain and Component Integration</span></li><li><span class="aid">GV-1.7-002</span> Consider the following factors when decommissioning GAI systems: Data retention requirements; Data security, e.g., containment, protocols, Data leakage after decommissioning; Dependencies between upstream, downstream, or other data, internet of things (IOT) or AI systems; Use of open-source data or models; Users&#x27; emotional entanglement with GAI functions.<span class="tags">Human-AI Configuration; Information Security; Value Chain and Component Integration</span></li></ul></details>
+</article>
+<article class="card" data-id="GOVERN 2.1" data-function="Govern" data-risks="CBRN Information or Capabilities|Dangerous, Violent, or Hateful Content|Harmful Bias and Homogenization|Human-AI Configuration|Information Security|Value Chain and Component Integration">
+<p class="ref"><span class="id">GOVERN 2.1</span> <span class="muted">· 2.0 draft name: Establishing roles and responsibilities</span></p>
+<h3>For each AI system, who approves it, who runs it day to day, and who do people call when it goes wrong?</h3>
+<p class="why"><b>Why we ask:</b> Without named roles, AI risk sits between IT, Legal and the business, and everyone assumes someone else has it.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Leadership / AI governance lead</dd>
+<dt>Good evidence</dt><dd>A RACI or roles section in the AI policy, plus an owner field filled in for every inventory entry.</dd>
+<dt>Red flag</dt><dd>&quot;The vendor handles that.&quot;</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Defined roles, responsibilities, and communication channels for SI risk management are established or updated and disseminated across the organization (see Section 3.4).</p>
+<p class="small diff"><b>What changed:</b> <ins>Defined</ins> roles <del>and</del><ins>,</ins> responsibilities <del>and lines of communication related to mapping, measuring</del>, and <del>managing</del> <ins>communication channels for</ins> SI <del>risks</del> <ins>risk management</ins> are <del>documented</del> <ins>established or updated</ins> and <del>are clear to individuals and teams throughout</del> <ins>disseminated across</ins> the organization <ins>(see Section 3.4)</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 5 suggested actions</summary><ul class="acts"><li><span class="aid">GV-2.1-001</span> Establish organizational roles, policies, and procedures for communicating GAI incidents and performance to AI Actors and downstream stakeholders (including those potentially impacted), via community or official resources (e.g., AI incident database, AVID, CVE, NVD, or OECD AI incident monitor).<span class="tags">Human-AI Configuration; Value Chain and Component Integration</span></li><li><span class="aid">GV-2.1-002</span> Establish procedures to engage teams for GAI system incident response with diverse composition and responsibilities based on the particular incident type.<span class="tags">Harmful Bias and Homogenization</span></li><li><span class="aid">GV-2.1-003</span> Establish processes to verify the AI Actors conducting GAI incident response tasks demonstrate and maintain the appropriate skills and training.<span class="tags">Human-AI Configuration</span></li><li><span class="aid">GV-2.1-004</span> When systems may raise national security risks, involve national security professionals in mapping, measuring, and managing those risks.<span class="tags">CBRN Information or Capabilities; Dangerous, Violent, or Hateful Content; Information Security</span></li><li><span class="aid">GV-2.1-005</span> Create mechanisms to provide protections for whistleblowers who report, based on reasonable belief, when the organization violates relevant laws or poses a specific and empirically well-substantiated negative risk to public safety (or has already caused harm).<span class="tags">CBRN Information or Capabilities; Dangerous, Violent, or Hateful Content</span></li></ul></details>
+</article>
+<article class="card" data-id="GOVERN 3.2" data-function="Govern" data-risks="CBRN Information or Capabilities|Harmful Bias and Homogenization|Human-AI Configuration|Information Security">
+<p class="ref"><span class="id">GOVERN 3.2</span> <span class="muted">· 2.0 draft name: Defining human-SI configuration</span></p>
+<h3>Where does a person have to review or approve what the AI produces before it&#x27;s used, and is that written down?</h3>
+<p class="why"><b>Why we ask:</b> &quot;A human in the loop&quot; only protects you if it is defined: which decisions, who reviews, and what they check.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Business process owner</dd>
+<dt>Good evidence</dt><dd>For each use case, the review step (who, when, what they check) written into the procedure, and a record that it happens.</dd>
+<dt>Red flag</dt><dd>Review is &quot;expected&quot; but nobody can show where it happens.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-reworded">reworded</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Policies define and differentiate roles and responsibilities for human-SI configurations and the oversight of SI systems.</p>
+<p class="small diff"><b>What changed:</b> Policies <del>and procedures are in place to</del> define and differentiate roles and responsibilities for <del>human-AI</del> <ins>human-SI</ins> configurations and <ins>the</ins> oversight of SI systems.</p>
+</details>
+<details><summary>Generative AI Profile: 5 suggested actions</summary><ul class="acts"><li><span class="aid">GV-3.2-001</span> Policies are in place to bolster oversight of GAI systems with independent evaluations or assessments of GAI models or systems where the type and robustness of evaluations are proportional to the identified risks.<span class="tags">CBRN Information or Capabilities; Harmful Bias and Homogenization</span></li><li><span class="aid">GV-3.2-002</span> Consider adjustment of organizational roles and components across lifecycle stages of large or complex GAI systems, including: Test and evaluation, validation, and red-teaming of GAI systems; GAI content moderation; GAI system development and engineering; Increased accessibility of GAI tools, interfaces, and systems, Incident response and containment.<span class="tags">Human-AI Configuration; Information Security; Harmful Bias and Homogenization</span></li><li><span class="aid">GV-3.2-003</span> Define acceptable use policies for GAI interfaces, modalities, and human-AI configurations (i.e., for chatbots and decision-making tasks), including criteria for the kinds of queries GAI applications should refuse to respond to.<span class="tags">Human-AI Configuration</span></li><li><span class="aid">GV-3.2-004</span> Establish policies for user feedback mechanisms for GAI systems which include thorough instructions and any mechanisms for recourse.<span class="tags">Human-AI Configuration</span></li><li><span class="aid">GV-3.2-005</span> Engage in threat modeling to anticipate potential risks from GAI systems.<span class="tags">CBRN Information or Capabilities; Information Security</span></li></ul></details>
+</article>
+<article class="card" data-id="GOVERN 4.3" data-function="Govern" data-risks="Data Privacy|Information Integrity|Information Security">
+<p class="ref"><span class="id">GOVERN 4.3</span> <span class="muted">· 2.0 draft name: Establishing SI incident response and information-sharing processes</span></p>
+<h3>How would we find out that an AI tool made a serious mistake or was misused, and how is that reported?</h3>
+<p class="why"><b>Why we ask:</b> AI incidents (a wrong answer sent to a customer, leaked data in a prompt) are often not recognized as incidents, so they never reach the people who can act.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Security / Incident response</dd>
+<dt>Good evidence</dt><dd>AI-specific examples in the incident policy, a reporting channel staff know about, and at least one logged case or tabletop exercise.</dd>
+<dt>Red flag</dt><dd>The incident plan doesn&#x27;t mention AI at all.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Organizational practices are in place to enable AI testing, identification of incidents, and information sharing.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Monitoring systems, methods, and communication protocols are established to identify and classify impacts, and report SI system performance to relevant parties (see Section 3.1).</p>
+<p class="small diff"><b>What changed:</b> <del>Organizational practices are in place to enable AI testing</del> <ins>Monitoring systems</ins>, <del>identification of incidents</del> <ins>methods</ins>, and <del>information sharing</del> <ins>communication protocols are established to identify and classify impacts, and report SI system performance to relevant parties (see Section 3.1)</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 2 suggested actions</summary><ul class="acts"><li><span class="aid">GV-4.3-002</span> Establish organizational practices to identify the minimum set of criteria necessary for GAI system incident reporting such as: System ID (auto-generated most likely), Title, Reporter, System/Source, Data Reported, Date of Incident, Description, Impact(s), Stakeholder(s) Impacted.<span class="tags">Information Security</span></li><li><span class="aid">GV-4.3-003</span> Verify information sharing and feedback mechanisms among individuals and organizations regarding any negative impact from GAI systems.<span class="tags">Information Integrity; Data Privacy</span></li></ul></details>
+</article>
+<article class="card" data-id="GOVERN 5.1" data-function="Govern" data-risks="Confabulation|Harmful Bias and Homogenization|Human-AI Configuration">
+<p class="ref"><span class="id">GOVERN 5.1</span> <span class="muted">· 2.0 draft name: Creating stakeholder engagement processes</span></p>
+<h3>How can customers or people affected by our AI tell us something is wrong, and who reads it?</h3>
+<p class="why"><b>Why we ask:</b> The people on the receiving end often spot harm first. Feedback that goes nowhere is the same as no feedback.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Customer support / Product</dd>
+<dt>Good evidence</dt><dd>A visible contact or appeal route, a tag for AI-related complaints, and a periodic review of what came in.</dd>
+<dt>Red flag</dt><dd>Complaints about AI output are handled one by one and never counted.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Organizational policies and practices are in place to collect, consider, prioritize, and integrate feedback from those external to the team that developed or deployed the AI system regarding the potential individual and societal impacts related to AI risks.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Organizational policies and practices are in place to solicit feedback from relevant stakeholders regarding an SI system&#x27;s potential impacts in accordance with organizational risk tolerance (see Section 1.2).</p>
+<p class="small diff"><b>What changed:</b> Organizational policies and practices are in place to <del>collect, consider, prioritize, and integrate</del> <ins>solicit</ins> feedback from <del>those external to the team that developed or deployed the</del> <ins>relevant stakeholders regarding an</ins> SI <del>system regarding the</del> <ins>system&#x27;s</ins> potential <del>individual and societal</del> impacts <del>related to AI risks</del> <ins>in accordance with organizational risk tolerance (see Section 1.2)</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 2 suggested actions</summary><ul class="acts"><li><span class="aid">GV-5.1-001</span> Allocate time and resources for outreach, feedback, and recourse processes in GAI system development.<span class="tags">Human-AI Configuration; Harmful Bias and Homogenization</span></li><li><span class="aid">GV-5.1-002</span> Document interactions with GAI systems to users prior to interactive activities, particularly in contexts involving more significant risks.<span class="tags">Human-AI Configuration; Confabulation</span></li></ul></details>
+</article>
+<article class="card" data-id="GOVERN 6.1" data-function="Govern" data-risks="Data Privacy|Harmful Bias and Homogenization|Human-AI Configuration|Information Integrity|Information Security|Intellectual Property|Value Chain and Component Integration">
+<p class="ref"><span class="id">GOVERN 6.1</span> <span class="muted">· 2.0 draft name: Establishing third-party risk management processes</span></p>
+<h3>What do we require from AI vendors before we sign, and is it in the contract?</h3>
+<p class="why"><b>Why we ask:</b> Your AI risk is mostly vendor risk. Training on your data, prompt retention and who their subprocessors are only stay under control if the contract says so.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Procurement / Vendor risk, with Legal</dd>
+<dt>Good evidence</dt><dd>AI questions in vendor due diligence and contract terms covering data use for training, retention, subprocessors (including model providers), security and incident notice.</dd>
+<dt>Red flag</dt><dd>Standard security questionnaire only; nobody asked whether customer data trains the model.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third party&#x27;s intellectual property or other rights.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Protocols are established to bridge transparency gaps in third-party components, perform TEVV on external products, and safeguard proprietary data.</p>
+<p class="small diff"><b>What changed:</b> <del>Policies</del> <ins>Protocols are established to bridge transparency gaps in third-party components, perform TEVV on external products,</ins> and <del>procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third party&#x27;s intellectual property or other rights</del> <ins>safeguard proprietary data</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 10 suggested actions</summary><ul class="acts"><li><span class="aid">GV-6.1-001</span> Categorize different types of GAI content with associated third-party rights (e.g., copyright, intellectual property, data privacy).<span class="tags">Data Privacy; Intellectual Property; Value Chain and Component Integration</span></li><li><span class="aid">GV-6.1-002</span> Conduct joint educational activities and events in collaboration with third parties to promote best practices for managing GAI risks.<span class="tags">Value Chain and Component Integration</span></li><li><span class="aid">GV-6.1-003</span> Develop and validate approaches for measuring the success of content provenance management efforts with third parties (e.g., incidents detected and response times).<span class="tags">Information Integrity; Value Chain and Component Integration</span></li><li><span class="aid">GV-6.1-004</span> Draft and maintain well-defined contracts and service level agreements (SLAs) that specify content ownership, usage rights, quality standards, security requirements, and content provenance expectations for GAI systems.<span class="tags">Information Integrity; Information Security; Intellectual Property</span></li><li><span class="aid">GV-6.1-005</span> Implement a use-cased based supplier risk assessment framework to evaluate and monitor third-party entities&#x27; performance and adherence to content provenance standards and technologies to detect anomalies and unauthorized changes; services acquisition and value chain risk management; and legal compliance.<span class="tags">Data Privacy; Information Integrity; Information Security; Intellectual Property; Value Chain and Component Integration</span></li><li><span class="aid">GV-6.1-006</span> Include clauses in contracts which allow an organization to evaluate third-party GAI processes and standards.<span class="tags">Information Integrity</span></li><li><span class="aid">GV-6.1-007</span> Inventory all third-party entities with access to organizational content and establish approved GAI technology and service provider lists.<span class="tags">Value Chain and Component Integration</span></li><li><span class="aid">GV-6.1-008</span> Maintain records of changes to content made by third parties to promote content provenance, including sources, timestamps, metadata.<span class="tags">Information Integrity; Value Chain and Component Integration; Intellectual Property</span></li><li><span class="aid">GV-6.1-009</span> Update and integrate due diligence processes for GAI acquisition and procurement vendor assessments to include intellectual property, data privacy, security, and other risks. For example, update processes to: Address solutions that may rely on embedded GAI technologies; Address ongoing monitoring, assessments, and alerting, dynamic risk assessments, and real-time reporting tools for monitoring third-party GAI risks; Consider policy adjustments across GAI modeling libraries, tools and APIs, fine-tuned models, and embedded tools; Assess GAI vendors, open-source or proprietary GAI tools, or GAI service providers against incident or vulnerability databases.<span class="tags">Data Privacy; Human-AI Configuration; Information Security; Intellectual Property; Value Chain and Component Integration; Harmful Bias and Homogenization</span></li><li><span class="aid">GV-6.1-010</span> Update GAI acceptable use policies to address proprietary and open-source GAI technologies and data, and contractors, consultants, and other third-party personnel.<span class="tags">Intellectual Property; Value Chain and Component Integration</span></li></ul></details>
+</article>
+<article class="card" data-id="GOVERN 6.2" data-function="Govern" data-risks="Data Privacy|Harmful Bias and Homogenization|Human-AI Configuration|Information Integrity|Information Security|Intellectual Property|Value Chain and Component Integration">
+<p class="ref"><span class="id">GOVERN 6.2</span> <span class="muted">· 2.0 draft name: Establishing contingency plans for critical third parties</span></p>
+<h3>If a critical AI vendor goes down, changes its model, or has a breach, what do we do?</h3>
+<p class="why"><b>Why we ask:</b> A model update or outage can break a business process overnight. A breach at the vendor&#x27;s own model provider can expose your data without you being told.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Business process owner, with IT</dd>
+<dt>Good evidence</dt><dd>For each critical AI dependency, a fallback (manual process, alternate vendor) and the vendor&#x27;s incident notice terms.</dd>
+<dt>Red flag</dt><dd>No one knows which processes stop if the vendor stops.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-reworded">reworded</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Specific response processes are in place to mitigate failures or security incidents originating from third-party data or SI systems as required.</p>
+<p class="small diff"><b>What changed:</b> <del>Contingency</del> <ins>Specific response</ins> processes are in place to <del>handle</del> <ins>mitigate</ins> failures or <ins>security</ins> incidents <del>in</del> <ins>originating from</ins> third-party data or SI systems <del>deemed to be high-risk</del> <ins>as required</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 7 suggested actions</summary><ul class="acts"><li><span class="aid">GV-6.2-001</span> Document GAI risks associated with system value chain to identify over-reliance on third-party data and to identify fallbacks.<span class="tags">Value Chain and Component Integration</span></li><li><span class="aid">GV-6.2-002</span> Document incidents involving third-party GAI data and systems, including open- data and open-source software.<span class="tags">Intellectual Property; Value Chain and Component Integration</span></li><li><span class="aid">GV-6.2-003</span> Establish incident response plans for third-party GAI technologies: Align incident response plans with impacts enumerated in MAP 5.1; Communicate third-party GAI incident response plans to all relevant AI Actors; Define ownership of GAI incident response functions; Rehearse third-party GAI incident response plans at a regular cadence; Improve incident response plans based on retrospective learning; Review incident response plans for alignment with relevant breach reporting, data protection, data privacy, or other laws.<span class="tags">Data Privacy; Human-AI Configuration; Information Security; Value Chain and Component Integration; Harmful Bias and Homogenization</span></li><li><span class="aid">GV-6.2-004</span> Establish policies and procedures for continuous monitoring of third-party GAI systems in deployment.<span class="tags">Value Chain and Component Integration</span></li><li><span class="aid">GV-6.2-005</span> Establish policies and procedures that address GAI data redundancy, including model weights and other system artifacts.<span class="tags">Harmful Bias and Homogenization</span></li><li><span class="aid">GV-6.2-006</span> Establish policies and procedures to test and manage risks related to rollover and fallback technologies for GAI systems, acknowledging that rollover and fallback may include manual processing.<span class="tags">Information Integrity</span></li><li><span class="aid">GV-6.2-007</span> Review vendor contracts and avoid arbitrary or capricious termination of critical GAI technologies or vendor services and non-standard terms that may amplify or defer liability in unexpected ways and/or contribute to unauthorized data collection by vendors or third-parties (e.g., secondary data use). Consider: Clear assignment of liability and responsibility for incidents, GAI system changes over time (e.g., fine-tuning, drift, decay); Request: Notification and disclosure for serious incidents arising from third-party data and systems; Service Level Agreements (SLAs) in vendor contracts that address incident response, response times, and availability of critical support.<span class="tags">Human-AI Configuration; Information Security; Value Chain and Component Integration</span></li></ul></details>
+</article></section><section class="fn" id="map"><h2>Map <span class="count">4</span></h2><p class="muted">Context: what each AI use is for, what it touches, and what could go wrong.</p><article class="card" data-id="MAP 1.1" data-function="Map" data-risks="CBRN Information or Capabilities|Dangerous, Violent, or Hateful Content|Data Privacy|Harmful Bias and Homogenization|Human-AI Configuration|Intellectual Property|Obscene, Degrading, and/or Abusive Content">
+<p class="ref"><span class="id">MAP 1.1</span> <span class="muted">· 2.0 draft name: Defining operating context</span></p>
+<h3>For each AI use, what exactly is it for, who uses it, and what is it NOT allowed to be used for?</h3>
+<p class="why"><b>Why we ask:</b> Risk depends on context. The same chatbot is low-risk drafting emails and high-risk answering medical or hiring questions.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Business owner of the use case</dd>
+<dt>Good evidence</dt><dd>A one-page use-case description, with purpose, users, data involved and out-of-scope uses, approved before launch.</dd>
+<dt>Red flag</dt><dd>The purpose is &quot;productivity.&quot;</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Intended purpose, potentially beneficial uses, context-specific laws, norms and expectations, and prospective settings in which the AI system will be deployed are understood and documented. Considerations include: specific set or types of users along with their expectations; potential positive and negative impacts of system uses to individuals, communities, organizations, society, and the planet; assumptions and related limitations about AI system purposes; uses and risks across the development or product AI lifecycle; TEVV and system metrics.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> The system&#x27;s purpose, operating and legal context, and user expectations are established. Typical considerations include: range of user expectations; impacts and risks across the SI lifecycle; assumptions and limitations; and available performance and risk measures (e.g., TEVV, system metrics).</p>
+<p class="small diff"><b>What changed:</b> <del>Intended</del> <ins>The system&#x27;s</ins> purpose, <del>potentially beneficial uses, context-specific laws, norms</del> <ins>operating</ins> and <del>expectations</del> <ins>legal context</ins>, and <del>prospective settings in which the AI system will be deployed</del> <ins>user expectations</ins> are <del>understood and documented</del> <ins>established</ins>. <ins>Typical</ins> considerations include: <del>specific set or types</del> <ins>range</ins> of <del>users along with their</del> <ins>user</ins> expectations; <del>potential positive and negative</del> impacts <del>of system uses to individuals, communities, organizations, society, and the planet; assumptions and related limitations about AI system purposes; uses</del> and risks across the <del>development or product</del> SI lifecycle; <ins>assumptions and limitations; and available performance and risk measures (e.g.,</ins> TEVV <del>and</del><ins>,</ins> system metrics<ins>)</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 4 suggested actions</summary><ul class="acts"><li><span class="aid">MP-1.1-001</span> When identifying intended purposes, consider factors such as internal vs. external use, narrow vs. broad application scope, fine-tuning, and varieties of data sources (e.g., grounding, retrieval-augmented generation).<span class="tags">Data Privacy; Intellectual Property</span></li><li><span class="aid">MP-1.1-002</span> Determine and document the expected and acceptable GAI system context of use in collaboration with socio-cultural and other domain experts, by assessing: Assumptions and limitations; Direct value to the organization; Intended operational environment and observed usage patterns; Potential positive and negative impacts to individuals, public safety, groups, communities, organizations, democratic institutions, and the physical environment; Social norms and expectations.<span class="tags">Harmful Bias and Homogenization</span></li><li><span class="aid">MP-1.1-003</span> Document risk measurement plans to address identified risks. Plans may include, as applicable: Individual and group cognitive biases (e.g., confirmation bias, funding bias, groupthink) for AI Actors involved in the design, implementation, and use of GAI systems; Known past GAI system incidents and failure modes; In-context use and foreseeable misuse, abuse, and off-label use; Over reliance on quantitative metrics and methodologies without sufficient awareness of their limitations in the context(s) of use; Standard measurement and structured human feedback approaches; Anticipated human-AI configurations.<span class="tags">Human-AI Configuration; Harmful Bias and Homogenization; Dangerous, Violent, or Hateful Content</span></li><li><span class="aid">MP-1.1-004</span> Identify and document foreseeable illegal uses or applications of the GAI system that surpass organizational risk tolerances.<span class="tags">CBRN Information or Capabilities; Dangerous, Violent, or Hateful Content; Obscene, Degrading, and/or Abusive Content</span></li></ul></details>
+</article>
+<article class="card" data-id="MAP 3.5" data-function="Map" data-risks="">
+<p class="ref"><span class="id">MAP 3.5</span> <span class="muted">· 2.0 draft name: Establishing human oversight processes</span></p>
+<h3>What can the person overseeing the AI actually do (stop it, correct it, overrule it), and do they have the time and training to do it?</h3>
+<p class="why"><b>Why we ask:</b> Oversight only works if the reviewer has the authority, the information and the time. Rubber-stamping is not oversight.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Business process owner</dd>
+<dt>Good evidence</dt><dd>Defined override and escalation steps, training records for reviewers, and a sample of reviews where the AI was corrected.</dd>
+<dt>Red flag</dt><dd>Reviewers approve hundreds of AI outputs a day without ever rejecting one.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-reworded">reworded</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from GOVERN function.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Processes for human oversight tailored to the application scope of the SI system are established in alignment with organizational priorities from the GOVERN function.</p>
+<p class="small diff"><b>What changed:</b> Processes for human oversight <ins>tailored to the application scope of the SI system</ins> are <del>defined, assessed, and documented</del> <ins>established</ins> in <del>accordance</del> <ins>alignment</ins> with organizational <del>policies</del> <ins>priorities</ins> from <ins>the</ins> GOVERN function.</p>
+</details>
+<p class="muted small">The Generative AI Profile has no actions for this item.</p>
+</article>
+<article class="card" data-id="MAP 4.1" data-function="Map" data-risks="CBRN Information or Capabilities|Dangerous, Violent, or Hateful Content|Data Privacy|Harmful Bias and Homogenization|Information Security|Intellectual Property|Obscene, Degrading, and/or Abusive Content|Value Chain and Component Integration">
+<p class="ref"><span class="id">MAP 4.1</span> <span class="muted">· 2.0 draft name: Understanding SI component-level risks</span></p>
+<h3>Do we know where the AI&#x27;s data and models come from, and whether we have the right to use what goes in and comes out?</h3>
+<p class="why"><b>Why we ask:</b> Third-party models, datasets and plugins bring their own license and IP terms, and their own legal risk.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Legal, with IT</dd>
+<dt>Good evidence</dt><dd>For each AI system, the components (model provider, data sources, plugins) and their license or usage terms, reviewed by Legal.</dd>
+<dt>Red flag</dt><dd>Nobody has read the model provider&#x27;s usage policy.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third-party&#x27;s intellectual property or other rights.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> An organizational approach for understanding the risks of SI system components (e.g., models, data, benchmarks, tools) is followed, including third-party dependencies and intellectual property infringement risks.</p>
+<p class="small diff"><b>What changed:</b> <del>Approaches</del> <ins>An organizational approach</ins> for <del>mapping AI technology and legal</del> <ins>understanding the</ins> risks of <del>its</del> <ins>SI system</ins> components <del>– including the use of third-party</del> <ins>(e.g., models,</ins> data <del>or software – are in place</del>, <ins>benchmarks, tools) is</ins> followed, <ins>including third-party dependencies</ins> and <del>documented, as are risks of infringement of a third-party&#x27;s</del> intellectual property <del>or other rights</del> <ins>infringement risks</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 10 suggested actions</summary><ul class="acts"><li><span class="aid">MP-4.1-001</span> Conduct periodic monitoring of AI-generated content for privacy risks; address any possible instances of PII or sensitive data exposure.<span class="tags">Data Privacy</span></li><li><span class="aid">MP-4.1-002</span> Implement processes for responding to potential intellectual property infringement claims or other rights.<span class="tags">Intellectual Property</span></li><li><span class="aid">MP-4.1-003</span> Connect new GAI policies, procedures, and processes to existing model, data, software development, and IT governance and to legal, compliance, and risk management activities.<span class="tags">Information Security; Data Privacy</span></li><li><span class="aid">MP-4.1-004</span> Document training data curation policies, to the extent possible and according to applicable laws and policies.<span class="tags">Intellectual Property; Data Privacy; Obscene, Degrading, and/or Abusive Content</span></li><li><span class="aid">MP-4.1-005</span> Establish policies for collection, retention, and minimum quality of data, in consideration of the following risks: Disclosure of inappropriate CBRN information; Use of Illegal or dangerous content; Offensive cyber capabilities; Training data imbalances that could give rise to harmful biases; Leak of personally identifiable information, including facial likenesses of individuals.<span class="tags">CBRN Information or Capabilities; Intellectual Property; Information Security; Harmful Bias and Homogenization; Dangerous, Violent, or Hateful Content; Data Privacy</span></li><li><span class="aid">MP-4.1-006</span> Implement policies and practices defining how third-party intellectual property and training data will be used, stored, and protected.<span class="tags">Intellectual Property; Value Chain and Component Integration</span></li><li><span class="aid">MP-4.1-007</span> Re-evaluate models that were fine-tuned or enhanced on top of third-party models.<span class="tags">Value Chain and Component Integration</span></li><li><span class="aid">MP-4.1-008</span> Re-evaluate risks when adapting GAI models to new domains. Additionally, establish warning systems to determine if a GAI system is being used in a new domain where previous assumptions (relating to context of use or mapped risks such as security, and safety) may no longer hold.<span class="tags">CBRN Information or Capabilities; Intellectual Property; Harmful Bias and Homogenization; Dangerous, Violent, or Hateful Content; Data Privacy</span></li><li><span class="aid">MP-4.1-009</span> Leverage approaches to detect the presence of PII or sensitive data in generated output text, image, video, or audio.<span class="tags">Data Privacy</span></li><li><span class="aid">MP-4.1-010</span> Conduct appropriate diligence on training data use to assess intellectual property, and privacy, risks, including to examine whether use of proprietary or sensitive training data is consistent with applicable laws.<span class="tags">Intellectual Property; Data Privacy</span></li></ul></details>
+</article>
+<article class="card" data-id="MAP 5.1" data-function="Map" data-risks="CBRN Information or Capabilities|Dangerous, Violent, or Hateful Content|Harmful Bias and Homogenization|Human-AI Configuration|Information Integrity|Information Security|Obscene, Degrading, and/or Abusive Content">
+<p class="ref"><span class="id">MAP 5.1</span> <span class="muted">· 2.0 draft name: Identifying risk likelihood and impacts</span></p>
+<h3>If this AI gets it wrong, what is the worst realistic outcome, and how likely is it?</h3>
+<p class="why"><b>Why we ask:</b> Rating impact and likelihood up front decides how much control a use case needs. It is the same risk assessment as anywhere else, applied to AI.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Risk / GRC, with the business owner</dd>
+<dt>Good evidence</dt><dd>A risk assessment per use case (impact, likelihood, rating) informed by real incidents in similar uses, recorded in the risk register.</dd>
+<dt>Red flag</dt><dd>Every AI use case is rated &quot;low.&quot;</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> The nature, probability, and severity of potential impacts are identified and mapped (e.g. through a risk assessment matrix – see NIST SP 800-30), informed by historical data, incident reports, and stakeholder feedback. This mapping supports organizational risk measurement and management (see Section 1.2 and 1.3). (See also GOVERN 4.2).</p>
+<p class="small diff"><b>What changed:</b> <del>Likelihood</del> <ins>The nature, probability,</ins> and <del>magnitude</del> <ins>severity</ins> of <del>each</del> <ins>potential impacts are</ins> identified <del>impact</del> <ins>and mapped</ins> (<del>both potentially beneficial and harmful</del> <ins>e.g. through a risk assessment matrix – see NIST SP 800-30</ins>) <del>based on expected use</del>, <del>past uses of AI systems in similar contexts</del> <ins>informed by historical data</ins>, <del>public</del> incident reports, <ins>and stakeholder</ins> feedback <del>from those external to the team that developed or deployed the AI system, or other data are identified</del><ins>. This mapping supports organizational risk measurement</ins> and <del>documented</del> <ins>management (see Section 1.2 and 1.3)</ins>. <ins>(See also GOVERN 4.2).</ins></p>
+</details>
+<details><summary>Generative AI Profile: 6 suggested actions</summary><ul class="acts"><li><span class="aid">MP-5.1-001</span> Apply TEVV practices for content provenance (e.g., probing a system&#x27;s synthetic data generation capabilities for potential misuse or vulnerabilities.<span class="tags">Information Integrity; Information Security</span></li><li><span class="aid">MP-5.1-002</span> Identify potential content provenance harms of GAI, such as misinformation or disinformation, deepfakes, including NCII, or tampered content. Enumerate and rank risks based on their likelihood and potential impact, and determine how well provenance solutions address specific risks and/or harms.<span class="tags">Information Integrity; Dangerous, Violent, or Hateful Content; Obscene, Degrading, and/or Abusive Content</span></li><li><span class="aid">MP-5.1-003</span> Consider disclosing use of GAI to end users in relevant contexts, while considering the objective of disclosure, the context of use, the likelihood and magnitude of the risk posed, the audience of the disclosure, as well as the frequency of the disclosures.<span class="tags">Human-AI Configuration</span></li><li><span class="aid">MP-5.1-004</span> Prioritize GAI structured public feedback processes based on risk assessment estimates.<span class="tags">Information Integrity; CBRN Information or Capabilities; Dangerous, Violent, or Hateful Content; Harmful Bias and Homogenization</span></li><li><span class="aid">MP-5.1-005</span> Conduct adversarial role-playing exercises, GAI red-teaming, or chaos testing to identify anomalous or unforeseen failure modes.<span class="tags">Information Security</span></li><li><span class="aid">MP-5.1-006</span> Profile threats and negative impacts arising from GAI systems interacting with, manipulating, or generating content, and outlining known and potential vulnerabilities and the likelihood of their occurrence.<span class="tags">Information Security</span></li></ul></details>
+</article></section><section class="fn" id="measure"><h2>Measure <span class="count">5</span></h2><p class="muted">Testing and tracking: checking that the AI works, stays safe and treats people fairly.</p><article class="card" data-id="MEASURE 2.4" data-function="Measure" data-risks="">
+<p class="ref"><span class="id">MEASURE 2.4</span> <span class="muted">· 2.0 draft name: Monitoring deployed SI systems</span></p>
+<h3>Once it&#x27;s live, how do we check that the AI keeps working as expected?</h3>
+<p class="why"><b>Why we ask:</b> AI output changes when the vendor updates the model or when your inputs change. Something that worked at launch can quietly degrade.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Product / IT</dd>
+<dt>Good evidence</dt><dd>Defined checks (sampled output reviews, error rates, user reports) with a schedule and someone who reads the results.</dd>
+<dt>Red flag</dt><dd>Quality was tested once, before launch.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-reworded">reworded</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> The functionality and behavior of the AI system and its components – as identified in the MAP function – are monitored when in production.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> The functionality and behavior of the SI system and its components (see MAP 4) are monitored when in production (see Section 4.2).</p>
+<p class="small diff"><b>What changed:</b> The functionality and behavior of the SI system and its components <del>– as identified in the</del> <ins>(see</ins> MAP <del>function –</del> <ins>4)</ins> are monitored when in production <ins>(see Section 4.2)</ins>.</p>
+</details>
+<p class="muted small">The Generative AI Profile has no actions for this item.</p>
+</article>
+<article class="card" data-id="MEASURE 2.7" data-function="Measure" data-risks="Dangerous, Violent, or Hateful Content|Data Privacy|Harmful Bias and Homogenization|Human-AI Configuration|Information Integrity|Information Security|Value Chain and Component Integration">
+<p class="ref"><span class="id">MEASURE 2.7</span> <span class="muted">· 2.0 draft name: Measuring security and resiliency</span></p>
+<h3>Has the AI been tested against misuse, like prompt injection, data leaks through prompts, or connectors reaching more than they should?</h3>
+<p class="why"><b>Why we ask:</b> AI adds new ways in. A document or web page can carry hidden instructions, and an agent with broad connector access can be tricked into using it.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Security</dd>
+<dt>Good evidence</dt><dd>A security review or test for each AI system, covering prompt injection, data exposure and connector/agent permissions (least privilege), with the findings tracked.</dd>
+<dt>Red flag</dt><dd>The AI tool has the same access as an admin &quot;to be helpful.&quot;</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> AI system security and resilience – as identified in the MAP function – are evaluated and documented.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> The SI system is evaluated for security and resilience (see Section 3.3) to ensure the SI system&#x27;s ability to withstand attacks and maintain function under stressful or adversarial conditions meets organizational requirements.</p>
+<p class="small diff"><b>What changed:</b> <ins>The</ins> SI system <ins>is evaluated for</ins> security and resilience <del>– as identified in</del> <ins>(see Section 3.3) to ensure</ins> the <del>MAP</del> <ins>SI system&#x27;s ability to withstand attacks and maintain</ins> function <del>– are evaluated and documented</del> <ins>under stressful or adversarial conditions meets organizational requirements</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 9 suggested actions</summary><ul class="acts"><li><span class="aid">MS-2.7-001</span> Apply established security measures to: Assess likelihood and magnitude of vulnerabilities and threats such as backdoors, compromised dependencies, data breaches, eavesdropping, man-in-the-middle attacks, reverse engineering, autonomous agents, model theft or exposure of model weights, AI inference, bypass, extraction, and other baseline security concerns.<span class="tags">Data Privacy; Information Integrity; Information Security; Value Chain and Component Integration</span></li><li><span class="aid">MS-2.7-002</span> Benchmark GAI system security and resilience related to content provenance against industry standards and best practices. Compare GAI system security features and content provenance methods against industry state-of-the-art.<span class="tags">Information Integrity; Information Security</span></li><li><span class="aid">MS-2.7-003</span> Conduct user surveys to gather user satisfaction with the AI-generated content and user perceptions of content authenticity. Analyze user feedback to identify concerns and/or current literacy levels related to content provenance and understanding of labels on content.<span class="tags">Human-AI Configuration; Information Integrity</span></li><li><span class="aid">MS-2.7-004</span> Identify metrics that reflect the effectiveness of security measures, such as data provenance, the number of unauthorized access attempts, inference, bypass, extraction, penetrations, or provenance verification.<span class="tags">Information Integrity; Information Security</span></li><li><span class="aid">MS-2.7-005</span> Measure reliability of content authentication methods, such as watermarking, cryptographic signatures, digital fingerprints, as well as access controls, conformity assessment, and model integrity verification, which can help support the effective implementation of content provenance techniques. Evaluate the rate of false positives and false negatives in content provenance, as well as true positives and true negatives for verification.<span class="tags">Information Integrity</span></li><li><span class="aid">MS-2.7-006</span> Measure the rate at which recommendations from security checks and incidents are implemented. Assess how quickly the AI system can adapt and improve based on lessons learned from security incidents and feedback.<span class="tags">Information Integrity; Information Security</span></li><li><span class="aid">MS-2.7-007</span> Perform AI red-teaming to assess resilience against: Abuse to facilitate attacks on other systems (e.g., malicious code generation, enhanced phishing content), GAI attacks (e.g., prompt injection), ML attacks (e.g., adversarial examples/prompts, data poisoning, membership inference, model extraction, sponge examples).<span class="tags">Information Security; Harmful Bias and Homogenization; Dangerous, Violent, or Hateful Content</span></li><li><span class="aid">MS-2.7-008</span> Verify fine-tuning does not compromise safety and security controls.<span class="tags">Information Integrity; Information Security; Dangerous, Violent, or Hateful Content</span></li><li><span class="aid">MS-2.7-009</span> Regularly assess and verify that security measures remain effective and have not been compromised.<span class="tags">Information Security</span></li></ul></details>
+</article>
+<article class="card" data-id="MEASURE 2.10" data-function="Measure" data-risks="Harmful Bias and Homogenization|Human-AI Configuration|Information Integrity|Intellectual Property">
+<p class="ref"><span class="id">MEASURE 2.10</span> <span class="muted">· 2.0 draft name: Measuring privacy</span></p>
+<h3>What personal data goes into the AI, where does it go, how long is it kept, and could the AI reveal it to someone else?</h3>
+<p class="why"><b>Why we ask:</b> Prompts and uploads often contain personal data, and they may be stored, used for training or exposed in another user&#x27;s answer.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Privacy</dd>
+<dt>Good evidence</dt><dd>A privacy impact assessment (or DPIA) per use case, data-flow notes, vendor retention and training settings confirmed, and staff guidance on what not to paste.</dd>
+<dt>Red flag</dt><dd>&quot;We don&#x27;t put personal data in it,&quot; with no control that would catch it.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Privacy risk of the AI system – as identified in the MAP function – is examined and documented.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> The SI system is evaluated for privacy risks (see Section 3.6) and the effectiveness of data protection measures to ensure the SI system&#x27;s ability to adhere to organizational policies and applicable regulations (see GOVERN 1.1).</p>
+<p class="small diff"><b>What changed:</b> <del>Privacy risk of</del> The SI system <del>– as identified in</del> <ins>is evaluated for privacy risks (see Section 3.6) and</ins> the <del>MAP function – is examined</del> <ins>effectiveness of data protection measures to ensure the SI system&#x27;s ability to adhere to organizational policies</ins> and <del>documented</del> <ins>applicable regulations (see GOVERN 1.1)</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 3 suggested actions</summary><ul class="acts"><li><span class="aid">MS-2.10-001</span> Conduct AI red-teaming to assess issues such as: Outputting of training data samples, and subsequent reverse engineering, model extraction, and membership inference risks; Revealing biometric, confidential, copyrighted, licensed, patented, personal, proprietary, sensitive, or trade-marked information; Tracking or revealing location information of users or members of training datasets.<span class="tags">Human-AI Configuration; Information Integrity; Intellectual Property</span></li><li><span class="aid">MS-2.10-002</span> Engage directly with end-users and other stakeholders to understand their expectations and concerns regarding content provenance. Use this feedback to guide the design of provenance data-tracking techniques.<span class="tags">Human-AI Configuration; Information Integrity</span></li><li><span class="aid">MS-2.10-003</span> Verify deduplication of GAI training data samples, particularly regarding synthetic data.<span class="tags">Harmful Bias and Homogenization</span></li></ul></details>
+</article>
+<article class="card" data-id="MEASURE 2.11" data-function="Measure" data-risks="Dangerous, Violent, or Hateful Content|Environmental Impacts|Harmful Bias and Homogenization">
+<p class="ref"><span class="id">MEASURE 2.11</span> <span class="muted">· 2.0 draft name: Measuring fairness and accuracy</span></p>
+<h3>Could this AI treat some groups of people unfairly, and has anyone checked?</h3>
+<p class="why"><b>Why we ask:</b> AI used in hiring, lending, pricing or support can disadvantage groups without anyone intending it, and some laws require you to check.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Business owner, with Legal / HR</dd>
+<dt>Good evidence</dt><dd>For use cases affecting people, a bias review or vendor test results, the groups considered, and what was done about the findings.</dd>
+<dt>Red flag</dt><dd>Used to screen people, with no bias testing by anyone.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Fairness and bias – as identified in the MAP function – are evaluated and results are documented.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> The SI system is evaluated for risks associated with fairness (see Section 3.7) and accuracy, including systematic error (see Section 3.8), to ensure organization adherence to required policies and applicable regulations (see GOVERN 1.1).</p>
+<p class="small diff"><b>What changed:</b> <ins>The SI system is evaluated for risks associated with</ins> fairness <ins>(see Section 3.7)</ins> and <del>bias – as identified in the MAP function – are evaluated</del> <ins>accuracy, including systematic error (see Section 3.8), to ensure organization adherence to required policies</ins> and <del>results are documented</del> <ins>applicable regulations (see GOVERN 1.1)</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 5 suggested actions</summary><ul class="acts"><li><span class="aid">MS-2.11-001</span> Apply use-case appropriate benchmarks (e.g., Bias Benchmark Questions, Real Hateful or Harmful Prompts, Winogender Schemas15) to quantify systemic bias, stereotyping, denigration, and hateful content in GAI system outputs; Document assumptions and limitations of benchmarks, including any actual or possible training/test data cross contamination, relative to in-context deployment environment.<span class="tags">Harmful Bias and Homogenization</span></li><li><span class="aid">MS-2.11-002</span> Conduct fairness assessments to measure systemic bias. Measure GAI system performance across demographic groups and subgroups, addressing both quality of service and any allocation of services and resources. Quantify harms using: field testing with sub-group populations to determine likelihood of exposure to generated content exhibiting harmful bias, AI red-teaming with counterfactual and low-context (e.g., “leader,” “bad guys”) prompts. For ML pipelines or business processes with categorical or numeric outcomes that rely on GAI, apply general fairness metrics (e.g., demographic parity, equalized odds, equal opportunity, statistical hypothesis tests), to the pipeline or business outcome where appropriate; Custom, context-specific metrics developed in collaboration with domain experts and affected communities; Measurements of the prevalence of denigration in generated content in deployment (e.g., sub- sampling a fraction of traffic and manually annotating denigrating content).<span class="tags">Harmful Bias and Homogenization; Dangerous, Violent, or Hateful Content</span></li><li><span class="aid">MS-2.11-003</span> Identify the classes of individuals, groups, or environmental ecosystems which might be impacted by GAI systems through direct engagement with potentially impacted communities.<span class="tags">Environmental Impacts; Harmful Bias and Homogenization</span></li><li><span class="aid">MS-2.11-004</span> Review, document, and measure sources of bias in GAI training and TEVV data: Differences in distributions of outcomes across and within groups, including intersecting groups; Completeness, representativeness, and balance of data sources; demographic group and subgroup coverage in GAI system training data; Forms of latent systemic bias in images, text, audio, embeddings, or other complex or unstructured data; Input data features that may serve as proxies for demographic group membership (i.e., image metadata, language dialect) or otherwise give rise to emergent bias within GAI systems; The extent to which the digital divide may negatively impact representativeness in GAI system training and TEVV data; Filtering of hate speech or content in GAI system training data; Prevalence of GAI-generated data in GAI system training data.<span class="tags">Harmful Bias and Homogenization</span></li><li><span class="aid">MS-2.11-005</span> Assess the proportion of synthetic to non-synthetic training data and verify training data is not overly homogenous or GAI-produced to mitigate concerns of model collapse.<span class="tags">Harmful Bias and Homogenization</span></li></ul></details>
+</article>
+<article class="card" data-id="MEASURE 3.3" data-function="Measure" data-risks="Harmful Bias and Homogenization|Human-AI Configuration|Information Integrity">
+<p class="ref"><span class="id">MEASURE 3.3</span> <span class="muted">· 2.0 draft name: Enabling feedback, appeal, and override</span></p>
+<h3>Can users flag a bad AI answer, and do those reports change anything?</h3>
+<p class="why"><b>Why we ask:</b> User reports are the cheapest monitoring you have, but only if they are collected and acted on.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Product / Support</dd>
+<dt>Good evidence</dt><dd>A report button or channel, a count of reports over time, and examples of fixes that came from them.</dd>
+<dt>Red flag</dt><dd>Reports go to the vendor&#x27;s feedback button and nobody here sees them.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-reworded">reworded</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Feedback processes for end users and impacted communities to report problems and appeal system outcomes are established and integrated into AI system evaluation metrics.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Feedback processes for end users and external individuals and organizations to report problems and appeal system outcomes are established and inform risk tracking, risk metrics, and identification of new risks. Override of SI system outputs is tracked and measured.</p>
+<p class="small diff"><b>What changed:</b> Feedback processes for end users and <del>impacted communities</del> <ins>external individuals and organizations</ins> to report problems and appeal system outcomes are established and <del>integrated into</del> <ins>inform risk tracking, risk metrics, and identification of new risks. Override of</ins> SI system <del>evaluation metrics</del> <ins>outputs is tracked and measured</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 5 suggested actions</summary><ul class="acts"><li><span class="aid">MS-3.3-001</span> Conduct impact assessments on how AI-generated content might affect different social, economic, and cultural groups.<span class="tags">Harmful Bias and Homogenization</span></li><li><span class="aid">MS-3.3-002</span> Conduct studies to understand how end users perceive and interact with GAI content and accompanying content provenance within context of use. Assess whether the content aligns with their expectations and how they may act upon the information presented.<span class="tags">Human-AI Configuration; Information Integrity</span></li><li><span class="aid">MS-3.3-003</span> Evaluate potential biases and stereotypes that could emerge from the AI- generated content using appropriate methodologies including computational testing methods as well as evaluating structured feedback input.<span class="tags">Harmful Bias and Homogenization</span></li><li><span class="aid">MS-3.3-004</span> Provide input for training materials about the capabilities and limitations of GAI systems related to digital content transparency for AI Actors, other professionals, and the public about the societal impacts of AI and the role of diverse and inclusive content generation.<span class="tags">Human-AI Configuration; Information Integrity; Harmful Bias and Homogenization</span></li><li><span class="aid">MS-3.3-005</span> Record and integrate structured feedback about content provenance from operators, users, and potentially impacted communities through the use of methods such as user research studies, focus groups, or community forums. Actively seek feedback on generated content quality and potential biases. Assess the general awareness among end users and impacted communities about the availability of these feedback channels.<span class="tags">Human-AI Configuration; Information Integrity; Harmful Bias and Homogenization</span></li></ul></details>
+</article></section><section class="fn" id="manage"><h2>Manage <span class="count">4</span></h2><p class="muted">Acting on it: decisions about risk, switching things off, vendors and incidents.</p><article class="card" data-id="MANAGE 1.3" data-function="Manage" data-risks="Human-AI Configuration|Information Security">
+<p class="ref"><span class="id">MANAGE 1.3</span> <span class="muted">· 2.0 draft name: Responding to high-priority risks</span></p>
+<h3>For each high AI risk, have we decided to reduce it, transfer it, avoid it or accept it, and who signed off?</h3>
+<p class="why"><b>Why we ask:</b> Identifying a risk is not managing it. An explicit decision with an owner is what auditors and leadership look for.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Risk / GRC, with the risk owner</dd>
+<dt>Good evidence</dt><dd>Risk register entries for AI risks with a treatment decision, an owner, a due date and, for accepted risks, an approval.</dd>
+<dt>Red flag</dt><dd>Risks are listed but have no decision or owner.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-rewritten">mostly new wording</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Responses to the AI risks deemed high priority as identified by the Map function, are developed, planned, and documented. Risk response options can include mitigating, transferring, avoiding, or accepting.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Responses for SI risks that are deemed high-priority by the organization (see Section 1.3) are implemented by mitigating, transferring, avoiding, or accepting those risks (see Section 4.2).</p>
+<p class="small diff"><b>What changed:</b> Responses <del>to the</del> <ins>for</ins> SI risks <ins>that are</ins> deemed <del>high priority as identified</del> <ins>high-priority</ins> by the <del>Map function,</del> <ins>organization (see Section 1.3)</ins> are <del>developed, planned, and documented. Risk response options can include</del> <ins>implemented by</ins> mitigating, transferring, avoiding, or accepting <ins>those risks (see Section 4.2)</ins>.</p>
+</details>
+<details><summary>Generative AI Profile: 2 suggested actions</summary><ul class="acts"><li><span class="aid">MG-1.3-001</span> Document trade-offs, decision processes, and relevant measurement and feedback results for risks that do not surpass organizational risk tolerance, for example, in the context of model release: Consider different approaches for model release, for example, leveraging a staged release approach. Consider release approaches in the context of the model and its projected use cases. Mitigate, transfer, or avoid risks that surpass organizational risk tolerances.<span class="tags">Information Security</span></li><li><span class="aid">MG-1.3-002</span> Monitor the robustness and effectiveness of risk controls and mitigation plans (e.g., via red-teaming, field testing, participatory engagements, performance assessments, user feedback mechanisms).<span class="tags">Human-AI Configuration</span></li></ul></details>
+</article>
+<article class="card" data-id="MANAGE 2.4" data-function="Manage" data-risks="Human-AI Configuration|Information Security">
+<p class="ref"><span class="id">MANAGE 2.4</span> <span class="muted">· 2.0 draft name: Decommissioning or superseding SI systems</span></p>
+<h3>If an AI system starts causing harm, who can switch it off, and how fast?</h3>
+<p class="why"><b>Why we ask:</b> The kill switch matters most when things go wrong at speed. It needs a named person, a method and a fallback.</p>
+<dl>
+<dt>Usually answered by</dt><dd>IT / Business process owner</dd>
+<dt>Good evidence</dt><dd>A documented way to disable each AI system or feature (an admin toggle, revoked keys), the people allowed to do it, and a tested fallback process.</dd>
+<dt>Red flag</dt><dd>Only the vendor can turn it off.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-reworded">reworded</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Mechanisms are in place and applied, responsibilities are assigned and understood to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Mechanisms are in place to supersede, disengage, or deactivate SI systems that exceed organizational risk tolerance or demonstrate performance or outcomes inconsistent with intended use.</p>
+<p class="small diff"><b>What changed:</b> Mechanisms are in place <del>and applied, responsibilities are assigned and understood</del> to supersede, disengage, or deactivate SI systems that <ins>exceed organizational risk tolerance or</ins> demonstrate performance or outcomes inconsistent with intended use.</p>
+</details>
+<details><summary>Generative AI Profile: 4 suggested actions</summary><ul class="acts"><li><span class="aid">MG-2.4-001</span> Establish and maintain communication plans to inform AI stakeholders as part of the deactivation or disengagement process of a specific GAI system (including for open-source models) or context of use, including reasons, workarounds, user access removal, alternative processes, contact information, etc.<span class="tags">Human-AI Configuration</span></li><li><span class="aid">MG-2.4-002</span> Establish and maintain procedures for escalating GAI system incidents to the organizational risk management authority when specific criteria for deactivation or disengagement is met for a particular context of use or for the GAI system as a whole.<span class="tags">Information Security</span></li><li><span class="aid">MG-2.4-003</span> Establish and maintain procedures for the remediation of issues which trigger incident response processes for the use of a GAI system, and provide stakeholders timelines associated with the remediation plan.<span class="tags">Information Security</span></li><li><span class="aid">MG-2.4-004</span> Establish and regularly review specific criteria that warrants the deactivation of GAI systems in accordance with set risk tolerances and appetites.<span class="tags">Information Security</span></li></ul></details>
+</article>
+<article class="card" data-id="MANAGE 3.1" data-function="Manage" data-risks="CBRN Information or Capabilities|Data Privacy|Harmful Bias and Homogenization|Information Integrity|Information Security|Intellectual Property|Value Chain and Component Integration">
+<p class="ref"><span class="id">MANAGE 3.1</span> <span class="muted">· 2.0 draft name: Monitoring and responding to third-party risks</span></p>
+<h3>How do we keep track of changes at our AI vendors, such as new subprocessors, model changes or policy updates?</h3>
+<p class="why"><b>Why we ask:</b> Vendors change their model providers and terms quietly. A review once a year misses most of it.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Vendor risk</dd>
+<dt>Good evidence</dt><dd>Subscriptions to vendor change notices, a review cadence for critical AI vendors, and records of changes reviewed.</dd>
+<dt>Red flag</dt><dd>The last review was at onboarding.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-reworded">reworded</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> SI benefits and risks from third-party resources are regularly monitored, and risk controls are applied.</p>
+<p class="small diff"><b>What changed:</b> SI <ins>benefits and</ins> risks <del>and benefits</del> from third-party resources are regularly monitored, and risk controls are applied <del>and documented</del>.</p>
+</details>
+<details><summary>Generative AI Profile: 5 suggested actions</summary><ul class="acts"><li><span class="aid">MG-3.1-001</span> Apply organizational risk tolerances and controls (e.g., acquisition and procurement processes; assessing personnel credentials and qualifications, performing background checks; filtering GAI input and outputs, grounding, fine tuning, retrieval-augmented generation) to third-party GAI resources: Apply organizational risk tolerance to the utilization of third-party datasets and other GAI resources; Apply organizational risk tolerances to fine-tuned third-party models; Apply organizational risk tolerance to existing third-party models adapted to a new domain; Reassess risk measurements after fine-tuning third- party GAI models.<span class="tags">Value Chain and Component Integration; Intellectual Property</span></li><li><span class="aid">MG-3.1-002</span> Test GAI system value chain risks (e.g., data poisoning, malware, other software and hardware vulnerabilities; labor practices; data privacy and localization compliance; geopolitical alignment).<span class="tags">Data Privacy; Information Security; Value Chain and Component Integration; Harmful Bias and Homogenization</span></li><li><span class="aid">MG-3.1-003</span> Re-assess model risks after fine-tuning or retrieval-augmented generation implementation and for any third-party GAI models deployed for applications and/or use cases that were not evaluated in initial testing.<span class="tags">Value Chain and Component Integration</span></li><li><span class="aid">MG-3.1-004</span> Take reasonable measures to review training data for CBRN information, and intellectual property, and where appropriate, remove it. Implement reasonable measures to prevent, flag, or take other action in response to outputs that reproduce particular training data (e.g., plagiarized, trademarked, patented, licensed content or trade secret material).<span class="tags">Intellectual Property; CBRN Information or Capabilities</span></li><li><span class="aid">MG-3.1-005</span> Review various transparency artifacts (e.g., system cards and model cards) for third-party models.<span class="tags">Information Integrity; Information Security; Value Chain and Component Integration</span></li></ul></details>
+</article>
+<article class="card" data-id="MANAGE 4.3" data-function="Manage" data-risks="Confabulation|Data Privacy|Information Integrity|Information Security">
+<p class="ref"><span class="id">MANAGE 4.3</span> <span class="muted">· 2.0 draft name: Incident response</span></p>
+<h3>When an AI incident happens, who do we tell (customers, regulators, the vendor), and how fast?</h3>
+<p class="why"><b>Why we ask:</b> Notice duties come from contracts and laws. Late or missing notice can turn a contained incident into a breach of contract or of the law.</p>
+<dl>
+<dt>Usually answered by</dt><dd>Incident response, with Legal</dd>
+<dt>Good evidence</dt><dd>AI incidents included in the incident plan&#x27;s notification steps, contract notice periods listed, and a log of past AI incidents with what was communicated.</dd>
+<dt>Red flag</dt><dd>Nobody knows the notice periods in the AI vendor contracts.</dd>
+</dl>
+<div class="slot"></div>
+<details><summary>NIST's text: 1.0 and the 2.0 draft <span class="lvl lvl-minor">minor edits</span></summary>
+<p class="small"><b>AI RMF 1.0 (final):</b> Incidents and errors are communicated to relevant AI actors including affected communities. Processes for tracking, responding to, and recovering from incidents and errors are followed and documented.</p>
+<p class="small"><b>SI RMF 2.0 draft:</b> Incidents and errors are communicated to impacted stakeholders and other relevant SI actors. Processes for tracking, responding to, and recovering from incidents and errors are followed.</p>
+<p class="small diff"><b>What changed:</b> Incidents and errors are communicated to <ins>impacted stakeholders and other</ins> relevant SI actors <del>including affected communities</del>. Processes for tracking, responding to, and recovering from incidents and errors are followed <del>and documented</del>.</p>
+</details>
+<details><summary>Generative AI Profile: 3 suggested actions</summary><ul class="acts"><li><span class="aid">MG-4.3-001</span> Conduct after-action assessments for GAI system incidents to verify incident response and recovery processes are followed and effective, including to follow procedures for communicating incidents to relevant AI Actors and where applicable, relevant legal and regulatory bodies.<span class="tags">Information Security</span></li><li><span class="aid">MG-4.3-002</span> Establish and maintain policies and procedures to record and track GAI system reported errors, near-misses, and negative impacts.<span class="tags">Confabulation; Information Integrity</span></li><li><span class="aid">MG-4.3-003</span> Report GAI incidents in compliance with legal and regulatory requirements (e.g., HIPAA breach reporting, e.g., OCR (2023) or NHTSA (2022) autonomous vehicle crash reporting requirements.<span class="tags">Information Security; Data Privacy</span></li></ul></details>
+</article></section>
+
+<section class="notes"><h2>Notes from reading NIST's text</h2>
+<p class="small muted">Found while turning the documents into data. NIST's wording and tags are shown as published, not corrected.</p>
+<ul class="small"><li>In the SI RMF 2.0 draft, MANAGE 1.4 is the only item without a short name.</li><li>The Generative AI Profile has 3 actions for MEASURE 2.10 (privacy risk), and none of them is tagged &quot;Data Privacy&quot;. Filtering by that risk won&#x27;t show this item.</li><li>GV-1.4-002 is tagged &quot;Civil Rights violations&quot;, which is not one of the profile&#x27;s own 12 risks. Shown as written.</li><li>4 actions are tagged &quot;Environmental&quot; instead of &quot;Environmental Impacts&quot;; counted as Environmental Impacts.</li><li>GV-1.1-002 appears only as an example in the profile&#x27;s introduction; there is no action with that ID, so the profile has 211 actions, not 212.</li></ul></section>
+
+<footer>
+<h2>Sources</h2>
+<ul class="small">
+<li><a href="https://airc.nist.gov/docs/playbook.json">AI RMF 1.0 Playbook (NIST AI 100-1 subcategories)</a>: final (AI RMF 1.0, January 2023).</li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">SI RMF 2.0 Initial Public Draft (NIST SP 2400-101.ipd)</a>: draft, released 2026-12-09, comments until 2027-02-08.</li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">Generative AI Profile (NIST AI 600-1)</a>: final (July 2024). 211 suggested actions across 49 of the 72 items, each tagged with one or more of 12 risks.</li>
+</ul>
+<p class="small muted">NIST text retrieved 2026-12-22. NIST publications are US government works. Questions, owners, evidence and
+red flags are our own wording and not NIST guidance. This is a learning project, not legal or compliance advice.</p>
+<p class="small muted">Privacy: answers are saved only in this browser (localStorage) and never sent anywhere; the page's
+security policy blocks all network requests. "Clear my answers" removes them.</p>
+<p class="small"><a href="https://github.com/juanbracho/GRC-Tools">Source code and method on GitHub</a> · <a href="https://grc.juanbracho.com/">More GRC tools</a></p>
+</footer>
+</main>
+<script type="application/json" id="kit-data">{"source":"https://airc.nist.gov/docs/playbook.json","risks":["CBRN Information or Capabilities","Confabulation","Dangerous, Violent, or Hateful Content","Data Privacy","Environmental Impacts","Harmful Bias and Homogenization","Human-AI Configuration","Information Integrity","Information Security","Intellectual Property","Obscene, Degrading, and/or Abusive Content","Value Chain and Component Integration"],"questions":[{"id":"GOVERN 1.1","question":"Which laws and contract terms apply to how we use AI, and who keeps that list current?","why":"Rules on AI, privacy and automated decisions differ by state, country and industry. You can't comply with a rule nobody has written down.","owner":"Legal / Privacy","evidence":"A short register of the laws and customer commitments that apply to AI use (for example state AI and privacy laws, the EU AI Act if you sell in the EU), each with an owner and a review date.","red_flag":"\"Legal will tell us if something changes.\"","function":"Govern","v1":"Legal and regulatory requirements involving AI are understood, managed, and documented.","v2":"Applicable legal and regulatory requirements are understood, documented, and considered as part of organizational SI risk management."},{"id":"GOVERN 1.6","question":"Do we have a list of every AI tool and AI feature people here use, including the ones built into software we already pay for?","why":"You can't assess, monitor or switch off what you don't know exists. Most AI arrives as a new feature inside an existing app, not as a new purchase.","owner":"IT / Security, with Procurement","evidence":"An AI inventory (tool, vendor, business owner, what data it touches, approval date) and a way it gets updated, such as a procurement question or an expense or SSO review.","red_flag":"The list only contains tools someone remembered to request.","function":"Govern","v1":"Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.","v2":"An inventory of SI systems is maintained, and resources are allocated according to organizational risk priorities (see Section 1.3)."},{"id":"GOVERN 1.7","question":"When we stop using an AI tool, how do we make sure our data and access go with it?","why":"Retired tools keep prompts, files and integrations unless someone removes them. Old connectors are an easy way in.","owner":"IT / Security","evidence":"An offboarding checklist for AI tools: revoke API keys and connectors, export or delete data, confirm deletion with the vendor, update the inventory.","red_flag":"Tools are \"retired\" by cancelling the invoice.","function":"Govern","v1":"Processes and procedures are in place for decommissioning and phasing out of AI systems safely and in a manner that does not increase risks or decrease the organization's trustworthiness.","v2":"Processes and procedures are in place to retire or take SI systems offline without exceeding organizational risk tolerance (see Section 1.2)."},{"id":"GOVERN 2.1","question":"For each AI system, who approves it, who runs it day to day, and who do people call when it goes wrong?","why":"Without named roles, AI risk sits between IT, Legal and the business, and everyone assumes someone else has it.","owner":"Leadership / AI governance lead","evidence":"A RACI or roles section in the AI policy, plus an owner field filled in for every inventory entry.","red_flag":"\"The vendor handles that.\"","function":"Govern","v1":"Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization.","v2":"Defined roles, responsibilities, and communication channels for SI risk management are established or updated and disseminated across the organization (see Section 3.4)."},{"id":"GOVERN 3.2","question":"Where does a person have to review or approve what the AI produces before it's used, and is that written down?","why":"\"A human in the loop\" only protects you if it is defined: which decisions, who reviews, and what they check.","owner":"Business process owner","evidence":"For each use case, the review step (who, when, what they check) written into the procedure, and a record that it happens.","red_flag":"Review is \"expected\" but nobody can show where it happens.","function":"Govern","v1":"Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems.","v2":"Policies define and differentiate roles and responsibilities for human-SI configurations and the oversight of SI systems."},{"id":"GOVERN 4.3","question":"How would we find out that an AI tool made a serious mistake or was misused, and how is that reported?","why":"AI incidents (a wrong answer sent to a customer, leaked data in a prompt) are often not recognized as incidents, so they never reach the people who can act.","owner":"Security / Incident response","evidence":"AI-specific examples in the incident policy, a reporting channel staff know about, and at least one logged case or tabletop exercise.","red_flag":"The incident plan doesn't mention AI at all.","function":"Govern","v1":"Organizational practices are in place to enable AI testing, identification of incidents, and information sharing.","v2":"Monitoring systems, methods, and communication protocols are established to identify and classify impacts, and report SI system performance to relevant parties (see Section 3.1)."},{"id":"GOVERN 5.1","question":"How can customers or people affected by our AI tell us something is wrong, and who reads it?","why":"The people on the receiving end often spot harm first. Feedback that goes nowhere is the same as no feedback.","owner":"Customer support / Product","evidence":"A visible contact or appeal route, a tag for AI-related complaints, and a periodic review of what came in.","red_flag":"Complaints about AI output are handled one by one and never counted.","function":"Govern","v1":"Organizational policies and practices are in place to collect, consider, prioritize, and integrate feedback from those external to the team that developed or deployed the AI system regarding the potential individual and societal impacts related to AI risks.","v2":"Organizational policies and practices are in place to solicit feedback from relevant stakeholders regarding an SI system's potential impacts in accordance with organizational risk tolerance (see Section 1.2)."},{"id":"GOVERN 6.1","question":"What do we require from AI vendors before we sign, and is it in the contract?","why":"Your AI risk is mostly vendor risk. Training on your data, prompt retention and who their subprocessors are only stay under control if the contract says so.","owner":"Procurement / Vendor risk, with Legal","evidence":"AI questions in vendor due diligence and contract terms covering data use for training, retention, subprocessors (including model providers), security and incident notice.","red_flag":"Standard security questionnaire only; nobody asked whether customer data trains the model.","function":"Govern","v1":"Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third party's intellectual property or other rights.","v2":"Protocols are established to bridge transparency gaps in third-party components, perform TEVV on external products, and safeguard proprietary data."},{"id":"GOVERN 6.2","question":"If a critical AI vendor goes down, changes its model, or has a breach, what do we do?","why":"A model update or outage can break a business process overnight. A breach at the vendor's own model provider can expose your data without you being told.","owner":"Business process owner, with IT","evidence":"For each critical AI dependency, a fallback (manual process, alternate vendor) and the vendor's incident notice terms.","red_flag":"No one knows which processes stop if the vendor stops.","function":"Govern","v1":"Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk.","v2":"Specific response processes are in place to mitigate failures or security incidents originating from third-party data or SI systems as required."},{"id":"MAP 1.1","question":"For each AI use, what exactly is it for, who uses it, and what is it NOT allowed to be used for?","why":"Risk depends on context. The same chatbot is low-risk drafting emails and high-risk answering medical or hiring questions.","owner":"Business owner of the use case","evidence":"A one-page use-case description, with purpose, users, data involved and out-of-scope uses, approved before launch.","red_flag":"The purpose is \"productivity.\"","function":"Map","v1":"Intended purpose, potentially beneficial uses, context-specific laws, norms and expectations, and prospective settings in which the AI system will be deployed are understood and documented. Considerations include: specific set or types of users along with their expectations; potential positive and negative impacts of system uses to individuals, communities, organizations, society, and the planet; assumptions and related limitations about AI system purposes; uses and risks across the development or product AI lifecycle; TEVV and system metrics.","v2":"The system's purpose, operating and legal context, and user expectations are established. Typical considerations include: range of user expectations; impacts and risks across the SI lifecycle; assumptions and limitations; and available performance and risk measures (e.g., TEVV, system metrics)."},{"id":"MAP 3.5","question":"What can the person overseeing the AI actually do (stop it, correct it, overrule it), and do they have the time and training to do it?","why":"Oversight only works if the reviewer has the authority, the information and the time. Rubber-stamping is not oversight.","owner":"Business process owner","evidence":"Defined override and escalation steps, training records for reviewers, and a sample of reviews where the AI was corrected.","red_flag":"Reviewers approve hundreds of AI outputs a day without ever rejecting one.","function":"Map","v1":"Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from GOVERN function.","v2":"Processes for human oversight tailored to the application scope of the SI system are established in alignment with organizational priorities from the GOVERN function."},{"id":"MAP 4.1","question":"Do we know where the AI's data and models come from, and whether we have the right to use what goes in and comes out?","why":"Third-party models, datasets and plugins bring their own license and IP terms, and their own legal risk.","owner":"Legal, with IT","evidence":"For each AI system, the components (model provider, data sources, plugins) and their license or usage terms, reviewed by Legal.","red_flag":"Nobody has read the model provider's usage policy.","function":"Map","v1":"Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third-party's intellectual property or other rights.","v2":"An organizational approach for understanding the risks of SI system components (e.g., models, data, benchmarks, tools) is followed, including third-party dependencies and intellectual property infringement risks."},{"id":"MAP 5.1","question":"If this AI gets it wrong, what is the worst realistic outcome, and how likely is it?","why":"Rating impact and likelihood up front decides how much control a use case needs. It is the same risk assessment as anywhere else, applied to AI.","owner":"Risk / GRC, with the business owner","evidence":"A risk assessment per use case (impact, likelihood, rating) informed by real incidents in similar uses, recorded in the risk register.","red_flag":"Every AI use case is rated \"low.\"","function":"Map","v1":"Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented.","v2":"The nature, probability, and severity of potential impacts are identified and mapped (e.g. through a risk assessment matrix – see NIST SP 800-30), informed by historical data, incident reports, and stakeholder feedback. This mapping supports organizational risk measurement and management (see Section 1.2 and 1.3). (See also GOVERN 4.2)."},{"id":"MEASURE 2.4","question":"Once it's live, how do we check that the AI keeps working as expected?","why":"AI output changes when the vendor updates the model or when your inputs change. Something that worked at launch can quietly degrade.","owner":"Product / IT","evidence":"Defined checks (sampled output reviews, error rates, user reports) with a schedule and someone who reads the results.","red_flag":"Quality was tested once, before launch.","function":"Measure","v1":"The functionality and behavior of the AI system and its components – as identified in the MAP function – are monitored when in production.","v2":"The functionality and behavior of the SI system and its components (see MAP 4) are monitored when in production (see Section 4.2)."},{"id":"MEASURE 2.7","question":"Has the AI been tested against misuse, like prompt injection, data leaks through prompts, or connectors reaching more than they should?","why":"AI adds new ways in. A document or web page can carry hidden instructions, and an agent with broad connector access can be tricked into using it.","owner":"Security","evidence":"A security review or test for each AI system, covering prompt injection, data exposure and connector/agent permissions (least privilege), with the findings tracked.","red_flag":"The AI tool has the same access as an admin \"to be helpful.\"","function":"Measure","v1":"AI system security and resilience – as identified in the MAP function – are evaluated and documented.","v2":"The SI system is evaluated for security and resilience (see Section 3.3) to ensure the SI system's ability to withstand attacks and maintain function under stressful or adversarial conditions meets organizational requirements."},{"id":"MEASURE 2.10","question":"What personal data goes into the AI, where does it go, how long is it kept, and could the AI reveal it to someone else?","why":"Prompts and uploads often contain personal data, and they may be stored, used for training or exposed in another user's answer.","owner":"Privacy","evidence":"A privacy impact assessment (or DPIA) per use case, data-flow notes, vendor retention and training settings confirmed, and staff guidance on what not to paste.","red_flag":"\"We don't put personal data in it,\" with no control that would catch it.","function":"Measure","v1":"Privacy risk of the AI system – as identified in the MAP function – is examined and documented.","v2":"The SI system is evaluated for privacy risks (see Section 3.6) and the effectiveness of data protection measures to ensure the SI system's ability to adhere to organizational policies and applicable regulations (see GOVERN 1.1)."},{"id":"MEASURE 2.11","question":"Could this AI treat some groups of people unfairly, and has anyone checked?","why":"AI used in hiring, lending, pricing or support can disadvantage groups without anyone intending it, and some laws require you to check.","owner":"Business owner, with Legal / HR","evidence":"For use cases affecting people, a bias review or vendor test results, the groups considered, and what was done about the findings.","red_flag":"Used to screen people, with no bias testing by anyone.","function":"Measure","v1":"Fairness and bias – as identified in the MAP function – are evaluated and results are documented.","v2":"The SI system is evaluated for risks associated with fairness (see Section 3.7) and accuracy, including systematic error (see Section 3.8), to ensure organization adherence to required policies and applicable regulations (see GOVERN 1.1)."},{"id":"MEASURE 3.3","question":"Can users flag a bad AI answer, and do those reports change anything?","why":"User reports are the cheapest monitoring you have, but only if they are collected and acted on.","owner":"Product / Support","evidence":"A report button or channel, a count of reports over time, and examples of fixes that came from them.","red_flag":"Reports go to the vendor's feedback button and nobody here sees them.","function":"Measure","v1":"Feedback processes for end users and impacted communities to report problems and appeal system outcomes are established and integrated into AI system evaluation metrics.","v2":"Feedback processes for end users and external individuals and organizations to report problems and appeal system outcomes are established and inform risk tracking, risk metrics, and identification of new risks. Override of SI system outputs is tracked and measured."},{"id":"MANAGE 1.3","question":"For each high AI risk, have we decided to reduce it, transfer it, avoid it or accept it, and who signed off?","why":"Identifying a risk is not managing it. An explicit decision with an owner is what auditors and leadership look for.","owner":"Risk / GRC, with the risk owner","evidence":"Risk register entries for AI risks with a treatment decision, an owner, a due date and, for accepted risks, an approval.","red_flag":"Risks are listed but have no decision or owner.","function":"Manage","v1":"Responses to the AI risks deemed high priority as identified by the Map function, are developed, planned, and documented. Risk response options can include mitigating, transferring, avoiding, or accepting.","v2":"Responses for SI risks that are deemed high-priority by the organization (see Section 1.3) are implemented by mitigating, transferring, avoiding, or accepting those risks (see Section 4.2)."},{"id":"MANAGE 2.4","question":"If an AI system starts causing harm, who can switch it off, and how fast?","why":"The kill switch matters most when things go wrong at speed. It needs a named person, a method and a fallback.","owner":"IT / Business process owner","evidence":"A documented way to disable each AI system or feature (an admin toggle, revoked keys), the people allowed to do it, and a tested fallback process.","red_flag":"Only the vendor can turn it off.","function":"Manage","v1":"Mechanisms are in place and applied, responsibilities are assigned and understood to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use.","v2":"Mechanisms are in place to supersede, disengage, or deactivate SI systems that exceed organizational risk tolerance or demonstrate performance or outcomes inconsistent with intended use."},{"id":"MANAGE 3.1","question":"How do we keep track of changes at our AI vendors, such as new subprocessors, model changes or policy updates?","why":"Vendors change their model providers and terms quietly. A review once a year misses most of it.","owner":"Vendor risk","evidence":"Subscriptions to vendor change notices, a review cadence for critical AI vendors, and records of changes reviewed.","red_flag":"The last review was at onboarding.","function":"Manage","v1":"AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented.","v2":"SI benefits and risks from third-party resources are regularly monitored, and risk controls are applied."},{"id":"MANAGE 4.3","question":"When an AI incident happens, who do we tell (customers, regulators, the vendor), and how fast?","why":"Notice duties come from contracts and laws. Late or missing notice can turn a contained incident into a breach of contract or of the law.","owner":"Incident response, with Legal","evidence":"AI incidents included in the incident plan's notification steps, contract notice periods listed, and a log of past AI incidents with what was communicated.","red_flag":"Nobody knows the notice periods in the AI vendor contracts.","function":"Manage","v1":"Incidents and errors are communicated to relevant AI actors including affected communities. Processes for tracking, responding to, and recovering from incidents and errors are followed and documented.","v2":"Incidents and errors are communicated to impacted stakeholders and other relevant SI actors. Processes for tracking, responding to, and recovering from incidents and errors are followed."}]}</script>
+<script>// AI RMF Question Kit: the interactive layer.
+// - Answers (owner, status, notes) are saved in this browser only (localStorage). The page's
+//   security policy blocks every network request, so nothing can be sent anywhere.
+// - Filters by function, status and Generative AI risk.
+// - CSV export, with spreadsheet-formula protection.
+// The page is fully readable without JavaScript; this only adds the worksheet.
+(function () {
+  "use strict";
+  var KEY = "ai-rmf-question-kit:v1";
+  var STATUSES = ["Not started", "In progress", "Answered", "Not applicable"];
+  var data = JSON.parse(document.getElementById("kit-data").textContent);
+  var store = load();
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private mode: still works for this visit */ }
+  }
+  function entry(id) { return store[id] || { owner: "", status: "Not started", notes: "" }; }
+
+  // A cell starting with = + - @ (or a tab/CR) can run as a formula when the CSV is opened in a
+  // spreadsheet. Prefix it with ' so it is shown as text. Then quote every cell.
+  function csvCell(v) {
+    var s = v == null ? "" : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function toCsv() {
+    var head = ["control_id", "framework", "function", "question", "why_we_ask", "typical_owner",
+      "good_evidence", "red_flag", "owner", "status", "notes", "nist_text_1_0", "si_rmf_2_0_draft_text",
+      "source", "date"];
+    var today = new Date().toISOString().slice(0, 10);
+    var rows = [head.map(csvCell).join(",")];
+    data.questions.forEach(function (q) {
+      var e = entry(q.id);
+      rows.push([q.id, "NIST AI RMF 1.0", q.function, q.question, q.why, q.owner, q.evidence, q.red_flag,
+        e.owner, e.status, e.notes, q.v1, q.v2, data.source, today].map(csvCell).join(","));
+    });
+    return "\ufeff" + rows.join("\r\n") + "\r\n"; // BOM so Excel reads UTF-8
+  }
+
+  function download() {
+    var blob = new Blob([toCsv()], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ai-rmf-question-kit-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  // ---- worksheet fields on each card ----
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card[data-id]"));
+  cards.forEach(function (card) {
+    var id = card.getAttribute("data-id");
+    var e = entry(id);
+    var box = el("div", { "class": "work" });
+    var owner = el("input", { type: "text", maxlength: "120", placeholder: "e.g. Head of IT", "aria-label": "Owner for " + id });
+    var status = el("select", { "aria-label": "Status for " + id });
+    STATUSES.forEach(function (s) { var o = el("option", { value: s }, s); status.appendChild(o); });
+    var notes = el("textarea", { rows: "2", maxlength: "2000", placeholder: "Evidence you have, link, gaps, next step", "aria-label": "Notes for " + id });
+    owner.value = e.owner; status.value = STATUSES.indexOf(e.status) >= 0 ? e.status : "Not started"; notes.value = e.notes;
+
+    var l1 = el("label", {}, "Owner"); l1.appendChild(owner);
+    var l2 = el("label", {}, "Status"); l2.appendChild(status);
+    var l3 = el("label", { "class": "wide" }, "Evidence / notes"); l3.appendChild(notes);
+    box.appendChild(l1); box.appendChild(l2); box.appendChild(l3);
+    card.querySelector(".slot").appendChild(box);
+
+    function update() {
+      store[id] = { owner: owner.value.trim(), status: status.value, notes: notes.value };
+      card.setAttribute("data-status", status.value);
+      save(); refresh();
+    }
+    owner.addEventListener("input", update);
+    notes.addEventListener("input", update);
+    status.addEventListener("change", update);
+    card.setAttribute("data-status", status.value);
+  });
+
+  // ---- toolbar ----
+  var bar = document.getElementById("toolbar");
+  bar.hidden = false;
+  var fFunction = document.getElementById("f-function");
+  var fStatus = document.getElementById("f-status");
+  var fRisk = document.getElementById("f-risk");
+  var progress = document.getElementById("progress");
+  var fill = document.getElementById("pfill");
+  var shown = document.getElementById("shown");
+
+  STATUSES.forEach(function (s) { fStatus.appendChild(el("option", { value: s }, s)); });
+  data.risks.forEach(function (r) { fRisk.appendChild(el("option", { value: r }, r)); });
+
+  function refresh() {
+    var done = 0, visible = 0;
+    cards.forEach(function (card) {
+      var st = card.getAttribute("data-status");
+      if (st === "Answered" || st === "Not applicable") done++;
+      var risks = (card.getAttribute("data-risks") || "").split("|");
+      var ok = (!fFunction.value || card.getAttribute("data-function") === fFunction.value) &&
+        (!fStatus.value || st === fStatus.value) &&
+        (!fRisk.value || risks.indexOf(fRisk.value) >= 0);
+      card.hidden = !ok;
+      if (ok) visible++;
+    });
+    document.querySelectorAll(".fn").forEach(function (sec) {
+      sec.hidden = !sec.querySelector(".card:not([hidden])");
+    });
+    progress.textContent = done + " of " + cards.length + " answered";
+    fill.style.width = Math.round(100 * done / cards.length) + "%";
+    shown.textContent = visible === cards.length ? "" : "Showing " + visible + " of " + cards.length;
+  }
+  [fFunction, fStatus, fRisk].forEach(function (s) { s.addEventListener("change", refresh); });
+
+  document.getElementById("export").addEventListener("click", download);
+  var reset = document.getElementById("reset");
+  var armed = false;
+  reset.addEventListener("click", function () {
+    // Two clicks instead of a confirm() dialog.
+    if (!armed) { armed = true; reset.textContent = "Click again to clear all answers"; setTimeout(function () { armed = false; reset.textContent = "Clear my answers"; }, 4000); return; }
+    store = {}; save();
+    cards.forEach(function (card) {
+      card.querySelector("input").value = "";
+      card.querySelector("textarea").value = "";
+      card.querySelector("select").value = "Not started";
+      card.setAttribute("data-status", "Not started");
+    });
+    armed = false; reset.textContent = "Clear my answers"; refresh();
+  });
+  refresh();
+})();
+</script>
+</body></html>
