@@ -5,7 +5,7 @@
   "status": "ok",
   "status_detail": null,
   "failing_since": null,
-  "last_changed": "2026-12-15",
+  "last_changed": "2026-12-24",
   "subprocessors": [
     {
       "vendor_id": "granola",
@@ -54,12 +54,30 @@
     },
     {
       "vendor_id": "granola",
+      "subprocessor_id": "cloudflare",
+      "name_as_listed": "Cloudflare",
+      "purpose": "Infrastructure & Hosting",
+      "location": "United States",
+      "source": "https://trust.granola.ai/subprocessors",
+      "date": "2026-12-24"
+    },
+    {
+      "vendor_id": "granola",
       "subprocessor_id": "deepgram",
       "name_as_listed": "Deepgram",
       "purpose": "AI Processing & Transcription",
       "location": "United States",
       "source": "https://trust.granola.ai/subprocessors",
       "date": "2026-11-13"
+    },
+    {
+      "vendor_id": "granola",
+      "subprocessor_id": "elevenlabs",
+      "name_as_listed": "ElevenLabs",
+      "purpose": "AI Processing & Transcription",
+      "location": "United States",
+      "source": "https://trust.granola.ai/subprocessors",
+      "date": "2026-12-24"
     },
     {
       "vendor_id": "granola",
