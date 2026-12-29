@@ -1,5 +1,37 @@
 [
   {
+    "id": "7819d5408d81",
+    "subprocessor_id": "google",
+    "name": "Google",
+    "vendors": [
+      "Airtable",
+      "Anthropic (Claude)",
+      "Asana",
+      "Atlassian",
+      "Cloudflare",
+      "Fathom",
+      "Figma",
+      "GitHub",
+      "Granola",
+      "HubSpot",
+      "Monday.com",
+      "Notion",
+      "Stripe",
+      "Zoom"
+    ],
+    "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+    "link": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+    "feed": "BleepingComputer",
+    "published": "2026-12-29",
+    "words": [
+      "breach",
+      "breached",
+      "hackers"
+    ],
+    "first_seen": "2026-12-29",
+    "on_watchlist": false
+  },
+  {
     "id": "dbbffe014ce0",
     "subprocessor_id": "microsoft",
     "name": "Microsoft",
