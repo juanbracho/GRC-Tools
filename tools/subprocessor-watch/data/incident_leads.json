@@ -1,5 +1,88 @@
 [
   {
+    "id": "1d89de2f1631",
+    "subprocessor_id": "microsoft",
+    "name": "Microsoft",
+    "vendors": [
+      "Anthropic (Claude)",
+      "Atlassian",
+      "Figma",
+      "GitHub",
+      "Monday.com",
+      "Stripe",
+      "Zoom"
+    ],
+    "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+    "link": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+    "feed": "The Hacker News",
+    "published": "2027-01-01",
+    "words": [
+      "breach"
+    ],
+    "first_seen": "2027-01-01",
+    "on_watchlist": false
+  },
+  {
+    "id": "4fb7e6b89007",
+    "subprocessor_id": "anthropic",
+    "name": "Anthropic",
+    "vendors": [
+      "Airtable",
+      "Asana",
+      "Cloudflare",
+      "Fathom",
+      "Figma",
+      "GitHub",
+      "Granola",
+      "Monday.com",
+      "Notion",
+      "Zoom"
+    ],
+    "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+    "link": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+    "feed": "BleepingComputer",
+    "published": "2026-12-31",
+    "words": [
+      "breach",
+      "breached",
+      "hackers"
+    ],
+    "first_seen": "2027-01-01",
+    "on_watchlist": false
+  },
+  {
+    "id": "274f096181b3",
+    "subprocessor_id": "google",
+    "name": "Google",
+    "vendors": [
+      "Airtable",
+      "Anthropic (Claude)",
+      "Asana",
+      "Atlassian",
+      "Cloudflare",
+      "Fathom",
+      "Figma",
+      "GitHub",
+      "Granola",
+      "HubSpot",
+      "Monday.com",
+      "Notion",
+      "Stripe",
+      "Zoom"
+    ],
+    "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+    "link": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+    "feed": "BleepingComputer",
+    "published": "2026-12-31",
+    "words": [
+      "breach",
+      "breached",
+      "hackers"
+    ],
+    "first_seen": "2027-01-01",
+    "on_watchlist": false
+  },
+  {
     "id": "7819d5408d81",
     "subprocessor_id": "google",
     "name": "Google",
